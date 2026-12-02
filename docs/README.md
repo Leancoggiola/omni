@@ -52,6 +52,7 @@
 | [household.md](./api/household.md)           | Hogar compartido y postura de RLS    |
 | [gym.md](./api/gym.md)                       | Planes, catálogo e historial de peso |
 | [pantry-barcode.md](./api/pantry-barcode.md) | Código de barras de la alacena       |
+| [meals.md](./api/meals.md)                   | Comidas: platos, sugerencia, sobras  |
 | [avatar-storage.md](./api/avatar-storage.md) | Foto de perfil y bucket de Storage   |
 
 ### Ops
