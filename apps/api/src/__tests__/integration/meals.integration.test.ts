@@ -348,6 +348,76 @@ describe('meals routes (integration)', () => {
     });
   });
 
+  describe('reglas de sobras', () => {
+    async function cookWithLeftovers(user: TestUser, dishId: string, offset: number, slot: 'LUNCH' | 'DINNER') {
+      const meal = await eat(user, dishId, offset, slot);
+      const res = await request(app).post(`/api/meals/entries/${meal.id}/leftovers`).set('Authorization', as(user));
+      return { meal, leftoverId: res.body.leftover.id as string, expiresOn: res.body.leftover.expiresOn as string };
+    }
+
+    async function eatLeftovers(user: TestUser, leftoverId: string, offset: number, slot: 'LUNCH' | 'DINNER') {
+      return request(app)
+        .post('/api/meals/entries')
+        .set('Authorization', as(user))
+        .send({ date: day(offset), slot, kind: 'LEFTOVER', leftoverId });
+    }
+
+    it('no se pueden comer antes de cocinarlas ni se listan las de una comida futura', async () => {
+      const dish = await addDish(ana, 'Guiso de lentejas');
+      const { leftoverId } = await cookWithLeftovers(ana, dish.id, 1, 'LUNCH');
+
+      expect((await request(app).get('/api/meals/leftovers').set('Authorization', as(ana))).body).toEqual([]);
+      expect((await eatLeftovers(ana, leftoverId, 0, 'DINNER')).status).toBe(409);
+      expect((await eatLeftovers(ana, leftoverId, 1, 'DINNER')).status).toBe(201);
+    });
+
+    it('el vencimiento se mide contra la fecha de la comida que las consume', async () => {
+      const dish = await addDish(ana, 'Guiso de lentejas');
+      const { leftoverId } = await cookWithLeftovers(ana, dish.id, -10, 'DINNER');
+
+      expect((await eatLeftovers(ana, leftoverId, -6, 'LUNCH')).status).toBe(409);
+      expect((await eatLeftovers(ana, leftoverId, -7, 'LUNCH')).status).toBe(201);
+    });
+
+    it('volver a dejar sobras de unas sobras hereda su vencimiento', async () => {
+      const dish = await addDish(ana, 'Guiso de lentejas');
+      const first = await cookWithLeftovers(ana, dish.id, -1, 'DINNER');
+      const eaten = await eatLeftovers(ana, first.leftoverId, 0, 'LUNCH');
+
+      const again = await request(app)
+        .post(`/api/meals/entries/${eaten.body.id}/leftovers`)
+        .set('Authorization', as(ana));
+      expect(again.body.leftover.expiresOn).toBe(first.expiresOn);
+    });
+
+    it('reemplazar libera las sobras que consumía y no deja cambiar el plato si las suyas ya se comieron', async () => {
+      const guiso = await addDish(ana, 'Guiso de lentejas');
+      const tarta = await addDish(ana, 'Tarta de verdura');
+      const cooked = await cookWithLeftovers(ana, guiso.id, -1, 'DINNER');
+      const eaten = await eatLeftovers(ana, cooked.leftoverId, 0, 'LUNCH');
+
+      const blocked = await request(app)
+        .put(`/api/meals/entries/${cooked.meal.id}`)
+        .set('Authorization', as(ana))
+        .send({ kind: 'DISH', dishId: tarta.id });
+      expect(blocked.status).toBe(409);
+
+      const same = await request(app)
+        .put(`/api/meals/entries/${eaten.body.id}`)
+        .set('Authorization', as(ana))
+        .send({ kind: 'LEFTOVER', leftoverId: cooked.leftoverId });
+      expect(same.status).toBe(200);
+
+      const released = await request(app)
+        .put(`/api/meals/entries/${eaten.body.id}`)
+        .set('Authorization', as(ana))
+        .send({ kind: 'SKIPPED' });
+      expect(released.status).toBe(200);
+      const pending = await request(app).get('/api/meals/leftovers').set('Authorization', as(ana));
+      expect(pending.body.map((l: MealLeftover) => l.id)).toEqual([cooked.leftoverId]);
+    });
+  });
+
   describe('otra cosa y ajustes', () => {
     it('autocompleta con los textos distintos del hogar, el más reciente primero', async () => {
       await addMeal(ana, { date: day(-3), slot: 'LUNCH', kind: 'OTHER', name: 'pizza' });
@@ -441,7 +511,7 @@ describe('meals routes (integration)', () => {
         ['LEFTOVER', betoDishes.body[0].id],
         ['DISH', betoDishes.body[0].id],
       ]);
-      expect(betoMeals[1].leftover).toMatchObject({ consumed: true });
+      expect(betoMeals[1]?.leftover).toMatchObject({ consumed: true });
       const settings = await request(app).get('/api/meals/settings').set('Authorization', as(beto));
       expect(settings.body.repeatWindowDays).toBe(9);
       expect(await prisma.mealLeftover.count({ where: { householdId: await householdIdOf(ana.id) } })).toBe(1);

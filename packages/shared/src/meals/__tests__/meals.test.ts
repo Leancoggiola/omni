@@ -21,6 +21,11 @@ describe('normalizeDishName', () => {
     expect(normalizeDishName('Albóndigas con arroz')).toBe(normalizeDishName('albondigas CON arroz'));
   });
 
+  it('conserva la ñ', () => {
+    expect(normalizeDishName('Ñoquis')).toBe('ñoquis');
+    expect(normalizeDishName('Ñoquis')).not.toBe(normalizeDishName('Noquis'));
+  });
+
   it('los 12 platos típicos son distintos entre sí', () => {
     expect(TYPICAL_DISHES).toHaveLength(12);
     expect(new Set(TYPICAL_DISHES.map(normalizeDishName)).size).toBe(12);

@@ -6,38 +6,38 @@
 
 Todo es por hogar (`householdId`). Platos y comidas guardan `createdById` / `updatedById` (nullable, `SetNull` al borrar la cuenta), como Alacena. Migración `20261201120000_meals`.
 
-| Tabla          | Rol                                                                                                                                                                                                                                            |
-| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `MealDish`     | Plato del catálogo: `name` (1 a 60), `nameNormalized` (único por hogar, `normalizeDishName`: sin mayúsculas, tildes ni espacios de más), `slot` (`LUNCH` \| `DINNER` \| `BOTH`), `effort` opcional (`QUICK` \| `ELABORATE`) y `pausedAt`.      |
-| `Meal`         | Lo que se comió en un turno: `date` (día AR, `@db.Date`) + `slot` (`LUNCH` \| `DINNER`), **único por hogar + fecha + turno**. `kind` `DISH` \| `LEFTOVER` \| `OTHER` \| `SKIPPED`; `dishId` (`SetNull` al borrar el plato); `name`; `isCheat`. |
-| `MealLeftover` | Sobras de una comida con plato: `sourceMealId` único (`Cascade`), `dishId` (`Cascade`), `expiresOn` = fecha de la comida + 3 días, `consumedByMealId` único (`SetNull`): la comida de sobras que las consumió.                                 |
-| `MealSettings` | Ajustes del hogar: `repeatWindowDays` (1 a 14, default 4). Sin fila, vale el default.                                                                                                                                                          |
+| Tabla          | Rol                                                                                                                                                                                                                                              |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `MealDish`     | Plato del catálogo: `name` (1 a 60), `nameNormalized` (único por hogar, `normalizeDishName`: sin mayúsculas, tildes ni espacios de más, con ñ), `slot` (`LUNCH` \| `DINNER` \| `BOTH`), `effort` opcional (`QUICK` \| `ELABORATE`) y `pausedAt`. |
+| `Meal`         | Lo que se comió en un turno: `date` (día AR, `@db.Date`) + `slot` (`LUNCH` \| `DINNER`), **único por hogar + fecha + turno**. `kind` `DISH` \| `LEFTOVER` \| `OTHER` \| `SKIPPED`; `dishId` (`SetNull` al borrar el plato); `name`; `isCheat`.   |
+| `MealLeftover` | Sobras de una comida con plato: `sourceMealId` único (`Cascade`), `dishId` (`Cascade`), `expiresOn` = fecha de la comida + 3 días, `consumedByMealId` único (`SetNull`): la comida de sobras que las consumió.                                   |
+| `MealSettings` | Ajustes del hogar: `repeatWindowDays` (1 a 14, default 4). Sin fila, vale el default.                                                                                                                                                            |
 
 - **Nombre guardado:** cada comida guarda el nombre del plato al registrarse (o el texto libre de `OTHER`); renombrar o borrar el plato no toca el historial. `SKIPPED` no lleva nombre.
-- **Sobras pendientes:** sin consumir y con `expiresOn >= hoy`. Vencen solas, sin aviso. Una sobra consumida sigue existiendo: la comida de origen muestra «Dejó sobras» (`leftover.consumed`).
-- Borrar el plato borra sus sobras; borrar la comida de origen también. Borrar la comida que las consumió las devuelve a pendientes.
+- **Sobras pendientes:** de una comida que ya pasó, sin consumir y con `expiresOn >= hoy`. Para comerlas en un turno tienen que venir de un turno anterior y no estar vencidas en la fecha de esa comida (así se pueden cargar comidas pasadas). Vencen solas, sin aviso. Una sobra consumida sigue existiendo: la comida de origen muestra «Dejó sobras» (`leftover.consumed`). Una comida de sobras que vuelve a dejar sobras hereda el vencimiento de las que consumió: encadenarlas no las estira.
+- Borrar el plato borra todas sus sobras, pendientes o ya comidas; borrar la comida de origen también. Borrar la comida que las consumió las devuelve a pendientes.
 
 ## Endpoints (`/api/meals`, JWT; escrituras con `withHousehold`)
 
 Rutas en `API_PATHS.meals`. Un recurso de otro hogar responde 404.
 
-| Método y ruta                                 | Qué hace                                                                                                                                                             |
-| --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `GET /dishes?status=ACTIVE\|PAUSED&q=`        | Catálogo A-Z (`compareNames`) con `lastEatenOn` (última comida con ese plato, sobras incluidas). `q` busca sin mayúsculas ni tildes.                                 |
-| `POST /dishes`                                | Alta. Nombre repetido → 409 «Ya tienen un plato con ese nombre.»                                                                                                     |
-| `POST /dishes/bulk`                           | Típicos del primer uso (`{ names }`, hasta 50): entran como `BOTH`, sin esfuerzo. Saltea los que ya están y devuelve solo los creados (201).                         |
-| `PATCH /dishes/:id`                           | Edita nombre, turno o esfuerzo (409 si el nombre choca).                                                                                                             |
-| `POST /dishes/:id/pause` · `/unpause`         | Pausa o reactiva. Idempotente.                                                                                                                                       |
-| `DELETE /dishes/:id`                          | 204. Borra sus sobras; el historial queda con `dishId: null` y su nombre.                                                                                            |
-| `GET /suggestion?date&slot&exclude=id,id`     | Sorteo (ver abajo). Responde `{ suggestion: { dish, daysSinceLastEaten, fallback }, reason: null }` o `{ suggestion: null, reason: 'NO_DISHES' \| 'EXHAUSTED' }`.    |
-| `GET /entries?page=`                          | Historial por días con comidas, más nuevo primero, 10 días por página (`PaginatedResponse<MealDay>`; `total` = días). Los turnos vacíos los completa el cliente.     |
-| `POST /entries`                               | Registra `{ date, slot, kind, … }`. Fecha entre 30 días atrás y mañana (400). Turno ocupado → 409 con `mealSlotTakenMessage` («La cena de hoy ya está registrada.»). |
-| `PUT /entries/:id`                            | Reemplaza lo que se comió (`{ kind, … }`, sin fecha ni turno). Libera las sobras que consumía y, si cambia el plato, borra las que había dejado.                     |
-| `DELETE /entries/:id`                         | 204.                                                                                                                                                                 |
-| `POST /entries/:id/leftovers` · `DELETE` ídem | «Quedaron sobras» / «Ya no quedan sobras». Solo una comida con plato deja sobras (409). Devuelve la comida.                                                          |
-| `GET /leftovers`                              | Sobras pendientes, la que vence primero arriba, con `cookedOn` y `expiresOn`.                                                                                        |
-| `GET /other-names?q=`                         | Autocompletado de «Comimos otra cosa»: textos distintos del hogar (sin mayúsculas ni tildes), el más reciente primero, hasta 10.                                     |
-| `GET /settings` · `PUT /settings`             | `{ repeatWindowDays, leftoverDays }`; `leftoverDays` (3) es fijo y solo se informa.                                                                                  |
+| Método y ruta                                 | Qué hace                                                                                                                                                                         |
+| --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GET /dishes?status=ACTIVE\|PAUSED&q=`        | Catálogo A-Z (`compareNames`) con `lastEatenOn` (última comida con ese plato, sobras incluidas). `q` busca sin mayúsculas ni tildes.                                             |
+| `POST /dishes`                                | Alta. Nombre repetido → 409 «Ya tienen un plato con ese nombre.»                                                                                                                 |
+| `POST /dishes/bulk`                           | Típicos del primer uso (`{ names }`, hasta 50): entran como `BOTH`, sin esfuerzo. Saltea los que ya están y devuelve solo los creados (201).                                     |
+| `PATCH /dishes/:id`                           | Edita nombre, turno o esfuerzo (409 si el nombre choca).                                                                                                                         |
+| `POST /dishes/:id/pause` · `/unpause`         | Pausa o reactiva. Idempotente.                                                                                                                                                   |
+| `DELETE /dishes/:id`                          | 204. Borra sus sobras; el historial queda con `dishId: null` y su nombre.                                                                                                        |
+| `GET /suggestion?date&slot&exclude=id,id`     | Sorteo (ver abajo). Responde `{ suggestion: { dish, daysSinceLastEaten, fallback }, reason: null }` o `{ suggestion: null, reason: 'NO_DISHES' \| 'EXHAUSTED' }`.                |
+| `GET /entries?page=`                          | Historial por días con comidas, más nuevo primero, 10 días por página (`PaginatedResponse<MealDay>`; `total` = días). Los turnos vacíos los completa el cliente.                 |
+| `POST /entries`                               | Registra `{ date, slot, kind, … }`. Fecha entre 30 días atrás y mañana (400). Turno ocupado → 409 con `mealSlotTakenMessage` («La cena de hoy ya está registrada.»).             |
+| `PUT /entries/:id`                            | Reemplaza lo que se comió (`{ kind, … }`, sin fecha ni turno). Libera las sobras que consumía y, si cambia el plato, borra las que había dejado (409 si esas ya se comieron).    |
+| `DELETE /entries/:id`                         | 204.                                                                                                                                                                             |
+| `POST /entries/:id/leftovers` · `DELETE` ídem | «Quedaron sobras» / «Ya no quedan sobras». Solo una comida con plato deja sobras (409). Devuelve la comida.                                                                      |
+| `GET /leftovers`                              | Sobras pendientes, la que vence primero arriba, con `cookedOn` y `expiresOn`.                                                                                                    |
+| `GET /other-names?q=`                         | Autocompletado de «Comimos otra cosa»: textos distintos del hogar (sin mayúsculas ni tildes), el más reciente primero, hasta 10, mirando las últimas 500 comidas de «otra cosa». |
+| `GET /settings` · `PUT /settings`             | `{ repeatWindowDays, leftoverDays }`; `leftoverDays` (3) es fijo y solo se informa.                                                                                              |
 
 ### Cuerpo de una comida
 

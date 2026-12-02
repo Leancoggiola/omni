@@ -44,6 +44,8 @@ const DUPLICATE_DISH_MESSAGE = 'Ya tienen un plato con ese nombre.';
 const DISH_NOT_FOUND_MESSAGE = 'Ese plato ya no existe';
 const MEAL_NOT_FOUND_MESSAGE = 'Esa comida ya no existe';
 const LEFTOVER_GONE_MESSAGE = 'Esas sobras ya no están.';
+const LEFTOVERS_EATEN_MESSAGE = 'Las sobras de esta comida ya se comieron: borrá primero esa comida.';
+const OTHER_NAMES_SCAN_MAX = 500;
 const DATE_OUT_OF_RANGE_MESSAGE = 'La fecha tiene que estar entre los últimos 30 días y mañana.';
 
 const mealInclude = {
@@ -244,7 +246,7 @@ export async function setDishPaused(userId: string, dishId: string, paused: bool
   });
 }
 
-/** Borra el plato y sus sobras pendientes; las comidas del historial quedan con su nombre guardado. */
+/** Borra el plato y todas sus sobras (pendientes o ya comidas); las comidas del historial quedan con su nombre. */
 export async function deleteDish(userId: string, dishId: string): Promise<void> {
   await withHousehold(userId, async (tx, householdId) => {
     const { count } = await tx.mealDish.deleteMany({ where: { id: dishId, householdId } });
@@ -298,9 +300,19 @@ export async function getSuggestion(userId: string, params: MealSuggestionParams
  */
 export async function listMeals(userId: string, params: ListMealsParams): Promise<PaginatedResponse<MealDay>> {
   const householdId = await getHouseholdId(userId);
-  const days = await prisma.meal.groupBy({ by: ['date'], where: { householdId }, orderBy: { date: 'desc' } });
   const limit = MEAL_HISTORY_PAGE_DAYS;
-  const pageDates = days.slice((params.page - 1) * limit, params.page * limit).map(day => day.date);
+  const [days, [counted]] = await Promise.all([
+    prisma.meal.groupBy({
+      by: ['date'],
+      where: { householdId },
+      orderBy: { date: 'desc' },
+      skip: (params.page - 1) * limit,
+      take: limit,
+    }),
+    prisma.$queryRaw<{ total: bigint }[]>`
+      SELECT COUNT(DISTINCT "date") AS total FROM "Meal" WHERE "householdId" = ${householdId}`,
+  ]);
+  const pageDates = days.map(day => day.date);
   const rows = await prisma.meal.findMany({
     where: { householdId, date: { in: pageDates } },
     include: mealInclude,
@@ -315,7 +327,7 @@ export async function listMeals(userId: string, params: ListMealsParams): Promis
     const meals = (byDate.get(key) ?? []).sort((a, b) => SLOT_ORDER[a.slot] - SLOT_ORDER[b.slot]);
     return { date: key, meals };
   });
-  return { items, total: days.length, page: params.page, limit };
+  return { items, total: Number(counted?.total ?? 0), page: params.page, limit };
 }
 
 interface ResolvedContent {
@@ -326,15 +338,27 @@ interface ResolvedContent {
   leftoverId: string | null;
 }
 
+interface MealPlacement {
+  id: string | null;
+  date: string;
+  slot: MealSlot;
+}
+
+/** Orden cronológico de un turno: `YYYY-MM-DD:0` es el almuerzo y `:1` la cena de ese día. */
+function placementKey(date: string, slot: MealSlot): string {
+  return `${date}:${SLOT_ORDER[slot]}`;
+}
+
 /**
  * Traduce qué se comió a las columnas de la comida: el nombre del plato se guarda al registrar. Unas sobras tienen que
- * estar pendientes (sin consumir por otra comida y sin vencer); `mealId` es la comida que se está reemplazando, si hay.
+ * estar sin consumir por otra comida, venir de un turno anterior al de la comida (`target`) y no estar vencidas en su
+ * fecha; `target.id` es la comida que se está reemplazando, si hay.
  */
 async function resolveContent(
   tx: Client,
   householdId: string,
   content: MealContentPayload,
-  mealId: string | null
+  target: MealPlacement
 ): Promise<ResolvedContent> {
   switch (content.kind) {
     case 'DISH': {
@@ -344,13 +368,14 @@ async function resolveContent(
     case 'LEFTOVER': {
       const leftover = await tx.mealLeftover.findFirst({
         where: { id: content.leftoverId, householdId },
-        include: { dish: { select: { name: true } } },
+        include: { dish: { select: { name: true } }, sourceMeal: { select: { date: true, slot: true } } },
       });
       const pending =
         leftover &&
-        leftover.sourceMealId !== mealId &&
         leftover.consumedByMealId === null &&
-        toIsoDateString(leftover.expiresOn) >= appDateKey();
+        placementKey(toIsoDateString(leftover.sourceMeal.date), leftover.sourceMeal.slot) <
+          placementKey(target.date, target.slot) &&
+        toIsoDateString(leftover.expiresOn) >= target.date;
       if (!pending) throw new HttpError(409, LEFTOVER_GONE_MESSAGE);
       return {
         kind: 'LEFTOVER',
@@ -384,7 +409,7 @@ export async function createMeal(userId: string, dto: CreateMealPayload): Promis
   const today = appDateKey();
   if (!isMealDateInRange(dto.date, today)) throw new HttpError(400, DATE_OUT_OF_RANGE_MESSAGE);
   return withHousehold(userId, async (tx, householdId) => {
-    const content = await resolveContent(tx, householdId, dto, null);
+    const content = await resolveContent(tx, householdId, dto, { id: null, date: dto.date, slot: dto.slot });
     let mealId: string;
     try {
       const created = await tx.meal.create({
@@ -413,14 +438,22 @@ export async function createMeal(userId: string, dto: CreateMealPayload): Promis
 
 /**
  * Reemplaza lo que se comió en un turno (misma fecha y turno). Libera las sobras que consumía la comida anterior y, si
- * cambió el plato, borra las sobras que había dejado: eran del plato viejo.
+ * cambió el plato, borra las sobras que había dejado: eran del plato viejo. Si esas sobras ya se comieron, 409: la
+ * comida de sobras quedaría apuntando a un plato que según el historial nunca se cocinó.
  */
 export async function replaceMeal(userId: string, mealId: string, dto: MealContentPayload): Promise<Meal> {
   return withHousehold(userId, async (tx, householdId) => {
     const current = await findHouseholdMeal(tx, householdId, mealId);
     await tx.mealLeftover.updateMany({ where: { consumedByMealId: mealId }, data: { consumedByMealId: null } });
-    const content = await resolveContent(tx, householdId, dto, mealId);
-    if (content.dishId !== current.dishId) await tx.mealLeftover.deleteMany({ where: { sourceMealId: mealId } });
+    const content = await resolveContent(tx, householdId, dto, {
+      id: mealId,
+      date: toIsoDateString(current.date),
+      slot: current.slot,
+    });
+    if (content.dishId !== current.dishId) {
+      if (current.leftover?.consumedByMealId) throw new HttpError(409, LEFTOVERS_EATEN_MESSAGE);
+      await tx.mealLeftover.deleteMany({ where: { sourceMealId: mealId } });
+    }
     await tx.meal.update({
       where: { id: mealId },
       data: {
@@ -446,19 +479,25 @@ export async function deleteMeal(userId: string, mealId: string): Promise<void> 
 
 /**
  * «Quedaron sobras»: solo una comida con plato puede dejarlas y vencen `MEAL_LEFTOVER_DAYS` días después de la comida.
- * Si ya estaban marcadas devuelve la comida tal cual.
+ * Una comida de sobras que vuelve a dejar sobras hereda el vencimiento de las que consumió: encadenarlas no las
+ * estira. Si ya estaban marcadas devuelve la comida tal cual.
  */
 export async function markLeftovers(userId: string, mealId: string): Promise<Meal> {
   return withHousehold(userId, async (tx, householdId) => {
     const meal = await findHouseholdMeal(tx, householdId, mealId);
     if (meal.leftover) return mapMeal(meal);
     if (!meal.dishId) throw new HttpError(409, 'Solo una comida del catálogo puede dejar sobras.');
+    const consumed =
+      meal.kind === 'LEFTOVER'
+        ? await tx.mealLeftover.findUnique({ where: { consumedByMealId: meal.id }, select: { expiresOn: true } })
+        : null;
     await tx.mealLeftover.create({
       data: {
         householdId,
         dishId: meal.dishId,
         sourceMealId: meal.id,
-        expiresOn: parseIsoDateString(addDaysToIsoDate(toIsoDateString(meal.date), MEAL_LEFTOVER_DAYS)),
+        expiresOn:
+          consumed?.expiresOn ?? parseIsoDateString(addDaysToIsoDate(toIsoDateString(meal.date), MEAL_LEFTOVER_DAYS)),
       },
     });
     return mapMeal(await findHouseholdMeal(tx, householdId, mealId));
@@ -474,11 +513,17 @@ export async function unmarkLeftovers(userId: string, mealId: string): Promise<M
   });
 }
 
-/** Sobras pendientes (sin consumir y sin vencer), la que vence primero arriba. */
+/** Sobras pendientes (de una comida que ya pasó, sin consumir y sin vencer), la que vence primero arriba. */
 export async function listLeftovers(userId: string): Promise<MealLeftover[]> {
   const householdId = await getHouseholdId(userId);
+  const today = parseIsoDateString(appDateKey());
   const rows = await prisma.mealLeftover.findMany({
-    where: { householdId, consumedByMealId: null, expiresOn: { gte: parseIsoDateString(appDateKey()) } },
+    where: {
+      householdId,
+      consumedByMealId: null,
+      expiresOn: { gte: today },
+      sourceMeal: { date: { lte: today } },
+    },
     include: { dish: { select: { name: true } }, sourceMeal: { select: { date: true } } },
     orderBy: [{ expiresOn: 'asc' }, { createdAt: 'asc' }, { id: 'asc' }],
   });
@@ -494,7 +539,7 @@ export async function listLeftovers(userId: string): Promise<MealLeftover[]> {
 
 /**
  * Autocompletado de «Comimos otra cosa»: textos distintos que el hogar ya cargó (sin distinguir mayúsculas ni tildes),
- * el más reciente primero y con la última forma en que se escribió.
+ * el más reciente primero y con la última forma en que se escribió. Mira las últimas `OTHER_NAMES_SCAN_MAX` comidas.
  */
 export async function listOtherNames(userId: string, params: MealOtherNamesParams): Promise<string[]> {
   const householdId = await getHouseholdId(userId);
@@ -502,6 +547,7 @@ export async function listOtherNames(userId: string, params: MealOtherNamesParam
     where: { householdId, kind: 'OTHER', name: { not: null } },
     select: { name: true },
     orderBy: [{ date: 'desc' }, { updatedAt: 'desc' }],
+    take: OTHER_NAMES_SCAN_MAX,
   });
   const q = params.q ? normalizeDishName(params.q) : '';
   const seen = new Set<string>();

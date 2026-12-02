@@ -18,14 +18,21 @@ const WEEKDAYS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
+/** Conserva la virgulilla de la ñ y descarta cualquier otra marca diacrítica (tildes, diéresis). */
+function keepEnye(mark: string, offset: number, text: string): string {
+  return mark === '\u0303' && /[nN]/.test(text[offset - 1] ?? '') ? mark : '';
+}
+
 /**
  * Clave de un plato para detectar repetidos: sin espacios de más, sin mayúsculas y sin tildes («Guiso de Lentejas» y
- * «guiso de lentéjas» son el mismo plato). La usan la API (único por hogar) y los clientes (aviso antes del POST).
+ * «guiso de lentéjas» son el mismo plato), pero con ñ («año» no es «ano»). La usan la API (único por hogar) y los
+ * clientes (aviso antes del POST).
  */
 export function normalizeDishName(name: string): string {
   return name
     .normalize('NFD')
-    .replace(/\p{Diacritic}/gu, '')
+    .replace(/\p{Diacritic}/gu, keepEnye)
+    .normalize('NFC')
     .toLowerCase()
     .trim()
     .replace(/\s+/g, ' ');
