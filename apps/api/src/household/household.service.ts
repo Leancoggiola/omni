@@ -13,6 +13,7 @@ import { lockHouseholds, prisma } from '../common/db';
 import type { PrismaTransactionClient } from '../common/db';
 import { HttpError } from '../common/http';
 import { toIsoDateTimeString } from '../common/utils/lifestyle';
+import { copyMealsToHousehold, mergeMealsIntoHousehold } from '../meals/meals.household';
 
 const INVALID_CODE_MESSAGE = 'El código no es válido o ya venció';
 
@@ -245,6 +246,7 @@ export async function previewInvite(userId: string, code: string): Promise<House
 
 /**
  * Une el hogar de quien acepta al que generó el código, dentro de una transacción con lock sobre ambos hogares.
+ * Comidas sigue el mismo criterio (`mergeMealsIntoHousehold`).
  * Los repetidos se resuelven a favor del hogar que recibe; los ítems de lista de compras de quien se une que apuntaban a
  * un producto descartado pasan a apuntar al producto equivalente del hogar que recibe. Un producto de alacena está
  * repetido si coincide el nombre o el código de barras: el código de uno descartado no se traslada al que queda.
@@ -323,6 +325,7 @@ export async function acceptInvite(userId: string, code: string): Promise<Househ
       where: { householdId: ownHouseholdId },
       data: { householdId: targetHouseholdId },
     });
+    await mergeMealsIntoHousehold(tx, ownHouseholdId, targetHouseholdId);
 
     await tx.householdMember.update({
       where: { userId },
@@ -336,7 +339,8 @@ export async function acceptInvite(userId: string, code: string): Promise<Househ
 
 /**
  * Quien se va recibe un hogar nuevo con una copia del estado actual; quien se queda conserva todo. No requiere
- * aprobación del otro. La copia conserva la autoría y reapunta la lista de compras a los productos copiados.
+ * aprobación del otro. La copia conserva la autoría y reapunta la lista de compras a los productos copiados; Comidas
+ * se copia con `copyMealsToHousehold`.
  */
 export async function leaveHousehold(userId: string): Promise<HouseholdInfo> {
   await prisma.$transaction(async tx => {
@@ -378,6 +382,8 @@ export async function leaveHousehold(userId: string): Promise<HouseholdInfo> {
           : null,
       })),
     });
+
+    await copyMealsToHousehold(tx, householdId, fresh.id);
 
     await tx.householdMember.update({ where: { userId }, data: { householdId: fresh.id, joinedAt: now } });
   }, MEMBERSHIP_TX_OPTIONS);

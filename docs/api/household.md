@@ -1,6 +1,6 @@
 # Hogar compartido (#59 / #222)
 
-Dos personas comparten alacena (productos y lista de compras) y la lista de películas y series. Gimnasio, gastos y el resto siguen siendo por usuario.
+Dos personas comparten alacena (productos y lista de compras), la lista de películas y series y Comidas (catálogo, historial, sobras y ajustes). Gimnasio, gastos y el resto siguen siendo por usuario.
 
 ## Modelo
 
@@ -31,6 +31,7 @@ Endpoints de la lista de compras que cambian ítems (todos con `withHousehold`):
 - **Invitación:** un código vivo por hogar (generar otro revoca el anterior). Vencido, usado, revocado o inexistente responden igual (404). `preview` y `accept` comparten un rate limit estricto (10 por 15 min); generar el código tiene el suyo, más laxo. Rotar `JWT_REFRESH_SECRET` invalida las invitaciones pendientes, porque la clave del HMAC deriva de él.
 - **Unión:** los repetidos (película por `tmdbId` + tipo, producto por nombre normalizado o, si no, por código de barras) quedan con el registro del hogar que recibe; el código de un producto descartado no se traslada al que queda. Los ítems de compra que apuntaban a un producto descartado pasan al equivalente del hogar que recibe.
 - **Desvincular:** quien se va recibe un hogar nuevo con una copia del estado actual, códigos de barras incluidos; quien se queda conserva todo. No requiere aprobación.
+- **Comidas** (`MealDish`, `Meal`, `MealLeftover`, `MealSettings`): al unirse, los platos repetidos por nombre normalizado quedan con el del hogar que recibe (comidas y sobras pasan al que queda) y en un choque de fecha + turno queda la comida del hogar que recibe; al desvincularse, quien se va recibe una copia de todo. Detalle en [meals.md](./meals.md).
 - **Borrar la cuenta** equivale a desvincular sin copia; el hogar se elimina solo si era el último integrante.
 
 ## Endpoints
