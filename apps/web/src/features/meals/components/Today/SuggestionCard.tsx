@@ -26,7 +26,7 @@ interface SuggestionCardProps {
 function suggestionWhy(pick: MealSuggestionPick): string {
   if (pick.daysSinceLastEaten === null) return 'Todavía no lo comieron.';
   if (pick.fallback) return 'Es el plato que hace más que no comen.';
-  return `Hace ${pick.daysSinceLastEaten} días que no la comen.`;
+  return `Hace ${pick.daysSinceLastEaten} días que no lo comen.`;
 }
 
 /**
