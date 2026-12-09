@@ -1,3 +1,4 @@
+import { isMealsKey } from '@omni/shared/meals';
 import { useSWRConfig } from 'swr';
 
 import { api, API_KEYS } from '@/shared/api';
@@ -6,7 +7,7 @@ import type { CreatedHouseholdInvite, HouseholdInvitePreview } from '@omni/share
 
 /**
  * Acciones sobre el hogar. Unirse o desvincularse cambia qué ítems son "míos", así que además del hogar se
- * invalida la lista de media (la alacena todavía no tiene cliente).
+ * invalidan la lista de media y todas las keys de Comidas (catálogo, historial y sobras son del hogar).
  */
 export function useHouseholdActions() {
   const { mutate } = useSWRConfig();
@@ -14,7 +15,7 @@ export function useHouseholdActions() {
   const refreshHousehold = () => mutate(API_KEYS.household.current);
 
   const refreshSharedData = async () => {
-    await Promise.all([mutate(API_KEYS.household.current), mutate(API_KEYS.media.list)]);
+    await Promise.all([mutate(API_KEYS.household.current), mutate(API_KEYS.media.list), mutate(isMealsKey)]);
   };
 
   const createInvite = async () => {

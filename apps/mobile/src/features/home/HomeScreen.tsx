@@ -7,6 +7,7 @@ import { useAuth } from '@/core/auth';
 import { DisplayTitle, Paragraph, Screen, SectionCard } from '@/shared/ui';
 
 import { HolidaysCard } from './components/HolidaysCard';
+import { MealsCard } from './components/MealsCard';
 import { WatchingCard } from './components/WatchingCard';
 import { WeatherCard } from './components/WeatherCard';
 
@@ -15,7 +16,7 @@ const GREETING_LINE_HEIGHT = 24;
 
 /**
  * Inicio (= `HomeMainCard` de web): una card glass con el saludo, el nombre en `display` y las efemérides adentro,
- * sin `ScreenHeader`. Debajo van los widgets fijos, en orden: Clima y "Seguís viendo". `Screen` ya reserva el lugar de la tab bar.
+ * sin `ScreenHeader`. Debajo van los widgets fijos, en orden: Clima, Comidas y "Seguís viendo". `Screen` ya reserva el lugar de la tab bar.
  */
 export function HomeScreen() {
   const { user, isLoading } = useAuth();
@@ -55,6 +56,7 @@ export function HomeScreen() {
           <HolidaysCard />
         </SectionCard>
         <WeatherCard />
+        <MealsCard />
         <WatchingCard />
       </ScrollView>
     </Screen>

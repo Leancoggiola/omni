@@ -4,8 +4,15 @@ import {
   TYPICAL_DISHES,
   addDaysToIsoDate,
   createMealSchema,
+  MEAL_DINNER_FROM_HOUR,
+  formatDaysSince,
+  formatMealDate,
   formatMealDayLabel,
+  formatMealTurn,
+  formatMealTurnWithArticle,
   isMealDateInRange,
+  mealSlotForHour,
+  nextOpenMeal,
   isMealsKey,
   mealContentSchema,
   mealSlotTakenMessage,
@@ -94,5 +101,47 @@ describe('isMealsKey', () => {
     expect(isMealsKey(`${API_PATHS.meals.suggestion}?slot=LUNCH`)).toBe(true);
     expect(isMealsKey(API_PATHS.pantry.products)).toBe(false);
     expect(isMealsKey(null)).toBe(false);
+  });
+});
+
+describe('próxima comida', () => {
+  const today = '2026-11-30';
+
+  it('antes de las 16 h es el almuerzo y después la cena', () => {
+    expect(mealSlotForHour(15)).toBe('LUNCH');
+    expect(mealSlotForHour(MEAL_DINNER_FROM_HOUR)).toBe('DINNER');
+  });
+
+  it('salta los turnos ya registrados hasta el almuerzo de mañana', () => {
+    expect(nextOpenMeal(today, 10, [])).toEqual({ date: today, slot: 'LUNCH' });
+    expect(nextOpenMeal(today, 10, [{ date: today, slot: 'LUNCH' }])).toEqual({ date: today, slot: 'DINNER' });
+    expect(nextOpenMeal(today, 20, [{ date: today, slot: 'DINNER' }])).toEqual({ date: '2026-12-01', slot: 'LUNCH' });
+  });
+
+  it('a la noche no vuelve al almuerzo de hoy aunque no esté registrado', () => {
+    expect(nextOpenMeal(today, 20, [])).toEqual({ date: today, slot: 'DINNER' });
+  });
+
+  it('con todo registrado devuelve la cena de mañana', () => {
+    const taken = [
+      { date: today, slot: 'DINNER' as const },
+      { date: '2026-12-01', slot: 'LUNCH' as const },
+      { date: '2026-12-01', slot: 'DINNER' as const },
+    ];
+    expect(nextOpenMeal(today, 20, taken)).toEqual({ date: '2026-12-01', slot: 'DINNER' });
+  });
+
+  it('arma el nombre del turno con y sin artículo', () => {
+    expect(formatMealTurn({ date: today, slot: 'DINNER' }, today)).toBe('Cena de hoy');
+    expect(formatMealTurn({ date: '2026-12-01', slot: 'LUNCH' }, today)).toBe('Almuerzo de mañana');
+    expect(formatMealTurn({ date: '2026-11-29', slot: 'DINNER' }, '2026-12-01')).toBe('Cena del domingo 29/11');
+    expect(formatMealTurnWithArticle({ date: '2026-11-28', slot: 'LUNCH' }, today)).toBe(
+      'el almuerzo del sábado 28/11'
+    );
+  });
+
+  it('formatea el día y cuánto hace que no comen un plato', () => {
+    expect(formatMealDate(today)).toBe('lunes 30/11');
+    expect([null, 0, 1, 9].map(formatDaysSince)).toEqual(['Nunca', 'Hoy', 'Ayer', 'Hace 9 días']);
   });
 });

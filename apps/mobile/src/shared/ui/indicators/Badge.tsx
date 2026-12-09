@@ -4,7 +4,7 @@ import { XStack } from 'tamagui';
 import { Paragraph } from '../Paragraph';
 import type { InlineAlign } from '../types';
 
-export type BadgeColor = 'accent' | 'dimmed' | 'success' | 'warning';
+export type BadgeColor = 'accent' | 'primary' | 'destructive' | 'dimmed' | 'success' | 'warning';
 type BadgeVariant = 'filled' | 'light' | 'outline';
 type BadgeSize = 'sm' | 'md';
 
@@ -28,6 +28,20 @@ const BADGE_TOKENS = {
     surface: 'accentSurface',
     text: 'accent',
     border: 'accentBorder',
+  },
+  primary: {
+    fill: 'primaryFill',
+    onFill: 'onPrimaryFill',
+    surface: 'primarySurface',
+    text: 'primary',
+    border: 'primaryBorder',
+  },
+  destructive: {
+    fill: 'destructiveFill',
+    onFill: 'onDestructive',
+    surface: 'errorSurface',
+    text: 'destructive',
+    border: 'destructiveBorder',
   },
   dimmed: {
     fill: 'dimmed',
@@ -60,7 +74,8 @@ const SIZES = {
 
 /**
  * Equivalente de `Badge` de Mantine: pill en mayúsculas, 700. `color`: `accent` es el terracota del tipo de media;
- * `dimmed`, el gris de "Próximamente"; `success`, lo terminado o a favor ("Saldada", "Te deben"); `warning`, el ámbar
+ * `primary`, la marca («De sobras», «Rápida»); `destructive`, lo que es
+ * una excepción («Cheat meal»); `dimmed`, el gris de "Próximamente"; `success`, lo terminado o a favor ("Saldada", "Te deben"); `warning`, el ámbar
  * de "Por vencer" (de un solo tono: va en `outline`, no hay un wash legible).
  */
 export function Badge({ children, color, variant = 'light', size = 'sm', alignSelf = 'flex-start' }: BadgeProps) {

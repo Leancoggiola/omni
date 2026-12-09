@@ -21,6 +21,11 @@ jest.mock('./components/WeatherCard', () => {
   return { WeatherCard: () => <Text>Clima</Text> };
 });
 
+jest.mock('./components/MealsCard', () => {
+  const { Text } = jest.requireActual('react-native');
+  return { MealsCard: () => <Text>Comidas</Text> };
+});
+
 jest.mock('./components/WatchingCard', () => {
   const { Text } = jest.requireActual('react-native');
   return { WatchingCard: () => <Text>Seguís viendo</Text> };
@@ -41,6 +46,7 @@ describe('HomeScreen', () => {
     expect(screen.getByText('Admin Omni')).toBeTruthy();
     expect(screen.getByText('Efemérides de hoy')).toBeTruthy();
     expect(screen.getByText('Clima')).toBeTruthy();
+    expect(screen.getByText('Comidas')).toBeTruthy();
     expect(screen.getByText('Seguís viendo')).toBeTruthy();
     expect(screen.queryByText('Bienvenido a Omni')).toBeNull();
   });

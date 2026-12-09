@@ -17,6 +17,7 @@ export const SESSION_ROUTES = [
   'gym/index',
   'gym/plans',
   'gym/reorder',
+  'meals',
   'split-expenses/[id]',
   'split-expenses/friends',
 ];

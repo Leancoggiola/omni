@@ -67,9 +67,19 @@ export {
   MEAL_SLOT_LABELS,
   addDaysToIsoDate,
   daysBetweenIsoDates,
+  formatMealDate,
   formatMealDayLabel,
   isMealDateInRange,
   isMealsKey,
   mealSlotTakenMessage,
   normalizeDishName,
 } from './presentation';
+export {
+  MEAL_DINNER_FROM_HOUR,
+  formatDaysSince,
+  formatMealTurn,
+  formatMealTurnWithArticle,
+  mealSlotForHour,
+  nextOpenMeal,
+} from './nextMeal';
+export type { MealTurn } from './nextMeal';

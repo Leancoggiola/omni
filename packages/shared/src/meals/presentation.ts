@@ -60,10 +60,15 @@ export function formatMealDayLabel(date: string, today: string): string {
   if (offset === 0) return 'hoy';
   if (offset === 1) return 'mañana';
   if (offset === -1) return 'ayer';
+  return `el ${formatMealDate(date)}`;
+}
+
+/** «lunes 30/11»: el día de la semana y la fecha, para los títulos de un día. */
+export function formatMealDate(date: string): string {
   const day = parseIsoDateString(date);
   const dd = String(day.getUTCDate()).padStart(2, '0');
   const mm = String(day.getUTCMonth() + 1).padStart(2, '0');
-  return `el ${WEEKDAYS[day.getUTCDay()]} ${dd}/${mm}`;
+  return `${WEEKDAYS[day.getUTCDay()]} ${dd}/${mm}`;
 }
 
 /** «La cena de hoy ya está registrada.» / «El almuerzo del lunes 30/11 ya está registrado.»: el 409 de un turno ocupado. */
