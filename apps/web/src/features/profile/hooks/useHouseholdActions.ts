@@ -5,9 +5,11 @@ import { api, SWR_KEYS } from '@/shared/api';
 
 import type { CreatedHouseholdInvite, HouseholdInvitePreview } from '@omni/shared/household';
 
+import { isMealsKey } from '@omni/shared/meals';
+
 /**
  * Acciones sobre el hogar. Unirse o desvincularse cambia qué ítems son "míos", así que además del hogar se
- * invalida la lista de media (la alacena todavía no tiene cliente). La lista es `useSWRImmutable`, que no revalida
+ * invalida la lista de media y todas las keys de Comidas (catálogo, historial, sobras y ajustes son del hogar). La lista es `useSWRImmutable`, que no revalida
  * sola: se vacía su key para que el próximo montaje la pida de nuevo. El hogar es `useSWR`: alcanza con `mutate(key)`.
  */
 export function useHouseholdActions() {
@@ -19,6 +21,7 @@ export function useHouseholdActions() {
     await Promise.all([
       mutate(SWR_KEYS.household.current),
       mutate(SWR_KEYS.media.list, undefined, { revalidate: true }),
+      mutate(isMealsKey),
     ]);
   }, [mutate]);
 

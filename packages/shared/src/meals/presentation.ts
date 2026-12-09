@@ -1,8 +1,9 @@
 import { API_PATHS } from '../api/paths';
 import { parseIsoDateString } from '../common/dates';
-import { MEAL_FUTURE_DAYS, MEAL_PAST_DAYS } from './constants';
+import { MEAL_DINNER_FROM_HOUR, MEAL_FUTURE_DAYS, MEAL_PAST_DAYS } from './constants';
 
 import type { MealDishEffort, MealDishSlot, MealSlot } from './constants';
+import type { Meal, MealTarget } from './types';
 
 export const MEAL_SLOT_LABELS: Record<MealSlot, string> = { LUNCH: 'Almuerzo', DINNER: 'Cena' };
 
@@ -76,4 +77,22 @@ export function mealSlotTakenMessage(date: string, slot: MealSlot, today: string
 /** Todas las keys de Comidas: un write las invalida juntas. La usan web y mobile como filtro de `mutate`. */
 export function isMealsKey(key: unknown): boolean {
   return typeof key === 'string' && key.startsWith(API_PATHS.meals.root);
+}
+
+/**
+ * La «próxima comida»: antes de `MEAL_DINNER_FROM_HOUR` (hora local del dispositivo) arranca por el almuerzo de hoy y
+ * después por la cena; si ese turno ya está registrado pasa al siguiente (cena → almuerzo de mañana). Mañana es lo más
+ * lejos que se puede cargar: con todo registrado devuelve la cena de mañana. La usan la pantalla Hoy y el widget de
+ * Inicio de web y mobile.
+ */
+export function nextMealTarget(meals: readonly Pick<Meal, 'date' | 'slot'>[], today: string, hour: number): MealTarget {
+  const tomorrow = addDaysToIsoDate(today, 1);
+  const candidates: MealTarget[] = [
+    ...(hour < MEAL_DINNER_FROM_HOUR ? [{ date: today, slot: 'LUNCH' as const }] : []),
+    { date: today, slot: 'DINNER' },
+    { date: tomorrow, slot: 'LUNCH' },
+    { date: tomorrow, slot: 'DINNER' },
+  ];
+  const free = candidates.find(target => !meals.some(meal => meal.date === target.date && meal.slot === target.slot));
+  return free ?? { date: tomorrow, slot: 'DINNER' };
 }

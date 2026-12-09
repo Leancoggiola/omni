@@ -1,4 +1,5 @@
 export {
+  MEAL_DINNER_FROM_HOUR,
   MEAL_DISHES_BULK_MAX,
   MEAL_DISH_EFFORTS,
   MEAL_DISH_SLOTS,
@@ -60,6 +61,7 @@ export type {
   MealSettings,
   MealSuggestion,
   MealSuggestionPick,
+  MealTarget,
 } from './types';
 export {
   MEAL_DISH_EFFORT_LABELS,
@@ -71,5 +73,6 @@ export {
   isMealDateInRange,
   isMealsKey,
   mealSlotTakenMessage,
+  nextMealTarget,
   normalizeDishName,
 } from './presentation';

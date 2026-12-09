@@ -1,11 +1,12 @@
 import { Box, Stack } from '@mantine/core';
 
 import { HomeMainCard } from './components/HomeMainCard';
+import { MealsCard } from './components/MealsCard';
 import { WatchingCard } from './components/WatchingCard';
 
 import type { FC } from 'react';
 
-/** Inicio: la card principal (saludo y efemérides) y debajo la grilla de widgets, hoy solo "Seguís viendo". */
+/** Inicio: la card principal (saludo y efemérides) y debajo la grilla de widgets, "Seguís viendo" y Comidas. */
 export const HomePage: FC = () => {
   return (
     <Stack gap="md">
@@ -19,6 +20,7 @@ export const HomePage: FC = () => {
         }}
       >
         <WatchingCard />
+        <MealsCard />
       </Box>
     </Stack>
   );

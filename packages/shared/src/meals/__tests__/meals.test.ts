@@ -10,6 +10,7 @@ import {
   mealContentSchema,
   mealSlotTakenMessage,
   mealSuggestionSchema,
+  nextMealTarget,
   normalizeDishName,
   updateMealSettingsSchema,
 } from '..';
@@ -94,5 +95,28 @@ describe('isMealsKey', () => {
     expect(isMealsKey(`${API_PATHS.meals.suggestion}?slot=LUNCH`)).toBe(true);
     expect(isMealsKey(API_PATHS.pantry.products)).toBe(false);
     expect(isMealsKey(null)).toBe(false);
+  });
+});
+
+describe('nextMealTarget', () => {
+  const today = '2026-11-30';
+
+  it('antes de las 16 es el almuerzo de hoy y después la cena', () => {
+    expect(nextMealTarget([], today, 12)).toEqual({ date: today, slot: 'LUNCH' });
+    expect(nextMealTarget([], today, 16)).toEqual({ date: today, slot: 'DINNER' });
+  });
+
+  it('si el turno ya está registrado pasa al siguiente', () => {
+    expect(nextMealTarget([{ date: today, slot: 'LUNCH' }], today, 12)).toEqual({ date: today, slot: 'DINNER' });
+    expect(nextMealTarget([{ date: today, slot: 'DINNER' }], today, 20)).toEqual({ date: '2026-12-01', slot: 'LUNCH' });
+  });
+
+  it('con todo registrado hasta mañana devuelve la cena de mañana', () => {
+    const meals = [
+      { date: today, slot: 'DINNER' as const },
+      { date: '2026-12-01', slot: 'LUNCH' as const },
+      { date: '2026-12-01', slot: 'DINNER' as const },
+    ];
+    expect(nextMealTarget(meals, today, 21)).toEqual({ date: '2026-12-01', slot: 'DINNER' });
   });
 });

@@ -38,6 +38,8 @@ export const MEAL_FUTURE_DAYS = 1;
 
 export const MEAL_HISTORY_PAGE_DAYS = 10;
 
+export const MEAL_DINNER_FROM_HOUR = 16;
+
 export const MEAL_SUGGESTION_MAX_WEIGHT = 30;
 
 export const MEAL_EXCLUDE_MAX = 100;

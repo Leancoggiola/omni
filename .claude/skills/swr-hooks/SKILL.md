@@ -136,6 +136,14 @@ mutate((key: unknown) => typeof key === 'string' && key.startsWith(SWR_KEYS.spli
 - Nunca `mutate(key, undefined, { revalidate: true })`: con 3 argumentos SWR 2.4 no revalida, escribe `data: undefined` (borra la data cacheada) y la UI vuelve a `LoadingState` en cada write.
 - Un filtro `startsWith` ya cubre las keys hijas (`gathering(id)` cuelga de `gatherings`): no invalidar además la key puntual. Si el write borra el recurso, excluir su key del filtro (`key !== gathering(id)`) para no pedir un detalle que ya no existe (404).
 
+### Paginación con «Ver más»
+
+Una página = un `useSWR` con su key (`${SWR_KEYS.meals.entries}${buildQueryString({ page })}`), en un componente por página (`HistoryPage` de `meals`); el padre solo guarda cuántas páginas mostrar. No usar `useSWRInfinite`: sus keys llevan el prefijo `$inf$` y un filtro `startsWith` (o `isMealsKey`) no las invalida.
+
+### GET al azar, fuera de la cache
+
+Un GET que cambia en cada pedido (la sugerencia de `meals`) no va en SWR: se llama a `fetcher<T>(url)` desde el hook y el resultado vive en estado local (`useMealSuggestion`).
+
 ## Auth vs perfil — dos caches, dos shapes
 
 | Hook         | Key                      | Tipo                                    | Dónde se usa             |

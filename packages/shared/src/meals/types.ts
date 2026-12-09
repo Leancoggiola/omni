@@ -62,3 +62,8 @@ export interface MealSettings {
   repeatWindowDays: number;
   leftoverDays: number;
 }
+
+export interface MealTarget {
+  date: string;
+  slot: MealSlot;
+}

@@ -39,7 +39,7 @@ export const NAV_REGISTRY: Record<NavKey, NavEntry> = {
   expenses: { label: 'Gastos', path: '/expenses', availableOn: [] },
   'pc-control': { label: 'PC Control', path: '/pc-control', availableOn: [] },
   pantry: { label: 'Alacena', path: '/pantry', availableOn: ['web', 'mobile'] },
-  meals: { label: 'Comidas', path: '/meals', availableOn: [] },
+  meals: { label: 'Comidas', path: '/meals', availableOn: ['web'] },
   'split-expenses': {
     label: 'Dividir gastos',
     path: '/split-expenses',

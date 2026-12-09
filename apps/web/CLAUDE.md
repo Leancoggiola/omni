@@ -51,6 +51,10 @@ Un hook por archivo en `hooks/` (`hooks/useX.ts`), nombre de función = nombre d
 
 `WeatherCard` (`features/home`, #58) ocupa la segunda columna de `HomeMainCard` desde `lg`. `useCurrentWeather` pide la posición con `navigator.geolocation` (`useDeviceLocation`: se redondea con `roundWeatherCoordinates` antes de salir del hook) y consulta `POST SWR_KEYS.weather.current` con las coordenadas en el body: como no es un GET, la key de SWR es `[path, latitude, longitude]` y lleva su propio fetcher (`api.post`). Sin permiso o sin geolocalización no llama a la API y la card invita a darlo (`EmptyState compact` con "Permitir ubicación", sobre la misma superficie que el clima con datos). En todos los estados la card es baja, para que no estire a las efemérides, que reparten el alto sobrante arriba de su barra de progreso; el error no usa esa superficie ni necesita una variante `compact`, porque el `Alert` de `ErrorState` ya es bajo y trae la propia. Cada clima recibido se guarda en `localStorage` por usuario (`shared/api/lastWeather.ts`) y se borra al cerrar o perder la sesión (`clearSession` de `AuthProvider`); si la API falla y hay uno de hoy y de hace menos de 3 horas se muestra como `stale`, y si no, `ErrorState`. La atribución ("Datos: Open-Meteo · © OpenStreetMap", con enlaces) es obligatoria. En E2E la geolocalización se simula con `geolocation` y `permissions` de Playwright, y la API habla con el stub de Open-Meteo y Nominatim.
 
+## Comidas
+
+`features/meals` (#354): pestañas Hoy (`/meals`), Catálogo y Historial. El turno de Hoy sale de `nextMealTarget` de `@omni/shared/meals` (antes de las 16 h el almuerzo); al registrar, queda fijo hasta que pasa. Todo write revalida con `mutate(isMealsKey)` (también `refreshSharedData` al cambiar de hogar), la sugerencia es un GET con `fetcher` fuera de la cache y el historial pagina con un `useSWR` por página. El widget de Inicio (`MealsCard`) pide las mismas keys desde `home`.
+
 ## Estados de UI (Loading / Empty / Error)
 
 Usar **siempre** los componentes de `@/shared/ui`. No armar variantes propias con `Center`/`Loader`/`Paper`.
