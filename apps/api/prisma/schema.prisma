@@ -49,6 +49,10 @@ model User {
   createdShoppingListItems PantryShoppingListItem[]
   updatedPantryProducts    PantryProduct[]          @relation("PantryProductUpdatedBy")
   updatedShoppingListItems PantryShoppingListItem[] @relation("PantryShoppingItemUpdatedBy")
+  createdMealDishes        MealDish[]               @relation("MealDishCreatedBy")
+  updatedMealDishes        MealDish[]               @relation("MealDishUpdatedBy")
+  createdMeals             Meal[]                   @relation("MealCreatedBy")
+  updatedMeals             Meal[]                   @relation("MealUpdatedBy")
   createdHouseholdInvites  HouseholdInvite[]        @relation("InviteCreatedBy")
   usedHouseholdInvites     HouseholdInvite[]        @relation("InviteUsedBy")
   gymPlans                 GymPlan[]
@@ -91,6 +95,10 @@ model Household {
   mediaItems        MediaItem[]
   pantryProducts    PantryProduct[]
   shoppingListItems PantryShoppingListItem[]
+  mealDishes        MealDish[]
+  meals             Meal[]
+  mealLeftovers     MealLeftover[]
+  mealSettings      MealSettings?
 }
 
 model HouseholdMember {
@@ -307,6 +315,98 @@ model PantryShoppingListItem {
   updatedAt       DateTime             @updatedAt
 
   @@index([householdId, checked])
+}
+
+enum MealSlot {
+  LUNCH
+  DINNER
+}
+
+enum MealDishSlot {
+  LUNCH
+  DINNER
+  BOTH
+}
+
+enum MealDishEffort {
+  QUICK
+  ELABORATE
+}
+
+enum MealKind {
+  DISH
+  LEFTOVER
+  OTHER
+  SKIPPED
+}
+
+model MealDish {
+  id             String          @id @default(cuid())
+  householdId    String
+  household      Household       @relation(fields: [householdId], references: [id], onDelete: Cascade)
+  createdById    String?
+  createdBy      User?           @relation("MealDishCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
+  updatedById    String?
+  updatedBy      User?           @relation("MealDishUpdatedBy", fields: [updatedById], references: [id], onDelete: SetNull)
+  name           String
+  nameNormalized String
+  slot           MealDishSlot
+  effort         MealDishEffort?
+  pausedAt       DateTime?
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  meals          Meal[]
+  leftovers      MealLeftover[]
+
+  @@unique([householdId, nameNormalized])
+}
+
+model Meal {
+  id               String        @id @default(cuid())
+  householdId      String
+  household        Household     @relation(fields: [householdId], references: [id], onDelete: Cascade)
+  createdById      String?
+  createdBy        User?         @relation("MealCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
+  updatedById      String?
+  updatedBy        User?         @relation("MealUpdatedBy", fields: [updatedById], references: [id], onDelete: SetNull)
+  date             DateTime      @db.Date
+  slot             MealSlot
+  kind             MealKind
+  dishId           String?
+  dish             MealDish?     @relation(fields: [dishId], references: [id], onDelete: SetNull)
+  name             String?
+  isCheat          Boolean       @default(false)
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+  leftover         MealLeftover? @relation("MealLeftoverSource")
+  consumedLeftover MealLeftover? @relation("MealLeftoverConsumedBy")
+
+  @@unique([householdId, date, slot])
+  @@index([householdId, dishId])
+}
+
+model MealLeftover {
+  id               String    @id @default(cuid())
+  householdId      String
+  household        Household @relation(fields: [householdId], references: [id], onDelete: Cascade)
+  dishId           String
+  dish             MealDish  @relation(fields: [dishId], references: [id], onDelete: Cascade)
+  sourceMealId     String    @unique
+  sourceMeal       Meal      @relation("MealLeftoverSource", fields: [sourceMealId], references: [id], onDelete: Cascade)
+  consumedByMealId String?   @unique
+  consumedByMeal   Meal?     @relation("MealLeftoverConsumedBy", fields: [consumedByMealId], references: [id], onDelete: SetNull)
+  expiresOn        DateTime  @db.Date
+  createdAt        DateTime  @default(now())
+
+  @@index([householdId, expiresOn])
+  @@index([dishId])
+}
+
+model MealSettings {
+  householdId      String    @id
+  household        Household @relation(fields: [householdId], references: [id], onDelete: Cascade)
+  repeatWindowDays Int       @default(4)
+  updatedAt        DateTime  @updatedAt
 }
 
 model SplitFriend {

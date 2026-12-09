@@ -7,6 +7,7 @@ export const NAV_KEYS = [
   'expenses',
   'pc-control',
   'pantry',
+  'meals',
   'split-expenses',
   'profile',
   'admin',
@@ -38,6 +39,7 @@ export const NAV_REGISTRY: Record<NavKey, NavEntry> = {
   expenses: { label: 'Gastos', path: '/expenses', availableOn: [] },
   'pc-control': { label: 'PC Control', path: '/pc-control', availableOn: [] },
   pantry: { label: 'Alacena', path: '/pantry', availableOn: ['web', 'mobile'] },
+  meals: { label: 'Comidas', path: '/meals', availableOn: [] },
   'split-expenses': {
     label: 'Dividir gastos',
     path: '/split-expenses',
@@ -55,6 +57,7 @@ export const MAIN_NAV_ORDER = [
   'expenses',
   'pc-control',
   'pantry',
+  'meals',
   'split-expenses',
   'profile',
 ] as const satisfies readonly NavKey[];

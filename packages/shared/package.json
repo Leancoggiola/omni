@@ -13,6 +13,7 @@
     "./expenses": "./src/expenses/index.ts",
     "./split-expenses": "./src/split-expenses/index.ts",
     "./pantry": "./src/pantry/index.ts",
+    "./meals": "./src/meals/index.ts",
     "./holidays": "./src/holidays/index.ts",
     "./weather": "./src/weather/index.ts",
     "./household": "./src/household/index.ts",
