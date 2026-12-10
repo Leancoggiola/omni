@@ -36,7 +36,7 @@ services:
       - '127.0.0.1:${DB_TEST_PORT:-5433}:5432'
     environment:
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
+      POSTGRES_HOST_AUTH_METHOD: trust
       POSTGRES_DB: omni_test
     tmpfs:
       - /var/lib/postgresql/data
@@ -54,7 +54,7 @@ services:
       - '127.0.0.1:${DB_E2E_PORT:-5434}:5432'
     environment:
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
+      POSTGRES_HOST_AUTH_METHOD: trust
       POSTGRES_DB: omni_e2e
     tmpfs:
       - /var/lib/postgresql/data

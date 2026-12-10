@@ -80,14 +80,14 @@ test.describe('tema por sesión', () => {
 
       await profile.goto();
       await expect(profile.themeOption('Claro')).toBeChecked();
-      await profile.phoneField().fill('+54 11 4444 4444');
+      await profile.phoneField().fill('otro telefono de prueba');
       await profile.save();
 
       await expect(profile.savedNotification()).toBeVisible();
       await expect(home.documentRoot()).toHaveAttribute(SCHEME_ATTR, 'dark');
 
       await page.reload();
-      await expect(profile.phoneField()).toHaveValue('+54 11 4444 4444');
+      await expect(profile.phoneField()).toHaveValue('otro telefono de prueba');
       await expect(home.documentRoot()).toHaveAttribute(SCHEME_ATTR, 'dark');
     });
 

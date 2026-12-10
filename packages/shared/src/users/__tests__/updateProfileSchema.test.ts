@@ -4,8 +4,8 @@ import { updateProfileSchema } from '..';
 
 describe('updateProfileSchema', () => {
   it('accepts editable profile fields', () => {
-    expect(updateProfileSchema.parse({ phone: '+34 600 000 000' })).toEqual({
-      phone: '+34 600 000 000',
+    expect(updateProfileSchema.parse({ phone: 'telefono de prueba' })).toEqual({
+      phone: 'telefono de prueba',
     });
   });
 

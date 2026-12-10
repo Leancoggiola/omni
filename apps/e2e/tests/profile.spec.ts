@@ -7,12 +7,12 @@ test.describe('perfil', () => {
     const profile = new ProfilePage(page);
     await profile.goto();
 
-    await profile.phoneField().fill('+54 11 5555 5555');
+    await profile.phoneField().fill('telefono de prueba');
     await profile.saveButton().click();
 
     await expect(page.getByRole('alert').filter({ hasText: 'Listo' })).toBeVisible();
     await page.reload();
-    await expect(profile.phoneField()).toHaveValue('+54 11 5555 5555');
+    await expect(profile.phoneField()).toHaveValue('telefono de prueba');
   });
 
   test('cambia las preferencias de tema y notificaciones', async ({ page, freshUser }) => {

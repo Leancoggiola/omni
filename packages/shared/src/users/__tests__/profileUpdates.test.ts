@@ -4,7 +4,7 @@ import { buildProfileUpdates, normalizeOptionalText } from '..';
 
 describe('normalizeOptionalText', () => {
   it('recorta y trata vacío o solo espacios como sin valor', () => {
-    expect(normalizeOptionalText('  +54 11 5555  ')).toBe('+54 11 5555');
+    expect(normalizeOptionalText('  telefono de prueba  ')).toBe('telefono de prueba');
     expect(normalizeOptionalText('   ')).toBeNull();
     expect(normalizeOptionalText('')).toBeNull();
   });

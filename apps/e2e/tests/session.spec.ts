@@ -107,10 +107,10 @@ test.describe('cambio de usuario en la misma pestaña', () => {
     await media.goto();
     await media.addViaApi(603, 'movie');
     await expect(media.statusOf('The Matrix')).toBeVisible();
-    const saved = await page.request.patch('/api/users/profile', { data: { phone: '+54 11 5555 5555' } });
+    const saved = await page.request.patch('/api/users/profile', { data: { phone: 'telefono de prueba' } });
     expect(saved.ok()).toBeTruthy();
     await home.navigateTo('Perfil');
-    await expect(profile.phoneField()).toHaveValue('+54 11 5555 5555');
+    await expect(profile.phoneField()).toHaveValue('telefono de prueba');
 
     await home.logout();
     await expect(page).toHaveURL('/login');
