@@ -34,10 +34,10 @@ describe('profileForm utils', () => {
 
   it('builds profile updates only for changed fields', () => {
     const values = toProfileFormValues(baseProfile);
-    values.phone = '+34 600 000 000';
+    values.phone = 'telefono de prueba';
 
     expect(buildProfileUpdates(baseProfile, values)).toEqual({
-      phone: '+34 600 000 000',
+      phone: 'telefono de prueba',
     });
   });
 
@@ -75,7 +75,7 @@ describe('profileForm utils', () => {
   });
 
   it('clears phone when emptied', () => {
-    const profileWithPhone = { ...baseProfile, phone: '+34 600 000 000' };
+    const profileWithPhone = { ...baseProfile, phone: 'telefono de prueba' };
     const values = toProfileFormValues(profileWithPhone);
     values.phone = '';
 

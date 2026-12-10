@@ -72,7 +72,7 @@ describe('parseDurationMs: tope', () => {
 
 describe('resolveTmdbApiKey', () => {
   const v3Key = '0123456789abcdef0123456789ABCDEF';
-  const readAccessToken = 'eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJhYmMifQ.firma';
+  const readAccessToken = 'token-de-lectura-de-prueba';
 
   it('en producción rechaza una API key v3', () => {
     expect(() => resolveTmdbApiKey(v3Key, true)).toThrow(/API Read Access Token/);

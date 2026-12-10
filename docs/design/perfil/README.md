@@ -1,6 +1,6 @@
 # Omni · Perfil y Más
 
-> Generado por `.claude/skills/canvas-modulo/scripts/export-docs.mjs` desde [el canvas](https://claude.ai/artifact/LSMeWq5zY9s2ZFVygsjkDJ) (versión `1795783220-d8b9`). No editar a mano: se pisa en cada exportación.
+> Generado por `.claude/skills/canvas-modulo/scripts/export-docs.mjs` desde [el canvas](https://claude.ai/artifact/LSMeWq5zY9s2ZFVygsjkDJ) (versión `1796918772-640b`). No editar a mano: se pisa en cada exportación.
 
 26 boards (cada uno con su par `-oscuro`), 3 páginas. Los boards (`*.dc.html`) usan `../_shared/omni-theme.css`; las capturas claras están en `shots/`. Para abrirlos en el navegador ver [docs/design/README.md](../README.md).
 
