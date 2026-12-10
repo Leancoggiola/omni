@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Arranque · oscuro</title>
+<script src="../_shared/support.js"></script>
+<link rel="stylesheet" href="../_shared/omni-theme.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.lg-launch{display:flex;align-items:center;justify-content:center;overflow:hidden;background:var(--brand-0)}
+.lg-launch[data-theme="dark"]{background:var(--canvas)}
+.lg-launch__zoom{animation:lg-zoom 2.6s ease-in infinite}
+.lg-launch__logo{display:block;width:200px;height:200px;object-fit:contain;animation:lg-turn 1s linear infinite}
+@keyframes lg-turn{to{transform:rotate(360deg)}}
+@keyframes lg-zoom{0%,70%{transform:scale(1);opacity:1}77%{opacity:1}85%,100%{transform:scale(8);opacity:0}}
+@media (prefers-reduced-motion:reduce){.lg-launch__zoom,.lg-launch__logo{animation:none}}
+</style>
+</helmet>
+<dc-import name="Arranque" tema="dark" hint-size="390px,844px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

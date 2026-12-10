@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Más</title>
+<script src="../_shared/support.js"></script>
+<link rel="stylesheet" href="../_shared/omni-theme.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{color:inherit}
+.pm-navrow{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:0;border:0;background:transparent;font:inherit;color:var(--text);text-align:left;text-decoration:none;cursor:pointer}
+.pm-navrow[disabled]{cursor:default;color:var(--text-muted)}
+.pm-chip{width:36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none;background:var(--primary-surface);color:var(--primary)}
+.pm-navrow[disabled] .pm-chip{background:var(--disabled-surface);color:var(--text-muted)}
+.pm-navlabel{flex:1;font-size:16px;line-height:24px}
+</style>
+</helmet>
+<div class="om-screen" data-theme="{{theme}}">
+  <div style="padding: 56px 20px 0; display: flex; flex-direction: column; gap: 16px">
+    <header class="om-header">
+      <div class="om-header__titles">
+        <h1 class="om-display om-display-xl">Más</h1>
+        <span class="om-header__sub">Tu cuenta y los módulos de Omni</span>
+      </div>
+    </header>
+
+    <a class="om-card om-link" href="Perfil{{sfx}}.dc.html" aria-label="Ana Gómez. Ver perfil" style="padding: 16px; flex-direction: row; align-items: center; gap: 16px">
+      <span class="om-avatar" style="width: 48px; height: 48px; font-size: 16px">AG</span>
+      <span style="display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0">
+        <span style="font-size: 16px; line-height: 24px; font-weight: 600">Ana Gómez</span>
+        <span class="om-caption" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">ana@ejemplo.com</span>
+      </span>
+      <svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" style="color: var(--text-muted)"><path d="m9 6 6 6-6 6"></path></svg>
+    </a>
+
+    <section class="om-card" aria-label="Tema" style="padding: 4px 16px">
+      <div class="om-switch-row" style="min-height: 48px">
+        <span style="display: flex; align-items: center; gap: 12px">
+          <svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" style="width: 20px; height: 20px"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"></path></svg>
+          <span id="m-tema" style="font-size: 16px; line-height: 24px">Tema oscuro</span>
+        </span>
+        <button class="om-switch" role="switch" aria-checked="{{darkChecked}}" aria-labelledby="m-tema" onClick="{{toggleTheme}}"></button>
+      </div>
+    </section>
+
+    <section class="om-card" aria-labelledby="m-modulos" style="padding: 16px; gap: 4px">
+      <h2 class="om-card__title" id="m-modulos" style="margin-bottom: 4px">Módulos</h2>
+      <sc-for list="{{modules}}" as="m" hint-placeholder-count="4">
+          <sc-if value="{{m.on}}" hint-placeholder-val="{{ true }}">
+            <a class="pm-navrow" href="#" aria-label="{{m.label}}">
+              <span class="pm-chip"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" style="width: 20px; height: 20px"><path d="{{m.d}}"></path></svg></span>
+              <span class="pm-navlabel">{{m.label}}</span>
+              <svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" style="width: 16px; height: 16px; color: var(--text-muted)"><path d="m9 6 6 6-6 6"></path></svg>
+            </a>
+          </sc-if>
+          <sc-if value="{{m.off}}" hint-placeholder-val="{{ false }}">
+            <button type="button" class="pm-navrow" disabled="" aria-label="{{m.aria}}">
+              <span class="pm-chip"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" style="width: 20px; height: 20px"><path d="{{m.d}}"></path></svg></span>
+              <span class="pm-navlabel">{{m.label}}</span>
+              <span class="om-badge om-badge--md om-badge--dimmed">Próximamente</span>
+            </button>
+          </sc-if>
+        </sc-for>
+    </section>
+
+    <sc-if value="{{isAdmin}}" hint-placeholder-val="{{ true }}">
+      <section class="om-card" aria-label="Administración" style="padding: 4px 16px">
+        <a class="pm-navrow" href="#" aria-label="Administración">
+          <span class="pm-chip"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" style="width: 20px; height: 20px"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"></path></svg></span>
+          <span class="pm-navlabel">Administración</span>
+            <svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" style="width: 16px; height: 16px; color: var(--text-muted)"><path d="m9 6 6 6-6 6"></path></svg>
+          </a>
+      </section>
+    </sc-if>
+
+    <button type="button" class="om-btn om-btn--outline om-btn--destructive om-btn--full"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"></path></svg>Cerrar sesión</button>
+  </div>
+
+  <div class="om-tabdock">
+    <nav class="om-tabbar" aria-label="Principal">
+      <a class="om-tab" href="#"><span class="om-tab__pill"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"></path></svg></span>Inicio</a>
+      <a class="om-tab" href="#"><span class="om-tab__pill"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m10 9 5 3-5 3z"></path></svg></span>Media</a>
+      <a class="om-tab" href="#"><span class="om-tab__pill"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16v13H4zM8 7V4h8v3"></path></svg></span>Alacena</a>
+      <a class="om-tab" href="Main{{sfx}}.dc.html" aria-current="page"><span class="om-tab__pill"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.2"></circle><circle cx="12" cy="12" r="1.2"></circle><circle cx="19" cy="12" r="1.2"></circle></svg></span>Más</a>
+    </nav>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["light","dark"],"default":"light"},"rol":{"editor":"enum","options":["ADMIN","USER"],"default":"ADMIN"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { override: null };
+  }
+  renderVals() {
+    var self = this;
+    var tema = this.props.tema ?? 'light';
+    var theme = this.state.override ?? tema;
+    var defs = [
+      ['Gimnasio', 'M4 9v6M8 7v10M16 7v10M20 9v6M8 12h8', true],
+      ['Gastos', 'M4 6h16v12H4zM4 10h16M8 15h3'],
+      ['PC Control', 'M3 5h18v11H3zM8 20h8M12 16v4'],
+      ['Dividir gastos', 'M9 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 19c.6-3 3-4.5 6-4.5s5.4 1.5 6 4.5M15 15c2.6-.4 5 .8 5.6 3.5', true]
+    ];
+    return {
+      theme: theme,
+      sfx: theme === 'dark' ? '-oscuro' : '',
+      darkChecked: theme === 'dark' ? 'true' : 'false',
+      toggleTheme: function () { self.setState({ override: theme === 'dark' ? 'light' : 'dark' }); },
+      isAdmin: (this.props.rol ?? 'ADMIN') === 'ADMIN',
+      modules: defs.map(function (d) { return { label: d[0], d: d[1], on: !!d[2], off: !d[2], aria: d[0] + ', próximamente' }; })
+    };
+  }
+}
+</script>
+</body>
+</html>

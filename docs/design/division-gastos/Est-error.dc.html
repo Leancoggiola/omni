@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Juntadas · error</title>
+<script src="../_shared/support.js"></script>
+<link rel="stylesheet" href="../_shared/omni-theme.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{color:inherit}
+</style>
+</helmet>
+<div class="om-screen" data-theme="{{tema}}">
+  <div style="padding: 56px 20px 0; display: flex; flex-direction: column; gap: 16px">
+    <header class="om-header">
+      <div class="om-header__titles">
+        <h1 class="om-display om-display-xl">Gastos <em>compartidos</em></h1>
+      </div>
+    </header>
+    <div class="om-card" style="margin-top: 48px">
+      <div class="om-state" style="padding: 16px 8px">
+        <span class="om-state__icon om-state__icon--error"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="28" height="28"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16.5v.5"></path></svg></span>
+        <h2 class="om-state__title">No se pudieron cargar tus juntadas</h2>
+        <p class="om-state__text">Revisá la conexión e intentá de nuevo. Tus datos están a salvo.</p>
+        <button class="om-btn om-btn--outline om-btn--destructive om-btn--full" style="margin-top: 8px">Reintentar</button>
+      </div>
+    </div>
+  </div>
+  <div class="om-tabdock">
+    <nav class="om-tabbar" aria-label="Principal">
+      <a class="om-tab" href="#"><span class="om-tab__pill"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"></path></svg></span>Inicio</a>
+      <a class="om-tab" href="#"><span class="om-tab__pill"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m10 9 5 3-5 3z"></path></svg></span>Media</a>
+      <a class="om-tab" href="#"><span class="om-tab__pill"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16v13H4zM8 7V4h8v3"></path></svg></span>Alacena</a>
+      <a class="om-tab" href="#" aria-current="page"><span class="om-tab__pill"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.2"></circle><circle cx="12" cy="12" r="1.2"></circle><circle cx="19" cy="12" r="1.2"></circle></svg></span>Más</a>
+    </nav>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { tema: this.props.tema ?? 'light' };
+  }
+}
+</script>
+</body>
+</html>

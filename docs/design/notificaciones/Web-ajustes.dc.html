@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Web · Ajustes de notificaciones</title>
+<script src="../_shared/support.js"></script>
+<link rel="stylesheet" href="../_shared/omni-theme.css">
+<link rel="stylesheet" href="./notificaciones.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{color:inherit}
+</style>
+</helmet>
+<div class="om-page" data-theme="{{tema}}" style="position: relative; display: flex; flex-wrap: wrap; gap: 24px; padding: 16px">
+  <aside class="om-navbar" aria-label="Módulos" style="flex: 1 1 240px; max-width: 288px; width: auto; align-self: flex-start">
+    <div class="nt-wbrand">
+      <img src="../_shared/logo.png" alt="" width="40" height="40">
+      <span class="om-display om-display-md">Omni</span>
+      <a class="om-iconbtn om-iconbtn--light nt-bell om-link" href="Web-bandeja{{sfx}}.dc.html" aria-label="Notificaciones, 3 sin leer"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"></path><path d="M10 20a2 2 0 0 0 4 0"></path></svg><span class="nt-count" aria-hidden="true">3</span></a>
+    </div>
+    <sc-for list="{{nav}}" as="n" hint-placeholder-count="8">
+      <a class="{{n.cls}}" href="#"><span class="om-navitem__icon"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="{{n.d}}"></path></svg></span><span style="flex: 1">{{n.label}}</span><sc-if value="{{n.soon}}" hint-placeholder-val="{{ false }}"><span class="om-badge om-badge--dimmed">Pronto</span></sc-if></a>
+    </sc-for>
+  </aside>
+
+  <main class="nt-wmain">
+    <header class="om-col" style="gap: 8px">
+      <a class="om-link" href="Web-bandeja{{sfx}}.dc.html" style="display: inline-flex; align-items: center; gap: 4px; min-height: 44px; align-self: flex-start; font-size: 14px; font-weight: 600; color: var(--primary); text-decoration: none"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M15 5l-7 7 7 7"></path></svg>Notificaciones</a>
+      <div class="om-header__titles">
+        <h1 class="om-display om-display-xl">Ajustes de <em>avisos</em></h1>
+        <span class="om-header__sub">Elegí qué te llega en el resumen de cada mañana</span>
+      </div>
+    </header>
+
+    <div class="nt-wcol" style="max-width: 640px">
+      <section class="om-card" aria-labelledby="wa-gen">
+        <div class="om-switch-row">
+          <span class="nt-switch-label" id="wa-gen"><strong>Notificaciones</strong><span>Un resumen por día, a las 8:00 (hora de Argentina)</span></span>
+          <button type="button" role="switch" class="om-switch" aria-checked="{{gen}}" aria-labelledby="wa-gen" onClick="{{tGen}}"></button>
+        </div>
+      </section>
+
+      <section class="om-card" aria-labelledby="wa-tipos" style="gap: 4px">
+        <h2 class="om-card__title" id="wa-tipos" style="margin: 0">Qué te avisamos</h2>
+        <div class="nt-switches">
+          <sc-for list="{{types}}" as="t" hint-placeholder-count="3">
+            <div class="om-switch-row">
+              <span class="nt-switch-label" id="{{t.id}}"><strong>{{t.label}}</strong><span>{{t.desc}}</span></span>
+              <button type="button" role="switch" class="om-switch" aria-checked="{{t.on}}" aria-labelledby="{{t.id}}" disabled="{{offAll}}" onClick="{{t.toggle}}"></button>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+
+      <section class="om-card" aria-labelledby="wa-dev" style="gap: 12px">
+        <div class="om-switch-row" style="min-height: 0">
+          <h2 class="om-card__title" id="wa-dev" style="margin: 0">En este navegador</h2>
+          <sc-if value="{{pushOn}}" hint-placeholder-val="{{ true }}"><span class="nt-status"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path d="M5 12.5 10 17l9-10"></path></svg>Push activadas</span></sc-if>
+          <sc-if value="{{pushOff}}" hint-placeholder-val="{{ false }}"><span class="nt-status nt-status--off">Push desactivadas</span></sc-if>
+        </div>
+        <p class="om-caption" style="margin: 0">El push del navegador llega aunque Omni esté cerrado. Sin push, los avisos se ven igual en la bandeja.</p>
+        <div style="display: flex; justify-content: flex-end">
+          <button type="button" class="om-btn om-btn--outline" onClick="{{tPush}}">{{pushLabel}}</button>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":980}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { gen: true, efe: true, gastos: true, juntadas: false, push: true };
+  }
+  renderVals() {
+    var self = this;
+    var tema = this.props.tema ?? 'light';
+    var s = this.state;
+    function flip(key) {
+      return function () {
+        var next = {};
+        next[key] = !self.state[key];
+        self.setState(next);
+      };
+    }
+    var navDefs = [
+      ['Inicio', 'M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z', false],
+      ['Películas', 'M3 5h18v14H3zM10 9l5 3-5 3z', false],
+      ['Gimnasio', 'M4 9v6M8 7v10M16 7v10M20 9v6M8 12h8', true],
+      ['Gastos', 'M4 6h16v12H4zM4 10h16M8 15h3', true],
+      ['PC Control', 'M3 5h18v11H3zM8 20h8M12 16v4', true],
+      ['Alacena', 'M4 7h16v13H4zM8 7V4h8v3', true],
+      ['Dividir gastos', 'M9 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 19c.6-3 3-4.5 6-4.5s5.4 1.5 6 4.5M15 15c2.6-.4 5 .8 5.6 3.5', false],
+      ['Perfil', 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1-4 4-6 8-6s7 2 8 6', false]
+    ];
+    var nav = navDefs.map(function (n) {
+      return { label: n[0], d: n[1], soon: n[2], cls: 'om-navitem' + (n[2] ? ' om-navitem--soon' : '') };
+    });
+    var types = [
+      ['efe', 'Efemérides del día', 'La misma que ves en Inicio'],
+      ['gastos', 'Gastos que vencen', 'Los vencidos y los que vencen hoy'],
+      ['juntadas', 'Juntadas sin saldar', 'Una vez por semana, los lunes']
+    ].map(function (t) {
+      return { id: 'wa-' + t[0], label: t[1], desc: t[2], on: s[t[0]] ? 'true' : 'false', toggle: flip(t[0]) };
+    });
+    return {
+      tema: tema,
+      sfx: tema === 'dark' ? '-oscuro' : '',
+      nav: nav,
+      gen: s.gen ? 'true' : 'false',
+      tGen: flip('gen'),
+      offAll: !s.gen,
+      types: types,
+      pushOn: s.push,
+      pushOff: !s.push,
+      pushLabel: s.push ? 'Desactivar en este navegador' : 'Activar en este navegador',
+      tPush: flip('push')
+    };
+  }
+}
+</script>
+</body>
+</html>

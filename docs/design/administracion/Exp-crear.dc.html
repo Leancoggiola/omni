@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Crear usuario mobile</title>
+<script src="../_shared/support.js"></script>
+<link rel="stylesheet" href="../_shared/omni-theme.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{color:inherit}
+a.om-btn--filled.om-link,a.om-btn--filled.om-link:hover{color:var(--on-primary-fill)}a.om-btn--light.om-link,a.om-btn--light.om-link:hover{color:var(--on-primary-surface)}a.om-btn--outline.om-link,a.om-btn--outline.om-link:hover,a.om-btn--subtle.om-link,a.om-btn--subtle.om-link:hover{color:var(--primary)}a.om-btn--destructive.om-btn--filled.om-link,a.om-btn--destructive.om-btn--filled.om-link:hover{color:var(--on-destructive-fill)}a.om-btn--destructive.om-btn--outline.om-link,a.om-btn--destructive.om-btn--outline.om-link:hover{color:var(--destructive)}a.om-btn--success.om-btn--filled.om-link,a.om-btn--success.om-btn--filled.om-link:hover{color:var(--on-success-fill)}a.om-fab.om-link,a.om-fab.om-link:hover{color:var(--on-primary-fill)}a.om-iconbtn--light.om-link,a.om-iconbtn--light.om-link:hover{color:var(--on-primary-surface)}
+
+</style>
+</helmet>
+<div class="om-screen" data-theme="{{tema}}">
+  <div aria-hidden="true" inert="" style="position: absolute; inset: 0">
+    <dc-import name="Exp-admin" tema="{{tema}}" hint-size="390px,844px"></dc-import>
+  </div>
+  <div class="om-scrim"></div>
+  <section class="om-sheet" role="dialog" aria-modal="true" aria-labelledby="xc-title" style="position: absolute; left: 0; right: 0; top: 64px; bottom: 0; gap: 12px; padding-bottom: 24px">
+    <span class="om-sheet__grabber" aria-hidden="true"></span>
+    <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px">
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <h1 id="xc-title" class="om-display om-display-lg">Crear usuario</h1>
+      </div>
+      <a class="om-iconbtn om-iconbtn--light" href="Exp-admin{{sfx}}.dc.html" aria-label="Cerrar"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"></path></svg></a>
+    </div>
+
+    <form novalidate="" style="display: flex; flex-direction: column; gap: 12px; flex: 1">
+      <div class="om-field">
+        <label class="om-label" for="xc-usuario">Usuario <span class="om-req">*</span></label>
+        <input class="om-input" id="xc-usuario" value="nicolaspaz" placeholder="usuario01" autocomplete="off" autocapitalize="none" required="" aria-describedby="xc-usuario-desc">
+        <span class="om-desc" id="xc-usuario-desc">6 a 20 letras o números. Es con lo que inicia sesión.</span>
+      </div>
+      <div class="om-field">
+        <label class="om-label" for="xc-nombre">Nombre <span class="om-req">*</span></label>
+        <input class="om-input" id="xc-nombre" value="Nicolás Paz" placeholder="Nombre y apellido" required="">
+      </div>
+      <div class="om-field">
+        <label class="om-label" for="xc-email">Email <span class="om-desc">(opcional)</span></label>
+        <input class="om-input" id="xc-email" value="nico@ejemplo.com" placeholder="usuario@email.com" inputmode="email" autocomplete="off">
+      </div>
+      <div class="om-field">
+        <label class="om-label" for="xc-pass">Contraseña inicial <span class="om-req">*</span></label>
+        <div class="om-input-wrap">
+          <input class="om-input" id="xc-pass" type="password" value="nicolas2026" autocomplete="new-password" required="" style="padding-right: 48px">
+          <span class="om-input-trailing"><button type="button" class="om-iconbtn" aria-label="Mostrar contraseña" style="color: var(--text-muted)"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></span>
+        </div>
+      </div>
+      <div class="om-field">
+        <label class="om-label" for="xc-confirm">Confirmar contraseña <span class="om-req">*</span></label>
+        <div class="om-input-wrap">
+          <input class="om-input" id="xc-confirm" type="password" value="nicolas2026" autocomplete="new-password" required="" style="padding-right: 48px">
+          <span class="om-input-trailing"><button type="button" class="om-iconbtn" aria-label="Mostrar confirmación de contraseña" style="color: var(--text-muted)"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></span>
+        </div>
+      </div>
+      <a class="om-btn om-btn--filled om-btn--lg om-btn--full om-link" href="Exp-admin{{sfx}}.dc.html" style="margin-top: auto">Crear usuario</a>
+    </form>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var tema = this.props.tema ?? 'light';
+    return { tema: tema, sfx: tema === 'dark' ? '-oscuro' : '' };
+  }
+}
+</script>
+</body>
+</html>

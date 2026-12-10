@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Web · Administración</title>
+<script src="../_shared/support.js"></script>
+<link rel="stylesheet" href="../_shared/omni-theme.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{color:inherit}
+a.om-btn--filled.om-link,a.om-btn--filled.om-link:hover{color:var(--on-primary-fill)}a.om-btn--light.om-link,a.om-btn--light.om-link:hover{color:var(--on-primary-surface)}a.om-btn--outline.om-link,a.om-btn--outline.om-link:hover,a.om-btn--subtle.om-link,a.om-btn--subtle.om-link:hover{color:var(--primary)}a.om-btn--destructive.om-btn--filled.om-link,a.om-btn--destructive.om-btn--filled.om-link:hover{color:var(--on-destructive-fill)}a.om-btn--destructive.om-btn--outline.om-link,a.om-btn--destructive.om-btn--outline.om-link:hover{color:var(--destructive)}a.om-btn--success.om-btn--filled.om-link,a.om-btn--success.om-btn--filled.om-link:hover{color:var(--on-success-fill)}a.om-fab.om-link,a.om-fab.om-link:hover{color:var(--on-primary-fill)}a.om-iconbtn--light.om-link,a.om-iconbtn--light.om-link:hover{color:var(--on-primary-surface)}
+
+</style>
+</helmet>
+<div class="om-page" data-theme="{{tema}}" style="position: relative; display: flex; flex-wrap: wrap; gap: 24px; padding: 16px">
+  <aside class="om-navbar" aria-label="Módulos" style="flex: 1 1 240px; max-width: 288px; width: auto; align-self: stretch; gap: 12px">
+    <div style="display: flex; align-items: center; gap: 12px; padding: 0 8px">
+      <img src="../_shared/logo.png" alt="" width="40" height="40" style="border-radius: 50%">
+      <div style="display: flex; flex-direction: column">
+        <span class="om-display om-display-md">Omni</span>
+        <span class="om-caption">Hub personal</span>
+      </div>
+    </div>
+    <hr class="om-divider">
+    <nav aria-label="Principal" style="display: flex; flex-direction: column; gap: 4px">
+      <sc-for list="{{nav}}" as="n" hint-placeholder-count="8">
+        <a class="{{n.cls}}" href="#" aria-current="{{n.current}}" aria-disabled="{{n.disabled}}"><span class="om-navitem__icon"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="{{n.d}}"></path></svg></span><span style="flex: 1">{{n.label}}</span><sc-if value="{{n.soon}}" hint-placeholder-val="{{ false }}"><span class="om-badge om-badge--dimmed">Pronto</span></sc-if></a>
+      </sc-for>
+      <sc-if value="{{isAdmin}}" hint-placeholder-val="{{ true }}">
+        <span class="om-overline" style="padding: 12px 8px 4px">Admin</span>
+        <a class="om-navitem" href="Main{{sfx}}.dc.html" aria-current="{{adminCurrent}}"><span class="om-navitem__icon"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"></path></svg></span><span style="flex: 1">Administración</span></a>
+      </sc-if>
+    </nav>
+    <hr class="om-divider" style="margin-top: auto">
+    <div style="display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: var(--radius-lg); background: var(--surface)">
+      <span class="{{me.avatar}}">{{me.ini}}</span>
+      <div style="display: flex; flex-direction: column; flex: 1; min-width: 0">
+        <span style="font-size: 14px; line-height: 20px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{me.name}}</span>
+        <span class="om-caption" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{me.email}}</span>
+      </div>
+      <a class="om-iconbtn om-link" href="{{otherTheme}}" aria-label="Cambiar tema"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"></path></svg></a>
+      <button type="button" class="om-iconbtn" aria-label="Cerrar sesión"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"></path></svg></button>
+    </div>
+  </aside>
+
+  <main style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 24px; padding: 16px 8px 16px 0">
+
+    <sc-if value="{{showAdmin}}" hint-placeholder-val="{{ true }}">
+      <header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; max-width: 1040px">
+        <div style="display: flex; align-items: center; gap: 16px">
+          <span class="om-iconbtn om-iconbtn--light" aria-hidden="true" style="width: 56px; height: 56px; border-radius: var(--radius-lg); cursor: default"><svg class="om-icon" viewBox="0 0 24 24" width="28" height="28" style="width: 28px; height: 28px"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"></path></svg></span>
+          <div class="om-header__titles">
+            <h1 class="om-display om-display-xl">Administración</h1>
+            <span class="om-header__sub">Gestión de usuarios</span>
+          </div>
+        </div>
+        <a class="om-btn om-btn--filled om-link" href="Web-crear{{sfx}}.dc.html"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"></circle><path d="M3 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5M19 8v6M16 11h6"></path></svg>Crear usuario</a>
+      </header>
+
+      <section class="om-card" aria-labelledby="adm-usuarios" style="max-width: 1040px; gap: 8px; padding: 24px">
+        <div style="display: flex; align-items: baseline; gap: 12px">
+          <h2 class="om-card__title" id="adm-usuarios" style="font-size: 18px">Usuarios registrados</h2>
+          <sc-if value="{{showCount}}" hint-placeholder-val="{{ true }}"><span class="om-caption" style="font-size: 14px; line-height: 20px">{{count}}</span></sc-if>
+        </div>
+
+        <sc-if value="{{showList}}" hint-placeholder-val="{{ true }}">
+          <ul style="list-style: none; margin: 0; padding: 0">
+            <sc-for list="{{users}}" as="u" hint-placeholder-count="5">
+              <li class="om-listrow" style="gap: 16px; padding: 12px 0">
+                <span class="{{u.avatar}}">{{u.ini}}</span>
+                <div class="om-listrow__titles">
+                  <span class="om-listrow__title" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{u.name}}</span>
+                  <span class="om-listrow__sub" style="font-size: 14px; line-height: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{u.sub}}</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 16px; flex: none">
+                  <span class="{{u.badge}}">{{u.role}}</span>
+                  <span class="om-caption" style="font-size: 14px; line-height: 20px; min-width: 112px">Alta {{u.alta}}</span>
+                  <sc-if value="{{u.canDelete}}" hint-placeholder-val="{{ true }}">
+                    <a class="om-iconbtn om-link" href="{{u.delHref}}" aria-label="{{u.delAria}}" style="color: var(--destructive)"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"></path></svg></a>
+                  </sc-if>
+                  <sc-if value="{{u.isAdmin}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="width: 44px; height: 44px"></span></sc-if>
+                </div>
+              </li>
+            </sc-for>
+          </ul>
+        </sc-if>
+
+        <sc-if value="{{isLoading}}" hint-placeholder-val="{{ false }}">
+          <div aria-busy="true" aria-label="Cargando usuarios" style="display: flex; flex-direction: column">
+            <sc-for list="{{skel}}" as="s" hint-placeholder-count="4">
+              <div class="om-listrow" style="gap: 16px; padding: 12px 0">
+                <span class="om-skel" style="width: 40px; height: 40px; border-radius: 50%; flex: none"></span>
+                <div style="display: flex; flex-direction: column; gap: 8px; flex: 1">
+                  <span class="om-skel" style="width: {{s.w1}}; height: 16px"></span>
+                  <span class="om-skel" style="width: {{s.w2}}; height: 12px"></span>
+                </div>
+                <span class="om-skel" style="width: 88px; height: 20px; border-radius: var(--radius-full)"></span>
+                <span class="om-skel" style="width: 112px; height: 12px"></span>
+                <span style="width: 44px"></span>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{isError}}" hint-placeholder-val="{{ false }}">
+          <div class="om-state" role="alert" style="padding: 32px 16px">
+            <span class="om-state__icon om-state__icon--error"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="28" height="28" style="width: 28px; height: 28px"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16.5v.5"></path></svg></span>
+            <h3 class="om-state__title">No se pudieron cargar los usuarios</h3>
+            <button type="button" class="om-btn om-btn--outline om-btn--destructive" style="margin-top: 8px">Reintentar</button>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{isEmpty}}" hint-placeholder-val="{{ false }}">
+          <div class="om-state" style="padding: 32px 16px">
+            <span class="om-state__icon"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="28" height="28" style="width: 28px; height: 28px; color: var(--text-muted)"><circle cx="9" cy="9" r="3"></circle><circle cx="17" cy="10" r="2.4"></circle><path d="M3 19c.6-3 3-4.5 6-4.5s5.4 1.5 6 4.5M15 15c2.6-.4 5 .8 5.6 3.5"></path></svg></span>
+            <h3 class="om-state__title">Todavía no hay usuarios</h3>
+          </div>
+        </sc-if>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{showHome}}" hint-placeholder-val="{{ false }}">
+      <h1 class="om-sr">Inicio</h1>
+      <div aria-hidden="true" style="display: flex; flex-direction: column; gap: 20px; max-width: 1040px">
+        <div style="width: 320px; max-width: 100%; height: 44px; border-radius: var(--radius-md); background: var(--surface-glass)"></div>
+        <div style="height: 220px; border-radius: var(--radius-xl); background: var(--surface-glass); border: 1px solid var(--glass-border)"></div>
+        <div style="display: flex; flex-wrap: wrap; gap: 20px">
+          <div style="flex: 1 1 300px; height: 260px; border-radius: var(--radius-xl); background: var(--surface-glass); border: 1px solid var(--glass-border)"></div>
+          <div style="flex: 1 1 300px; height: 260px; border-radius: var(--radius-xl); background: var(--surface-glass); border: 1px solid var(--glass-border)"></div>
+        </div>
+      </div>
+    </sc-if>
+
+  </main>
+  <sc-if value="{{isWaking}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; top: 16px; left: 16px; right: 16px; z-index: 2; display: flex; justify-content: center">
+    <div class="om-banner om-banner--info" role="status" style="width: 100%; max-width: 560px; align-items: center; background: var(--surface); box-shadow: var(--shadow-float)">
+      <svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+      <p style="font-size: 14px; line-height: 20px">Despertando el servidor, puede tardar hasta un minuto y medio…</p>
+    </div>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{toastOk}}" hint-placeholder-val="{{ false }}">
+    <div class="om-toast om-toast--success" role="status" style="position: absolute; right: 24px; bottom: 24px; width: 360px; align-items: center">
+      <span class="om-toast__dot"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12.5 10 17l9-10"></path></svg></span>
+      <div style="flex: 1; min-width: 0"><strong>Listo</strong><span>{{toastText}}</span></div>
+      <button type="button" class="om-iconbtn" aria-label="Cerrar aviso"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+    </div>
+  </sc-if>
+  <sc-if value="{{toastErr}}" hint-placeholder-val="{{ false }}">
+    <div class="om-toast om-toast--error" role="alert" style="position: absolute; right: 24px; bottom: 24px; width: 360px; align-items: center">
+      <span class="om-toast__dot"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16.5v.5"></path></svg></span>
+      <div style="flex: 1; min-width: 0"><strong>Error</strong><span>{{toastText}}</span></div>
+      <button type="button" class="om-iconbtn" aria-label="Cerrar aviso"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["light","dark"],"default":"light"},"vista":{"editor":null,"default":"lista","tsType":"string"},"$preview":{"width":1440,"height":980}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var tema = this.props.tema ?? 'light';
+    var vista = this.props.vista ?? 'lista';
+    var sfx = tema === 'dark' ? '-oscuro' : '';
+    var isUserView = vista === 'usuario' || vista === 'sin-acceso';
+    var navDefs = [
+      ['Inicio', 'M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z', false],
+      ['Películas', 'M3 5h18v14H3zM10 9l5 3-5 3z', false],
+      ['Gimnasio', 'M4 9v6M8 7v10M16 7v10M20 9v6M8 12h8', false],
+      ['Gastos', 'M4 6h16v12H4zM4 10h16M8 15h3', true],
+      ['PC Control', 'M3 5h18v11H3zM8 20h8M12 16v4', true],
+      ['Alacena', 'M4 7h16v13H4zM8 7V4h8v3', false],
+      ['Dividir gastos', 'M9 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 19c.6-3 3-4.5 6-4.5s5.4 1.5 6 4.5M15 15c2.6-.4 5 .8 5.6 3.5', false],
+      ['Perfil', 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1-4 4-6 8-6s7 2 8 6', false]
+    ];
+    var nav = navDefs.map(function (n) {
+      var on = vista === 'usuario' && n[0] === 'Inicio';
+      return { label: n[0], d: n[1], soon: n[2], disabled: n[2] ? 'true' : 'false', current: on ? 'page' : 'false', cls: 'om-navitem' + (n[2] ? ' om-navitem--soon' : '') };
+    });
+    var base = [
+      { ini: 'CA', name: 'Camila Acosta', user: 'camilaacosta', email: 'camila@ejemplo.com', role: 'USER', alta: '12/10/2026', tone: ' om-avatar--terra' },
+      { ini: 'JP', name: 'Juan Pablo Ferrari', user: 'juanpablo', email: 'jp@ejemplo.com', role: 'USER', alta: '05/10/2026', tone: ' om-avatar--plum' },
+      { ini: 'SR', name: 'Sofía Ríos', user: 'sofiarios', email: null, role: 'USER', alta: '30/09/2026', tone: ' om-avatar--slate' },
+      { ini: 'MA', name: 'Martín Álvarez', user: 'martinalvarez', email: 'martin@ejemplo.com', role: 'USER', alta: '14/08/2026', tone: ' om-avatar--sage' },
+      { ini: 'AG', name: 'Ana Gómez', user: 'anagomez', email: 'ana@ejemplo.com', role: 'ADMIN', alta: '02/03/2025', tone: '' }
+    ];
+    var list = base;
+    if (vista === 'creado') {
+      list = [{ ini: 'NP', name: 'Nicolás Paz', user: 'nicolaspaz', email: 'nico@ejemplo.com', role: 'USER', alta: '19/10/2026', tone: ' om-avatar--sage' }].concat(base);
+    }
+    if (vista === 'eliminado') {
+      list = base.filter(function (u) { return u.user !== 'juanpablo'; });
+    }
+    if (vista === 'vacio') { list = []; }
+    var users = list.map(function (u) {
+      var admin = u.role === 'ADMIN';
+      return {
+        ini: u.ini, name: u.name, alta: u.alta,
+        avatar: 'om-avatar' + u.tone,
+        sub: '@' + u.user + (u.email ? ' · ' + u.email : ''),
+        role: admin ? 'Administrador' : 'Usuario',
+        badge: 'om-badge om-badge--md ' + (admin ? 'om-badge--accent' : 'om-badge--brand'),
+        canDelete: !admin,
+        isAdmin: admin,
+        delAria: 'Eliminar ' + u.user,
+        delHref: 'Web-eliminar' + sfx + '.dc.html'
+      };
+    });
+    var loading = vista === 'carga' || vista === 'despertando';
+    var error = vista === 'error';
+    var showAdmin = !isUserView;
+    var n = users.length;
+    var toastText = '';
+    if (vista === 'creado') toastText = 'Usuario creado';
+    if (vista === 'eliminado') toastText = 'Usuario eliminado';
+    if (vista === 'eliminar-fallo') toastText = 'No se pudo eliminar el usuario';
+    return {
+      tema: tema,
+      sfx: sfx,
+      otherTheme: 'Main' + (tema === 'dark' ? '' : '-oscuro') + '.dc.html',
+      nav: nav,
+      isAdmin: !isUserView,
+      adminCurrent: showAdmin ? 'page' : 'false',
+      me: isUserView
+        ? { ini: 'SR', avatar: 'om-avatar om-avatar--slate', name: 'Sofía Ríos', email: '@sofiarios' }
+        : { ini: 'AG', avatar: 'om-avatar', name: 'Ana Gómez', email: 'ana@ejemplo.com' },
+      isWaking: vista === 'despertando',
+      showAdmin: showAdmin,
+      showHome: vista === 'usuario',
+      showCount: !loading && !error,
+      count: n + (n === 1 ? ' usuario' : ' usuarios'),
+      showList: !loading && !error && n > 0,
+      users: users,
+      isLoading: loading,
+      skel: [{ w1: '180px', w2: '260px' }, { w1: '220px', w2: '200px' }, { w1: '160px', w2: '240px' }, { w1: '200px', w2: '180px' }],
+      isError: error,
+      isEmpty: !loading && !error && n === 0,
+      toastOk: vista === 'creado' || vista === 'eliminado',
+      toastErr: vista === 'eliminar-fallo',
+      toastText: toastText
+    };
+  }
+}
+</script>
+</body>
+</html>

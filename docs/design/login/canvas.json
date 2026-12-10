@@ -1,0 +1,401 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-10-18T23:24:45Z"
+  },
+  "title": "Omni · Login",
+  "launch": {
+    "view": "canvas",
+    "page": "mobile"
+  },
+  "pages": [
+    {
+      "id": "mobile",
+      "name": "Mobile"
+    },
+    {
+      "id": "web",
+      "name": "Web"
+    },
+    {
+      "id": "estados",
+      "name": "Estados"
+    },
+    {
+      "id": "exploraciones",
+      "name": "Exploraciones"
+    }
+  ],
+  "boards": {
+    "Main.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "1 · Login · claro",
+      "page": "mobile",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Main-oscuro.dc.html": {
+      "x": 0,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "title": "1 · Login · oscuro",
+      "page": "mobile",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Foco.dc.html": {
+      "x": 940,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "3 · Foco en contraseña · claro",
+      "page": "mobile",
+      "radius": 40
+    },
+    "Foco-oscuro.dc.html": {
+      "x": 940,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "title": "3 · Foco en contraseña · oscuro",
+      "page": "mobile",
+      "radius": 40
+    },
+    "Validacion.dc.html": {
+      "x": 1410,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "4 · Validación por campo · claro",
+      "page": "mobile",
+      "radius": 40
+    },
+    "Validacion-oscuro.dc.html": {
+      "x": 1410,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "title": "4 · Validación por campo · oscuro",
+      "page": "mobile",
+      "radius": 40
+    },
+    "Error.dc.html": {
+      "x": 1880,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "5 · Error del servidor · claro",
+      "page": "mobile",
+      "radius": 40
+    },
+    "Error-oscuro.dc.html": {
+      "x": 1880,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "title": "5 · Error del servidor · oscuro",
+      "page": "mobile",
+      "radius": 40
+    },
+    "Ingresando.dc.html": {
+      "x": 2350,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "6 · Ingresando · claro",
+      "page": "mobile",
+      "radius": 40
+    },
+    "Ingresando-oscuro.dc.html": {
+      "x": 2350,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "title": "6 · Ingresando · oscuro",
+      "page": "mobile",
+      "radius": 40
+    },
+    "Web-login.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 980,
+      "title": "Web · Login · claro",
+      "page": "web",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "Web-login-oscuro.dc.html": {
+      "x": 0,
+      "y": 1340,
+      "w": 1440,
+      "h": 980,
+      "title": "Web · Login · oscuro",
+      "page": "web",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "Web-despertando.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 980,
+      "title": "Web · API despertando · claro",
+      "page": "web",
+      "expand": "fill"
+    },
+    "Web-despertando-oscuro.dc.html": {
+      "x": 1520,
+      "y": 1340,
+      "w": 1440,
+      "h": 980,
+      "title": "Web · API despertando · oscuro",
+      "page": "web",
+      "expand": "fill"
+    },
+    "Est-carga.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Verificando sesión · claro",
+      "page": "estados",
+      "radius": 40
+    },
+    "Est-carga-oscuro.dc.html": {
+      "x": 0,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "title": "Verificando sesión · oscuro",
+      "page": "estados",
+      "radius": 40
+    },
+    "Est-sesion.dc.html": {
+      "x": 470,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Sesión sin verificar · claro",
+      "page": "estados",
+      "radius": 40
+    },
+    "Est-sesion-oscuro.dc.html": {
+      "x": 470,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "title": "Sesión sin verificar · oscuro",
+      "page": "estados",
+      "radius": 40
+    },
+    "Est-despertando.dc.html": {
+      "x": 940,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "API despertando · claro",
+      "page": "estados",
+      "radius": 40
+    },
+    "Est-despertando-oscuro.dc.html": {
+      "x": 940,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "title": "API despertando · oscuro",
+      "page": "estados",
+      "radius": 40
+    },
+    "Est-offline.dc.html": {
+      "x": 1410,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Sin conexión (hoy) · claro",
+      "page": "estados",
+      "radius": 40
+    },
+    "Est-offline-oscuro.dc.html": {
+      "x": 1410,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "title": "Sin conexión (hoy) · oscuro",
+      "page": "estados",
+      "radius": 40
+    },
+    "Exp-offline.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Sin conexión · propuesta · claro",
+      "page": "exploraciones",
+      "radius": 40
+    },
+    "Exp-offline-oscuro.dc.html": {
+      "x": 0,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "title": "Sin conexión · propuesta · oscuro",
+      "page": "exploraciones",
+      "radius": 40
+    },
+    "Recordado.dc.html": {
+      "w": 390,
+      "h": 844,
+      "page": "mobile",
+      "radius": 40,
+      "x": 470,
+      "y": 0,
+      "title": "2 · Usuario recordado · claro"
+    },
+    "Recordado-oscuro.dc.html": {
+      "w": 390,
+      "h": 844,
+      "page": "mobile",
+      "radius": 40,
+      "x": 470,
+      "y": 1204,
+      "title": "2 · Usuario recordado · oscuro"
+    },
+    "Arranque.dc.html": {
+      "x": 2820,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "page": "mobile",
+      "radius": 40,
+      "title": "7 · Arranque en frío · claro"
+    },
+    "Arranque-oscuro.dc.html": {
+      "x": 2820,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "page": "mobile",
+      "radius": 40,
+      "title": "7 · Arranque en frío · oscuro"
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Main-oscuro.dc.html",
+    "Recordado.dc.html",
+    "Recordado-oscuro.dc.html",
+    "Foco.dc.html",
+    "Foco-oscuro.dc.html",
+    "Validacion.dc.html",
+    "Validacion-oscuro.dc.html",
+    "Error.dc.html",
+    "Error-oscuro.dc.html",
+    "Ingresando.dc.html",
+    "Ingresando-oscuro.dc.html",
+    "Web-login.dc.html",
+    "Web-login-oscuro.dc.html",
+    "Web-despertando.dc.html",
+    "Web-despertando-oscuro.dc.html",
+    "Est-carga.dc.html",
+    "Est-carga-oscuro.dc.html",
+    "Est-sesion.dc.html",
+    "Est-sesion-oscuro.dc.html",
+    "Est-despertando.dc.html",
+    "Est-despertando-oscuro.dc.html",
+    "Est-offline.dc.html",
+    "Est-offline-oscuro.dc.html",
+    "Exp-offline.dc.html",
+    "Exp-offline-oscuro.dc.html",
+    "Arranque.dc.html",
+    "Arranque-oscuro.dc.html"
+  ],
+  "notes": {
+    "m-claro": {
+      "x": 0,
+      "y": -260,
+      "text": "Mobile · claro",
+      "kind": "title1",
+      "maxW": 3210,
+      "page": "mobile"
+    },
+    "m-oscuro": {
+      "x": 0,
+      "y": 944,
+      "text": "Mobile · oscuro",
+      "kind": "title1",
+      "maxW": 3210,
+      "page": "mobile"
+    },
+    "w-claro": {
+      "x": 0,
+      "y": -260,
+      "text": "Web · claro",
+      "kind": "title1",
+      "maxW": 2960,
+      "page": "web"
+    },
+    "w-oscuro": {
+      "x": 0,
+      "y": 1080,
+      "text": "Web · oscuro",
+      "kind": "title1",
+      "maxW": 2960,
+      "page": "web"
+    },
+    "e-claro": {
+      "x": 0,
+      "y": -260,
+      "text": "Estados y casos borde · claro",
+      "kind": "title1",
+      "maxW": 1800,
+      "page": "estados"
+    },
+    "e-oscuro": {
+      "x": 0,
+      "y": 944,
+      "text": "Estados y casos borde · oscuro",
+      "kind": "title1",
+      "maxW": 1800,
+      "page": "estados"
+    },
+    "x-claro": {
+      "x": 0,
+      "y": -260,
+      "text": "Propuesta · claro",
+      "kind": "title1",
+      "maxW": 390,
+      "page": "exploraciones"
+    },
+    "x-oscuro": {
+      "x": 0,
+      "y": 944,
+      "text": "Propuesta · oscuro",
+      "kind": "title1",
+      "maxW": 390,
+      "page": "exploraciones"
+    },
+    "cambios-1127-mobile": {
+      "x": 3290,
+      "y": 0,
+      "w": 380,
+      "fill": "orange",
+      "page": "mobile",
+      "text": "Cambios en esta página (27/11, según develop@c5a2616)\n\nMesa 7: animación de arranque en frío (#332). Sigue a la splash nativa (mismo fondo según el sistema y logo de 200). El logo gira como mínimo 800 ms y mientras la sesión no se resuelve; con la pantalla destino lista crece hacia su centro y la capa se desvanece en 400 ms (login, Inicio o sesión sin verificar). Con reducir movimiento queda quieto y solo se desvanece en 250 ms. La mesa repite la secuencia en bucle."
+    }
+  },
+  "designSystems": [
+    {
+      "title": "Omni · Design System",
+      "namespace": "omni",
+      "artifact": "https://claude.ai/artifact/LVyYp2tYiGaebDzsMpagj4",
+      "version": "1793746869-1af8",
+      "copiedAt": "2026-11-04T19:20:58Z"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Sin conexión · propuesta</title>
+<script src="../_shared/support.js"></script>
+<link rel="stylesheet" href="../_shared/omni-theme.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{color:inherit}
+.lg-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none;filter:blur(60px)}
+.lg-blob{position:absolute;width:300px;height:300px;border-radius:50%;opacity:.65}
+[data-theme="dark"] .lg-blob{opacity:.28}
+.lg-blob--1{background:var(--brand-4);top:-150px;left:-100px}
+.lg-blob--2{background:var(--terracotta-6);bottom:-100px;right:-48px}
+.lg-blob--3{background:var(--brand-3);top:128px;right:60px}
+.lg-main{position:relative;height:100%;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;padding:56px 20px 32px}
+.lg-logo{align-self:center;width:72px;height:72px;box-sizing:border-box;padding:4px;border-radius:var(--radius-lg);border:1px solid var(--border-subtle);background:var(--surface);box-shadow:var(--shadow-card);overflow:hidden}
+.lg-logo img{display:block;width:100%;height:100%;object-fit:contain}
+.lg-title{font-size:28px;line-height:32px;text-align:center}
+.lg-form{display:flex;flex-direction:column;gap:16px;margin:0}
+.lg-pass{padding-right:48px;letter-spacing:2px}
+.lg-eye{right:0;color:var(--text-muted)}
+</style>
+</helmet>
+<div class="om-screen" data-theme="{{tema}}">
+  <div class="lg-bg" aria-hidden="true"><span class="lg-blob lg-blob--1"></span><span class="lg-blob lg-blob--2"></span><span class="lg-blob lg-blob--3"></span></div>
+  <main class="lg-main">
+    <section class="om-card" aria-labelledby="xo-t" style="gap: 24px">
+      <span class="om-tag-proposed" style="align-self: center">Propuesta</span>
+      <div class="lg-logo" style="margin-top: -8px"><img src="../_shared/logo.png" alt=""></div>
+      <h1 class="om-display lg-title" id="xo-t">¡Te damos la bienvenida a <em>Omni</em>!</h1>
+      <div class="om-banner om-banner--warning" role="alert">
+        <svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" style="margin-top: 2px"><path d="M3 3l18 18M8.5 16.4a5 5 0 0 1 7 0M5 12.9a10 10 0 0 1 5.2-2.7M13.9 10.3A10 10 0 0 1 19 12.9M2 9.3a15 15 0 0 1 4.4-2.8M10.5 5.6A15 15 0 0 1 22 9.3M12 20h.01"></path></svg>
+        <div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+          <strong style="color: var(--text)">No hay conexión a internet</strong>
+          <p>Revisá el wifi o los datos móviles y volvé a intentar.</p>
+        </div>
+      </div>
+      <form class="lg-form" novalidate>
+        <div class="om-field">
+          <label class="om-label" for="xo-user">Usuario</label>
+          <input class="om-input" id="xo-user" autocomplete="username" autocapitalize="none" spellcheck="false" value="anagomez">
+        </div>
+        <div class="om-field">
+          <label class="om-label" for="xo-pass">Contraseña</label>
+          <div class="om-input-wrap">
+            <input class="om-input lg-pass" id="xo-pass" type="password" autocomplete="current-password" value="••••••••">
+            <button type="button" class="om-iconbtn om-input-trailing lg-eye" aria-label="Mostrar contraseña" aria-pressed="false"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
+          </div>
+        </div>
+        <button type="submit" class="om-btn om-btn--filled om-btn--lg om-btn--full">Ingresar</button>
+      </form>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var tema = this.props.tema ?? 'light';
+    return { tema: tema, sfx: tema === 'dark' ? '-oscuro' : '' };
+  }
+}
+</script>
+</body>
+</html>

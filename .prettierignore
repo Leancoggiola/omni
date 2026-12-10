@@ -34,3 +34,7 @@ CHANGELOG.md
 .claude/skills/mantine-*
 .claude/skills/supabase*
 
+
+# Diseños exportados desde los canvas (generados por export-docs.mjs)
+docs/design/*/
+docs/design/README.md

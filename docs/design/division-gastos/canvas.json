@@ -1,0 +1,779 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-10-18T23:15:00Z"
+  },
+  "title": "Omni · División de gastos",
+  "launch": {
+    "view": "canvas",
+    "page": "mobile"
+  },
+  "pages": [
+    {
+      "id": "mobile",
+      "name": "Mobile"
+    },
+    {
+      "id": "web",
+      "name": "Web"
+    },
+    {
+      "id": "estados",
+      "name": "Estados"
+    },
+    {
+      "id": "flujos",
+      "name": "Flujos mobile"
+    }
+  ],
+  "boards": {
+    "Main.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "1 · Juntadas · claro",
+      "page": "mobile",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Main-oscuro.dc.html": {
+      "x": 0,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "title": "1 · Juntadas · oscuro",
+      "page": "mobile",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Nueva.dc.html": {
+      "x": 470,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "2 · Nueva juntada · claro",
+      "page": "mobile",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Nueva-oscuro.dc.html": {
+      "x": 470,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "title": "2 · Nueva juntada · oscuro",
+      "page": "mobile",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Creada.dc.html": {
+      "x": 940,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "3 · Recién creada · claro",
+      "page": "mobile",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Creada-oscuro.dc.html": {
+      "x": 940,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "title": "3 · Recién creada · oscuro",
+      "page": "mobile",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Feed.dc.html": {
+      "x": 1410,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "4 · Feed · claro",
+      "page": "mobile",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Feed-oscuro.dc.html": {
+      "x": 1410,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "title": "4 · Feed · oscuro",
+      "page": "mobile",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Gasto.dc.html": {
+      "x": 1880,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "5 · Agregar gasto · claro",
+      "page": "mobile",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Gasto-oscuro.dc.html": {
+      "x": 1880,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "title": "5 · Agregar gasto · oscuro",
+      "page": "mobile",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Saldar.dc.html": {
+      "x": 2350,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "6 · Saldar cuentas · claro",
+      "page": "mobile",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Saldar-oscuro.dc.html": {
+      "x": 2350,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "title": "6 · Saldar cuentas · oscuro",
+      "page": "mobile",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Saldada.dc.html": {
+      "x": 2820,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "7 · Saldada · claro",
+      "page": "mobile",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Saldada-oscuro.dc.html": {
+      "x": 2820,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "title": "7 · Saldada · oscuro",
+      "page": "mobile",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Amigos.dc.html": {
+      "x": 3290,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "8 · Amigos · claro",
+      "page": "mobile",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Amigos-oscuro.dc.html": {
+      "x": 3290,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "title": "8 · Amigos · oscuro",
+      "page": "mobile",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Web-juntada.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 980,
+      "title": "Web · Juntada · claro",
+      "page": "web",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "Web-juntada-oscuro.dc.html": {
+      "x": 0,
+      "y": 1340,
+      "w": 1440,
+      "h": 980,
+      "title": "Web · Juntada · oscuro",
+      "page": "web",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "Web-nueva.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 980,
+      "title": "Web · Nueva juntada · claro",
+      "page": "web",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "Web-nueva-oscuro.dc.html": {
+      "x": 1520,
+      "y": 1340,
+      "w": 1440,
+      "h": 980,
+      "title": "Web · Nueva juntada · oscuro",
+      "page": "web",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "Est-carga.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Cargando · claro",
+      "page": "estados",
+      "radius": 40
+    },
+    "Est-carga-oscuro.dc.html": {
+      "x": 0,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "title": "Cargando · oscuro",
+      "page": "estados",
+      "radius": 40
+    },
+    "Est-error.dc.html": {
+      "x": 470,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Error · claro",
+      "page": "estados",
+      "radius": 40
+    },
+    "Est-error-oscuro.dc.html": {
+      "x": 470,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "title": "Error · oscuro",
+      "page": "estados",
+      "radius": 40
+    },
+    "Est-despertando.dc.html": {
+      "x": 940,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "API despertando · claro",
+      "page": "estados",
+      "radius": 40
+    },
+    "Est-despertando-oscuro.dc.html": {
+      "x": 940,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "title": "API despertando · oscuro",
+      "page": "estados",
+      "radius": 40
+    },
+    "Est-borrar.dc.html": {
+      "x": 1410,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Borrar gasto · claro",
+      "page": "estados",
+      "radius": 40
+    },
+    "Est-borrar-oscuro.dc.html": {
+      "x": 1410,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "title": "Borrar gasto · oscuro",
+      "page": "estados",
+      "radius": 40
+    },
+    "Est-solo.dc.html": {
+      "x": 1880,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Juntada sin participantes · claro",
+      "page": "estados",
+      "radius": 40
+    },
+    "Est-solo-oscuro.dc.html": {
+      "x": 1880,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "title": "Juntada sin participantes · oscuro",
+      "page": "estados",
+      "radius": 40
+    },
+    "Web-amigos.dc.html": {
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 980,
+      "title": "Web · Amigos guardados · claro",
+      "page": "web",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "Web-amigos-oscuro.dc.html": {
+      "x": 3040,
+      "y": 1340,
+      "w": 1440,
+      "h": 980,
+      "title": "Web · Amigos guardados · oscuro",
+      "page": "web",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "Est-sin-personas.dc.html": {
+      "x": 2350,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Gasto sin personas · claro",
+      "page": "estados",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Est-sin-personas-oscuro.dc.html": {
+      "x": 2350,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "title": "Gasto sin personas · oscuro",
+      "page": "estados",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Est-sin-juntadas.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Sin juntadas · claro",
+      "page": "flujos",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Est-sin-juntadas-oscuro.dc.html": {
+      "x": 0,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "title": "Sin juntadas · oscuro",
+      "page": "flujos",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Est-fecha.dc.html": {
+      "x": 470,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Nueva juntada · otra fecha · claro",
+      "page": "flujos",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Est-fecha-oscuro.dc.html": {
+      "x": 470,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "title": "Nueva juntada · otra fecha · oscuro",
+      "page": "flujos",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Est-amigo-nuevo.dc.html": {
+      "x": 940,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Nueva juntada · amigo nuevo · claro",
+      "page": "flujos",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Est-amigo-nuevo-oscuro.dc.html": {
+      "x": 940,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "title": "Nueva juntada · amigo nuevo · oscuro",
+      "page": "flujos",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Est-menu.dc.html": {
+      "x": 1410,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Opciones de la juntada · claro",
+      "page": "flujos",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Est-menu-oscuro.dc.html": {
+      "x": 1410,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "title": "Opciones de la juntada · oscuro",
+      "page": "flujos",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Est-borrar-juntada.dc.html": {
+      "x": 1880,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Borrar juntada · claro",
+      "page": "flujos",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Est-borrar-juntada-oscuro.dc.html": {
+      "x": 1880,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "title": "Borrar juntada · oscuro",
+      "page": "flujos",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Est-gasto-menu.dc.html": {
+      "x": 2350,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Opciones del gasto · claro",
+      "page": "flujos",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Est-gasto-menu-oscuro.dc.html": {
+      "x": 2350,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "title": "Opciones del gasto · oscuro",
+      "page": "flujos",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Est-gasto-error.dc.html": {
+      "x": 0,
+      "y": 2528,
+      "w": 390,
+      "h": 844,
+      "title": "Error al agregar un gasto · claro",
+      "page": "flujos",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Est-gasto-error-oscuro.dc.html": {
+      "x": 0,
+      "y": 3732,
+      "w": 390,
+      "h": 844,
+      "title": "Error al agregar un gasto · oscuro",
+      "page": "flujos",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Est-carga-rapida-error.dc.html": {
+      "x": 470,
+      "y": 2528,
+      "w": 390,
+      "h": 844,
+      "title": "Error en la carga rápida · claro",
+      "page": "flujos",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Est-carga-rapida-error-oscuro.dc.html": {
+      "x": 470,
+      "y": 3732,
+      "w": 390,
+      "h": 844,
+      "title": "Error en la carga rápida · oscuro",
+      "page": "flujos",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Amigos-editar.dc.html": {
+      "x": 940,
+      "y": 2528,
+      "w": 390,
+      "h": 844,
+      "title": "Editar amigo · claro",
+      "page": "flujos",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Amigos-editar-oscuro.dc.html": {
+      "x": 940,
+      "y": 3732,
+      "w": 390,
+      "h": 844,
+      "title": "Editar amigo · oscuro",
+      "page": "flujos",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Amigos-borrar.dc.html": {
+      "x": 1410,
+      "y": 2528,
+      "w": 390,
+      "h": 844,
+      "title": "Borrar amigo · claro",
+      "page": "flujos",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Amigos-borrar-oscuro.dc.html": {
+      "x": 1410,
+      "y": 3732,
+      "w": 390,
+      "h": 844,
+      "title": "Borrar amigo · oscuro",
+      "page": "flujos",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Amigos-vacio.dc.html": {
+      "x": 1880,
+      "y": 2528,
+      "w": 390,
+      "h": 844,
+      "title": "Sin amigos · claro",
+      "page": "flujos",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Amigos-vacio-oscuro.dc.html": {
+      "x": 1880,
+      "y": 3732,
+      "w": 390,
+      "h": 844,
+      "title": "Sin amigos · oscuro",
+      "page": "flujos",
+      "is_interactive": true,
+      "radius": 40
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Main-oscuro.dc.html",
+    "Nueva.dc.html",
+    "Nueva-oscuro.dc.html",
+    "Creada.dc.html",
+    "Creada-oscuro.dc.html",
+    "Feed.dc.html",
+    "Feed-oscuro.dc.html",
+    "Gasto.dc.html",
+    "Gasto-oscuro.dc.html",
+    "Saldar.dc.html",
+    "Saldar-oscuro.dc.html",
+    "Saldada.dc.html",
+    "Saldada-oscuro.dc.html",
+    "Amigos.dc.html",
+    "Amigos-oscuro.dc.html",
+    "Web-juntada.dc.html",
+    "Web-juntada-oscuro.dc.html",
+    "Web-nueva.dc.html",
+    "Web-nueva-oscuro.dc.html",
+    "Est-carga.dc.html",
+    "Est-carga-oscuro.dc.html",
+    "Est-error.dc.html",
+    "Est-error-oscuro.dc.html",
+    "Est-despertando.dc.html",
+    "Est-despertando-oscuro.dc.html",
+    "Est-borrar.dc.html",
+    "Est-borrar-oscuro.dc.html",
+    "Est-solo.dc.html",
+    "Est-solo-oscuro.dc.html",
+    "Est-sin-personas.dc.html",
+    "Est-sin-personas-oscuro.dc.html",
+    "Web-amigos.dc.html",
+    "Web-amigos-oscuro.dc.html",
+    "Est-sin-juntadas.dc.html",
+    "Est-sin-juntadas-oscuro.dc.html",
+    "Est-fecha.dc.html",
+    "Est-fecha-oscuro.dc.html",
+    "Est-amigo-nuevo.dc.html",
+    "Est-amigo-nuevo-oscuro.dc.html",
+    "Est-menu.dc.html",
+    "Est-menu-oscuro.dc.html",
+    "Est-borrar-juntada.dc.html",
+    "Est-borrar-juntada-oscuro.dc.html",
+    "Est-gasto-menu.dc.html",
+    "Est-gasto-menu-oscuro.dc.html",
+    "Est-gasto-error.dc.html",
+    "Est-gasto-error-oscuro.dc.html",
+    "Est-carga-rapida-error.dc.html",
+    "Est-carga-rapida-error-oscuro.dc.html",
+    "Amigos-editar.dc.html",
+    "Amigos-editar-oscuro.dc.html",
+    "Amigos-borrar.dc.html",
+    "Amigos-borrar-oscuro.dc.html",
+    "Amigos-vacio.dc.html",
+    "Amigos-vacio-oscuro.dc.html"
+  ],
+  "notes": {
+    "m-claro": {
+      "x": 0,
+      "y": -260,
+      "text": "Mobile · claro",
+      "kind": "title1",
+      "maxW": 3680,
+      "page": "mobile"
+    },
+    "m-oscuro": {
+      "x": 0,
+      "y": 944,
+      "text": "Mobile · oscuro",
+      "kind": "title1",
+      "maxW": 3680,
+      "page": "mobile"
+    },
+    "w-claro": {
+      "x": 0,
+      "y": -260,
+      "text": "Web · claro",
+      "kind": "title1",
+      "maxW": 4480,
+      "page": "web"
+    },
+    "w-oscuro": {
+      "x": 0,
+      "y": 1080,
+      "text": "Web · oscuro",
+      "kind": "title1",
+      "maxW": 4480,
+      "page": "web"
+    },
+    "e-claro": {
+      "x": 0,
+      "y": -260,
+      "text": "Estados y casos borde · claro",
+      "kind": "title1",
+      "maxW": 2740,
+      "page": "estados"
+    },
+    "e-oscuro": {
+      "x": 0,
+      "y": 944,
+      "text": "Estados y casos borde · oscuro",
+      "kind": "title1",
+      "maxW": 2740,
+      "page": "estados"
+    },
+    "f-claro-0": {
+      "x": 0,
+      "y": -240,
+      "text": "Flujos mobile · fila 1",
+      "kind": "title1",
+      "maxW": 2740,
+      "page": "flujos"
+    },
+    "f-claro-1": {
+      "x": 0,
+      "y": 2288,
+      "text": "Flujos mobile · fila 2",
+      "kind": "title1",
+      "maxW": 2270,
+      "page": "flujos"
+    },
+    "dec-nav": {
+      "x": 3760,
+      "y": 0,
+      "w": 380,
+      "text": "Confirmado por Leandro (25/11/2026)\n\nNavegación: Juntadas vive dentro de las tabs, con \"Más\" activo. Feed, Saldada y Amigos son pantallas con Volver, sin tab bar.\n\nEs módulo sensible: pide huella o rostro si está activada.\n\nMontos con centavos, como la web (formatMoney): \"$9.000,00\". Los boards los muestran abreviados.",
+      "page": "mobile"
+    },
+    "dec-cambios": {
+      "x": 3760,
+      "y": 620,
+      "w": 380,
+      "text": "Cambios en esta página\n\n· Amigos: alta con Nombre y Alias (obligatorio en la API), estado sin cantidad de juntadas (\"Al día\", \"Debe $X\", \"Le deben $X\") y el lápiz abre la hoja de edición.\n· Nueva juntada: \"Otra\" y \"Amigo nuevo\" abren campos en la misma hoja.\n· Agregar gasto: una sola línea \"Se divide entre…\", bajo los chips.\n· Feed: tocar la burbuja abre las opciones del gasto.\n· Saldada: suma el menú ⋯.",
+      "page": "mobile"
+    },
+    "dec-carga": {
+      "x": 3760,
+      "y": 1240,
+      "w": 380,
+      "text": "Carga rápida (un solo campo)\n\nEl número inicial es el monto (acepta 27.000,50) y el resto es el detalle: \"27000 Bebidas\". Se envía desde el teclado. El + abre la hoja completa con eso ya cargado. Se divide siempre entre todos.\n\nSin marcar pagos por transferencia: paridad con web. Compartir usa el Share nativo con nombre, fecha, total y transferencias.",
+      "page": "mobile"
+    },
+    "dec-fecha": {
+      "x": 2820,
+      "y": 0,
+      "w": 380,
+      "text": "Nueva juntada\n\nFecha: Hoy, Ayer u Otra. \"Otra\" muestra un campo dd/mm/aaaa con máscara; errores: \"Ingresá una fecha válida\" y \"La fecha no puede ser futura\".\n\n\"Amigo nuevo\" agrega por nombre solo a esta juntada (no se guarda como amigo), como la web. Chip con X para quitarlo.\n\nErrores: \"Ingresá un nombre\" y \"Agregá al menos un participante\".",
+      "page": "flujos"
+    },
+    "dec-menus": {
+      "x": 2820,
+      "y": 620,
+      "w": 380,
+      "text": "Menús y confirmaciones\n\n⋯ de la juntada (también saldada): solo \"Eliminar juntada\", con confirmación; al borrar vuelve a Juntadas.\n\nTocar un gasto: \"Eliminar gasto\" y confirmación. En una juntada saldada las burbujas no responden.",
+      "page": "flujos"
+    },
+    "dec-errores": {
+      "x": 2350,
+      "y": 2528,
+      "w": 380,
+      "text": "Errores al agregar\n\nEn la hoja: banner con el mensaje de la API (o \"No se pudo agregar el gasto\") y no se pierde lo escrito.\n\nEn la carga rápida: toast de error y el texto queda en el campo.",
+      "page": "flujos"
+    },
+    "dec-amigos": {
+      "x": 2350,
+      "y": 3148,
+      "w": 380,
+      "text": "Amigos\n\nEditar y eliminar viven en la hoja del lápiz. \"Guardar cambios\" arranca deshabilitado. Eliminar un amigo no borra su participación en juntadas pasadas.\n\nEl saldo es contra el grupo en las juntadas activas, no contra vos.",
+      "page": "flujos"
+    },
+    "dec-solo": {
+      "x": 2820,
+      "y": 0,
+      "w": 380,
+      "text": "Juntada con una sola persona (juntadas viejas)\n\nSin botón \"Agregar participantes\": la API no permite sumar gente a una juntada creada. Solo el aviso, como la web, y sin carga de gastos.\n\nConfirmado por Leandro (25/11/2026).",
+      "page": "estados"
+    },
+    "cambios-1127-web": {
+      "x": 4560,
+      "y": 0,
+      "w": 380,
+      "fill": "orange",
+      "page": "web",
+      "text": "Cambios en esta página (27/11, según develop@c5a2616)\n\nBarra web: Gimnasio, Alacena y Dividir gastos habilitados; siguen como Pronto solo Gastos y PC Control."
+    }
+  },
+  "designSystems": [
+    {
+      "title": "Omni · Design System",
+      "namespace": "omni",
+      "artifact": "https://claude.ai/artifact/LVyYp2tYiGaebDzsMpagj4",
+      "version": "1793746869-1af8",
+      "copiedAt": "2026-11-04T19:20:58Z"
+    }
+  ]
+}

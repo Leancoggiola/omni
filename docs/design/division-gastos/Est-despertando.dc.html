@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Feed · API despertando</title>
+<script src="../_shared/support.js"></script>
+<link rel="stylesheet" href="../_shared/omni-theme.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{color:inherit}
+</style>
+</helmet>
+<div class="om-screen" data-theme="{{tema}}">
+  <div class="om-banner om-banner--info" role="status" style="position: absolute; top: 8px; left: 16px; right: 16px; z-index: 2; align-items: center; background: var(--surface); box-shadow: var(--shadow-float)">
+    <svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+    <p style="font-size: 14px; line-height: 20px">Despertando el servidor, puede tardar hasta un minuto y medio…</p>
+  </div>
+  <div style="padding: 56px 20px 0; display: flex; flex-direction: column; gap: 16px">
+    <header class="om-header" style="align-items: center">
+      <button class="om-iconbtn om-iconbtn--glass" aria-label="Volver"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M15 6l-6 6 6 6"></path></svg></button>
+      <div class="om-header__titles">
+        <h1 class="om-display om-display-md">Asado del sábado</h1>
+        <span class="om-skel" style="width: 160px; height: 12px"></span>
+      </div>
+    </header>
+    <div class="om-feed" aria-busy="true">
+      <span class="om-skel" style="align-self: center; width: 96px; height: 24px; border-radius: var(--radius-full)"></span>
+      <div class="om-feed__item"><span class="om-skel" style="width: 32px; height: 32px; border-radius: 50%"></span><span class="om-skel" style="flex: 1; height: 64px; border-radius: var(--radius-xl) var(--radius-xl) var(--radius-xl) var(--radius-xs)"></span></div>
+      <div class="om-feed__item"><span class="om-skel" style="width: 32px; height: 32px; border-radius: 50%"></span><span class="om-skel" style="flex: 1; height: 64px; border-radius: var(--radius-xl) var(--radius-xl) var(--radius-xl) var(--radius-xs)"></span></div>
+    </div>
+  </div>
+  <div class="om-dock">
+    <section class="om-sheet" aria-label="Cargar gasto">
+      <span class="om-sheet__grabber" aria-hidden="true"></span>
+      <form class="om-composer">
+        <button type="button" class="om-composer__who" disabled aria-label="Elegir quién pagó"><span class="om-avatar om-avatar--sm">AG</span>Vos</button>
+        <label class="om-sr" for="monto">Monto y detalle</label>
+        <input class="om-composer__input" id="monto" placeholder="Esperando al servidor…" disabled>
+        <button type="button" class="om-iconbtn om-iconbtn--filled" disabled aria-label="Agregar gasto" style="background: var(--disabled-surface); color: var(--disabled-text)"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M12 5v14M5 12h14"></path></svg></button>
+      </form>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { tema: this.props.tema ?? 'light' };
+  }
+}
+</script>
+</body>
+</html>

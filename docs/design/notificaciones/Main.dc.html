@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Notificaciones</title>
+<script src="../_shared/support.js"></script>
+<link rel="stylesheet" href="../_shared/omni-theme.css">
+<link rel="stylesheet" href="./notificaciones.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{color:inherit}
+</style>
+</helmet>
+<div class="om-screen" data-theme="{{tema}}" aria-busy="{{busy}}">
+  <sc-if value="{{waking}}" hint-placeholder-val="{{ false }}">
+    <div class="om-banner om-banner--info" role="status" style="position: absolute; top: 12px; left: 16px; right: 16px; z-index: 2; align-items: center; background: var(--surface)">
+      <span class="om-spinner" aria-hidden="true" style="flex: none"></span>
+      <p style="margin: 0; font-size: 14px; line-height: 20px">Despertando el servidor, puede tardar hasta un minuto y medio…</p>
+    </div>
+  </sc-if>
+
+  <div class="nt-stack">
+    <header class="nt-top">
+      <a class="om-iconbtn om-link" href="Entrada{{sfx}}.dc.html" aria-label="Volver" style="margin-left: -8px"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"></path></svg></a>
+      <div class="om-header__titles">
+        <h1 class="om-display om-display-md">Notificaciones</h1>
+        <span class="om-header__sub">Lo que tenés pendiente</span>
+      </div>
+      <a class="om-iconbtn om-iconbtn--light om-link" href="Ajustes{{sfx}}.dc.html" aria-label="Ajustes de notificaciones"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"></path><circle cx="15" cy="7" r="2"></circle><circle cx="9" cy="17" r="2"></circle></svg></a>
+    </header>
+
+    <sc-if value="{{off}}" hint-placeholder-val="{{ false }}">
+      <div class="om-banner om-banner--warning" role="status" style="align-items: flex-start">
+        <svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" style="flex: none; margin-top: 2px"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"></path><path d="M10 20a2 2 0 0 0 4 0"></path><path d="M4 4l16 16"></path></svg>
+        <div style="display: flex; flex-direction: column; gap: 8px; color: var(--text)">
+          <p style="margin: 0"><strong>Tenés las notificaciones apagadas</strong>No te llega el resumen de las 8:00. Lo que ya llegó sigue acá.</p>
+          <a class="om-btn om-btn--sm om-btn--outline om-link" href="Ajustes{{sfx}}.dc.html" style="align-self: flex-start">Activar</a>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{denied}}" hint-placeholder-val="{{ false }}">
+      <div class="om-banner om-banner--warning" role="status" style="align-items: flex-start">
+        <svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" style="flex: none; margin-top: 2px"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16.5v.5"></path></svg>
+        <div style="display: flex; flex-direction: column; gap: 8px; color: var(--text)">
+          <p style="margin: 0"><strong>Omni no tiene permiso para avisarte</strong>Android bloqueó las notificaciones de la app. Los avisos siguen llegando a esta bandeja.</p>
+          <button type="button" class="om-btn om-btn--sm om-btn--outline" style="align-self: flex-start">Abrir ajustes del teléfono</button>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{showTools}}" hint-placeholder-val="{{ true }}">
+      <div class="nt-actions">
+        <div class="om-segmented" role="tablist" aria-label="Filtrar avisos" style="flex: 1">
+          <button type="button" role="tab" aria-selected="{{allOn}}" onClick="{{showAll}}">Todas</button>
+          <button type="button" role="tab" aria-selected="{{unreadOn}}" onClick="{{showUnread}}">No leídas ({{unread}})</button>
+        </div>
+        <button type="button" class="om-iconbtn" aria-label="Marcar todo como leído" disabled="{{noUnread}}" onClick="{{markAll}}"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12.5 7 16.5 15 8M11 16l1 1 9-10"></path></svg></button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{showList}}" hint-placeholder-val="{{ true }}">
+      <div class="nt-list" style="overflow: auto; margin: 0 -4px; padding: 0 4px 16px">
+        <sc-for list="{{groups}}" as="g" hint-placeholder-count="2">
+          <section class="nt-group" aria-label="{{g.label}}">
+            <h2 class="om-overline" style="margin: 8px 0 0">{{g.label}}</h2>
+            <sc-for list="{{g.items}}" as="it" hint-placeholder-count="3">
+              <button type="button" class="{{it.cls}}" onClick="{{it.toggle}}">
+                <span class="{{it.ic}}" aria-hidden="true"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="{{it.d}}"></path></svg></span>
+                <span class="nt-body">
+                  <span class="nt-title">{{it.title}}</span>
+                  <span class="nt-text">{{it.text}}</span>
+                  <span class="nt-meta">{{it.meta}}</span>
+                </span>
+                <span class="{{it.dot}}" aria-hidden="true"></span>
+                <span class="om-sr">{{it.sr}}</span>
+              </button>
+            </sc-for>
+          </section>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{showNoUnread}}" hint-placeholder-val="{{ false }}">
+      <div class="om-state" role="status" style="padding-top: 40px">
+        <span class="om-state__icon"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="28" height="28"><path d="M3 12.5 7 16.5 15 8M11 16l1 1 9-10"></path></svg></span>
+        <h2 class="om-state__title">No tenés avisos sin leer</h2>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{showLoading}}" hint-placeholder-val="{{ false }}">
+      <div class="nt-list" role="status" aria-label="Cargando tus notificaciones">
+        <span class="om-skel" style="width: 64px; height: 16px; margin-top: 8px"></span>
+        <sc-for list="{{skels}}" as="s" hint-placeholder-count="4">
+          <div class="nt-item" aria-hidden="true" style="cursor: default">
+            <span class="om-skel" style="width: 40px; height: 40px; border-radius: 50%; flex: none"></span>
+            <span class="nt-body" style="gap: 8px">
+              <span class="om-skel" style="height: 16px; max-width: {{s.w}}"></span>
+              <span class="om-skel" style="height: 16px; max-width: 220px"></span>
+              <span class="om-skel" style="height: 12px; width: 48px"></span>
+            </span>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{showError}}" hint-placeholder-val="{{ false }}">
+      <div class="om-card" style="margin-top: 8px">
+        <div class="om-state" style="padding: 16px 8px" role="alert">
+          <span class="om-state__icon om-state__icon--error"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="28" height="28"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16.5v.5"></path></svg></span>
+          <h2 class="om-state__title">No se pudieron cargar tus notificaciones</h2>
+          <button type="button" class="om-btn om-btn--outline om-btn--destructive om-btn--full" style="margin-top: 8px">Reintentar</button>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{showEmpty}}" hint-placeholder-val="{{ false }}">
+      <div class="om-state" style="padding-top: 56px">
+        <span class="om-state__icon"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="28" height="28"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"></path><path d="M10 20a2 2 0 0 0 4 0"></path></svg></span>
+        <h2 class="om-state__title">Estás al día</h2>
+        <p class="om-state__text" style="margin: 0; max-width: 280px">Cada mañana a las 8:00 te avisamos la efeméride del día, los gastos que vencen y las juntadas sin saldar.</p>
+        <a class="om-btn om-btn--light om-link" href="Ajustes{{sfx}}.dc.html" style="margin-top: 4px">Elegir qué te avisamos</a>
+      </div>
+    </sc-if>
+  </div>
+</div>
+<helmet><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue:wght@400&amp;display=swap"></helmet></x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["light","dark"],"default":"light"},"estado":{"editor":"enum","options":["lista","carga","error","vacia","despertando","apagadas","denegado"],"default":"lista"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { filter: 'all', read: { lunes: true, efe19: true, luz: true } };
+  }
+  renderVals() {
+    var self = this;
+    var tema = this.props.tema ?? 'light';
+    var estado = this.props.estado ?? 'lista';
+    var ICON = {
+      efe: 'M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM4 10h16M9 2v4M15 2v4',
+      gasto: 'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6',
+      juntada: 'M9 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 19c.6-3 3-4.5 6-4.5s5.4 1.5 6 4.5M15 15c2.6-.4 5 .8 5.6 3.5'
+    };
+    var data = [
+      { id: 'expensas', group: 'Hoy', kind: 'vencido', icon: 'gasto', title: 'Expensas venció ayer', text: '$95.000 · Gastos personales', meta: '8:00' },
+      { id: 'internet', group: 'Hoy', kind: 'gasto', icon: 'gasto', title: 'Internet vence hoy', text: '$18.500 · Gastos personales', meta: '8:00' },
+      { id: 'efe20', group: 'Hoy', kind: 'efe', icon: 'efe', title: 'Efeméride de hoy', text: 'En 1973 se inauguró la Ópera de Sídney.', meta: '8:00' },
+      { id: 'lunes', group: 'Esta semana', kind: 'juntada', icon: 'juntada', title: 'Asado del sábado sigue sin saldar', text: 'Le debés $8.750 a Camila', meta: 'Lunes · 8:00' },
+      { id: 'efe19', group: 'Esta semana', kind: 'efe', icon: 'efe', title: 'Efeméride del lunes', text: 'En 1987 se desplomaron las bolsas en el Lunes Negro.', meta: 'Lunes · 8:00' },
+      { id: 'luz', group: 'Esta semana', kind: 'gasto', icon: 'gasto', title: 'Luz vence hoy', text: '$32.400 · Gastos personales', meta: 'Domingo · 8:00' }
+    ];
+    var read = this.state.read;
+    var unread = data.filter(function (d) { return !read[d.id]; }).length;
+    var onlyUnread = this.state.filter === 'unread';
+    var visible = data.filter(function (d) { return !onlyUnread || !read[d.id]; });
+    var groups = ['Hoy', 'Esta semana'].map(function (label) {
+      return {
+        label: label,
+        items: visible.filter(function (d) { return d.group === label; }).map(function (d) {
+          var isRead = !!read[d.id];
+          return {
+            title: d.title,
+            text: d.text,
+            meta: d.meta,
+            d: ICON[d.icon],
+            ic: 'nt-ic nt-ic--' + d.kind,
+            cls: 'nt-item' + (isRead ? '' : ' nt-item--unread'),
+            dot: isRead ? 'nt-dot nt-dot--off' : 'nt-dot',
+            sr: isRead ? 'Leída' : 'Sin leer',
+            toggle: function () {
+              var next = Object.assign({}, self.state.read);
+              next[d.id] = !next[d.id];
+              self.setState({ read: next });
+            }
+          };
+        })
+      };
+    }).filter(function (g) { return g.items.length > 0; });
+    var hasData = estado === 'lista' || estado === 'apagadas' || estado === 'denegado';
+    var loading = estado === 'carga' || estado === 'despertando';
+    return {
+      tema: tema,
+      sfx: tema === 'dark' ? '-oscuro' : '',
+      busy: loading ? 'true' : 'false',
+      waking: estado === 'despertando',
+      off: estado === 'apagadas',
+      denied: estado === 'denegado',
+      showTools: hasData,
+      allOn: onlyUnread ? 'false' : 'true',
+      unreadOn: onlyUnread ? 'true' : 'false',
+      showAll: function () { self.setState({ filter: 'all' }); },
+      showUnread: function () { self.setState({ filter: 'unread' }); },
+      unread: unread,
+      noUnread: unread === 0,
+      markAll: function () {
+        var all = {};
+        data.forEach(function (d) { all[d.id] = true; });
+        self.setState({ read: all });
+      },
+      groups: groups,
+      showList: hasData && groups.length > 0,
+      showNoUnread: hasData && groups.length === 0,
+      skels: [{ w: '200px' }, { w: '160px' }, { w: '220px' }, { w: '180px' }],
+      showLoading: loading,
+      showError: estado === 'error',
+      showEmpty: estado === 'vacia'
+    };
+  }
+}
+</script>
+</body>
+</html>

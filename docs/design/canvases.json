@@ -1,0 +1,134 @@
+{
+  "designSystem": {
+    "slug": "9de94f30-2d86-4d08-9a49-42a5aed51a9b",
+    "url": "https://claude.ai/artifact/LVyYp2tYiGaebDzsMpagj4",
+    "files": ["project/README.md", "project/tokens.json"],
+    "version": "1796344437-90e3"
+  },
+  "shared": {
+    "omni-theme.css": "d25bd4f06b9855058e6ffebad7ea4d4888cb33f5523df0c0c71c1db750373fa0",
+    "logo.png": "6d7d173c6edddc1a4bc61a4e2d131d620aad987e75bf3b6f3ac0153ccd5fe2d3"
+  },
+  "canvases": [
+    {
+      "folder": "login",
+      "title": "Omni · Login",
+      "slug": "c5d96e95-fd44-4be2-a9b5-6597473cb4e7",
+      "url": "https://claude.ai/artifact/RS1pzHJa9Z483Fm8qWvpeJ",
+      "version": "1795783184-3f09",
+      "assets": {
+        "a5b5c478b1e685f624409ad096a71ab0": "../_shared/omni-theme.css",
+        "5572791b5954f6678e32a2dbdad9ae87": "../_shared/logo.png"
+      }
+    },
+    {
+      "folder": "inicio",
+      "title": "Omni · Inicio",
+      "slug": "ece7b185-36ab-484f-a436-92ebb1c0d168",
+      "url": "https://claude.ai/artifact/WFjcPzKkX5L65Ew6QEZkNj",
+      "version": "1795783250-8285",
+      "assets": {
+        "dbe92d2b3ed881b52e00802e1dfc52c8": "../_shared/omni-theme.css",
+        "c8264513c5d688a90fa052d6e8fc7399": "../_shared/logo.png"
+      }
+    },
+    {
+      "folder": "media",
+      "title": "Omni · Media",
+      "slug": "18f5636e-27af-40b3-a17f-ef274c079b55",
+      "url": "https://claude.ai/artifact/45koqUdjjThdptGn55TwF2",
+      "version": "1795783237-e6e2",
+      "moduleCss": "media.css",
+      "assets": {
+        "4325ab4896cb1166e701dd108eee796f": "../_shared/omni-theme.css",
+        "4ad3fae4f7c068a2ff3481c7407e0df4": "./media.css",
+        "f625ae2e015be8415fd001cd589efd38": "../_shared/logo.png"
+      }
+    },
+    {
+      "folder": "lista-compartida",
+      "title": "Omni · Lista compartida de películas",
+      "slug": "e02ce877-1c6e-4c93-a0a0-1e9f5e23172e",
+      "url": "https://claude.ai/artifact/UgZi5nYEoZtQox6ujkEaEZ",
+      "version": "1795043246-4fe8",
+      "assets": {}
+    },
+    {
+      "folder": "gimnasio",
+      "title": "Omni · Gimnasio",
+      "slug": "d40bc4e9-e331-4bcf-897f-795584ffc352",
+      "url": "https://claude.ai/artifact/TBh86u8BzX9SGdZBmTX6i5",
+      "version": "1795999394-4e2c",
+      "moduleCss": "gym.css",
+      "assets": {}
+    },
+    {
+      "folder": "alacena",
+      "title": "Omni · Alacena",
+      "slug": "b0848847-c9ec-4943-9940-17ebb75a396a",
+      "url": "https://claude.ai/artifact/NoEeE4KGtSwqRmesPaqweZ",
+      "version": "1795783245-0646",
+      "moduleCss": "alacena.css",
+      "assets": {
+        "b91dad2ca4ff15f830f82f65856fdd39": "../_shared/omni-theme.css",
+        "e178fb40dad88fb3d41eba34e829b9d8": "./alacena.css",
+        "8c2ebcf690396fdfedcca2da8797285f": "../_shared/logo.png"
+      }
+    },
+    {
+      "folder": "comidas",
+      "title": "Omni · Comidas",
+      "slug": "41d9a7f3-5870-4e14-aa28-5cfbcf477acc",
+      "url": "https://claude.ai/artifact/98dFYu2ycs2BgqW8TBz8N7",
+      "version": "1796856208-cc07",
+      "moduleCss": "comidas.css",
+      "assets": {}
+    },
+    {
+      "folder": "division-gastos",
+      "title": "Omni · División de gastos",
+      "slug": "d2907bb7-cb05-4c38-ba4b-13c44eb79506",
+      "url": "https://claude.ai/artifact/T15fsZDQX4aasss1MLLUjF",
+      "version": "1795783209-37c5",
+      "assets": {
+        "24cc5ceb7ed2fbeb81c801eaf3021ea7": "../_shared/omni-theme.css",
+        "1dae211793beede207b4736dcfb558a1": "../_shared/logo.png"
+      }
+    },
+    {
+      "folder": "notificaciones",
+      "title": "Omni · Notificaciones",
+      "slug": "f29f68c8-3c60-4c1c-bc2a-90f022b0003c",
+      "url": "https://claude.ai/artifact/WxgizhroKXxkmXChSjYu6s",
+      "version": "1795091522-e9b5",
+      "moduleCss": "notificaciones.css",
+      "assets": {
+        "ed94a9907c0903e2a867106a8971fa07": "../_shared/omni-theme.css",
+        "1197a7e32b69c7a7cda255e74ffa972a": "./notificaciones.css",
+        "a597480609de0cbcd9bb73c2f310dd28": "../_shared/logo.png"
+      }
+    },
+    {
+      "folder": "perfil",
+      "title": "Omni · Perfil y Más",
+      "slug": "9d67f3ec-bfe1-4c62-928b-d6626cb9e0e5",
+      "url": "https://claude.ai/artifact/LSMeWq5zY9s2ZFVygsjkDJ",
+      "version": "1795783220-d8b9",
+      "assets": {
+        "59d091eef7346961a7c52b39a372fe4e": "../_shared/omni-theme.css",
+        "c3ac8b04e7829643e1b21e08ebf26d00": "../_shared/logo.png"
+      }
+    },
+    {
+      "folder": "administracion",
+      "title": "Omni · Administración",
+      "slug": "4df8843a-8c45-42a1-8e93-fc834add5947",
+      "url": "https://claude.ai/artifact/AdS96mycgHCPfo2cRTFji6",
+      "version": "1795783227-543a",
+      "assets": {
+        "536ccbac438bef4e823eed8330c8c022": "../_shared/omni-theme.css",
+        "f1798651cd0ad697c0e47a2522d81f4a": "../_shared/logo.png"
+      }
+    }
+  ]
+}

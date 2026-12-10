@@ -1,0 +1,516 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Ajustes-oscuro.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "mobile",
+      "radius": 40,
+      "title": "4 · Ajustes por tipo · oscuro",
+      "w": 390,
+      "x": 1410,
+      "y": 1204
+    },
+    "Ajustes.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "mobile",
+      "radius": 40,
+      "title": "4 · Ajustes por tipo · claro",
+      "w": 390,
+      "x": 1410,
+      "y": 0
+    },
+    "Entrada-oscuro.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "mobile",
+      "radius": 40,
+      "title": "2 · Inicio con la campana · oscuro",
+      "w": 390,
+      "x": 470,
+      "y": 1204
+    },
+    "Entrada.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "mobile",
+      "radius": 40,
+      "title": "2 · Inicio con la campana · claro",
+      "w": 390,
+      "x": 470,
+      "y": 0
+    },
+    "Est-apagadas-oscuro.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "estados",
+      "radius": 40,
+      "title": "Notificaciones apagadas · oscuro",
+      "w": 390,
+      "x": 1880,
+      "y": 1204
+    },
+    "Est-apagadas.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "estados",
+      "radius": 40,
+      "title": "Notificaciones apagadas · claro",
+      "w": 390,
+      "x": 1880,
+      "y": 0
+    },
+    "Est-carga-oscuro.dc.html": {
+      "h": 844,
+      "page": "estados",
+      "radius": 40,
+      "title": "Cargando · oscuro",
+      "w": 390,
+      "x": 0,
+      "y": 1204
+    },
+    "Est-carga.dc.html": {
+      "h": 844,
+      "page": "estados",
+      "radius": 40,
+      "title": "Cargando · claro",
+      "w": 390,
+      "x": 0,
+      "y": 0
+    },
+    "Est-denegado-oscuro.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "estados",
+      "radius": 40,
+      "title": "Permiso denegado en Android · oscuro",
+      "w": 390,
+      "x": 2350,
+      "y": 1204
+    },
+    "Est-denegado.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "estados",
+      "radius": 40,
+      "title": "Permiso denegado en Android · claro",
+      "w": 390,
+      "x": 2350,
+      "y": 0
+    },
+    "Est-despertando-oscuro.dc.html": {
+      "h": 844,
+      "page": "estados",
+      "radius": 40,
+      "title": "API despertando · oscuro",
+      "w": 390,
+      "x": 1410,
+      "y": 1204
+    },
+    "Est-despertando.dc.html": {
+      "h": 844,
+      "page": "estados",
+      "radius": 40,
+      "title": "API despertando · claro",
+      "w": 390,
+      "x": 1410,
+      "y": 0
+    },
+    "Est-error-oscuro.dc.html": {
+      "h": 844,
+      "page": "estados",
+      "radius": 40,
+      "title": "Error al cargar · oscuro",
+      "w": 390,
+      "x": 470,
+      "y": 1204
+    },
+    "Est-error.dc.html": {
+      "h": 844,
+      "page": "estados",
+      "radius": 40,
+      "title": "Error al cargar · claro",
+      "w": 390,
+      "x": 470,
+      "y": 0
+    },
+    "Est-pref-oscuro.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "estados",
+      "radius": 40,
+      "title": "No se pudo guardar · oscuro",
+      "w": 390,
+      "x": 2820,
+      "y": 1204
+    },
+    "Est-pref.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "estados",
+      "radius": 40,
+      "title": "No se pudo guardar · claro",
+      "w": 390,
+      "x": 2820,
+      "y": 0
+    },
+    "Est-vacia-oscuro.dc.html": {
+      "h": 844,
+      "page": "estados",
+      "radius": 40,
+      "title": "Estás al día · oscuro",
+      "w": 390,
+      "x": 940,
+      "y": 1204
+    },
+    "Est-vacia.dc.html": {
+      "h": 844,
+      "page": "estados",
+      "radius": 40,
+      "title": "Estás al día · claro",
+      "w": 390,
+      "x": 940,
+      "y": 0
+    },
+    "Main-oscuro.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "mobile",
+      "radius": 40,
+      "title": "1 · Bandeja · oscuro",
+      "w": 390,
+      "x": 0,
+      "y": 1204
+    },
+    "Main.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "mobile",
+      "radius": 40,
+      "title": "1 · Bandeja · claro",
+      "w": 390,
+      "x": 0,
+      "y": 0
+    },
+    "Permiso-oscuro.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "mobile",
+      "radius": 40,
+      "title": "3 · Pedir permiso · oscuro",
+      "w": 390,
+      "x": 940,
+      "y": 1204
+    },
+    "Permiso.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "mobile",
+      "radius": 40,
+      "title": "3 · Pedir permiso · claro",
+      "w": 390,
+      "x": 940,
+      "y": 0
+    },
+    "Push-oscuro.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "mobile",
+      "radius": 40,
+      "title": "5 · Push del resumen (Android) · oscuro",
+      "w": 390,
+      "x": 1880,
+      "y": 1204
+    },
+    "Push.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "mobile",
+      "radius": 40,
+      "title": "5 · Push del resumen (Android) · claro",
+      "w": 390,
+      "x": 1880,
+      "y": 0
+    },
+    "Web-ajustes-oscuro.dc.html": {
+      "expand": "fill",
+      "h": 980,
+      "is_interactive": true,
+      "page": "web",
+      "title": "Web · Ajustes por tipo · oscuro",
+      "w": 1440,
+      "x": 4560,
+      "y": 1340
+    },
+    "Web-ajustes.dc.html": {
+      "expand": "fill",
+      "h": 980,
+      "is_interactive": true,
+      "page": "web",
+      "title": "Web · Ajustes por tipo · claro",
+      "w": 1440,
+      "x": 4560,
+      "y": 0
+    },
+    "Web-bandeja-oscuro.dc.html": {
+      "expand": "fill",
+      "h": 980,
+      "is_interactive": true,
+      "page": "web",
+      "title": "Web · Bandeja · oscuro",
+      "w": 1440,
+      "x": 0,
+      "y": 1340
+    },
+    "Web-bandeja.dc.html": {
+      "expand": "fill",
+      "h": 980,
+      "is_interactive": true,
+      "page": "web",
+      "title": "Web · Bandeja · claro",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "Web-bloqueado-oscuro.dc.html": {
+      "expand": "fill",
+      "h": 980,
+      "is_interactive": true,
+      "page": "web",
+      "title": "Web · Navegador bloqueado · oscuro",
+      "w": 1440,
+      "x": 6080,
+      "y": 1340
+    },
+    "Web-bloqueado.dc.html": {
+      "expand": "fill",
+      "h": 980,
+      "is_interactive": true,
+      "page": "web",
+      "title": "Web · Navegador bloqueado · claro",
+      "w": 1440,
+      "x": 6080,
+      "y": 0
+    },
+    "Web-panel-oscuro.dc.html": {
+      "expand": "fill",
+      "h": 980,
+      "is_interactive": true,
+      "page": "web",
+      "title": "Web · Panel de la campana · oscuro",
+      "w": 1440,
+      "x": 1520,
+      "y": 1340
+    },
+    "Web-panel.dc.html": {
+      "expand": "fill",
+      "h": 980,
+      "is_interactive": true,
+      "page": "web",
+      "title": "Web · Panel de la campana · claro",
+      "w": 1440,
+      "x": 1520,
+      "y": 0
+    },
+    "Web-permiso-oscuro.dc.html": {
+      "expand": "fill",
+      "h": 980,
+      "is_interactive": true,
+      "page": "web",
+      "title": "Web · Activar push en el navegador · oscuro",
+      "w": 1440,
+      "x": 3040,
+      "y": 1340
+    },
+    "Web-permiso.dc.html": {
+      "expand": "fill",
+      "h": 980,
+      "is_interactive": true,
+      "page": "web",
+      "title": "Web · Activar push en el navegador · claro",
+      "w": 1440,
+      "x": 3040,
+      "y": 0
+    },
+    "Web-sin-soporte-oscuro.dc.html": {
+      "expand": "fill",
+      "h": 980,
+      "is_interactive": true,
+      "page": "web",
+      "title": "Web · Navegador sin push · oscuro",
+      "w": 1440,
+      "x": 7600,
+      "y": 1340
+    },
+    "Web-sin-soporte.dc.html": {
+      "expand": "fill",
+      "h": 980,
+      "is_interactive": true,
+      "page": "web",
+      "title": "Web · Navegador sin push · claro",
+      "w": 1440,
+      "x": 7600,
+      "y": 0
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-10-20T19:00:00Z",
+    "v": 1
+  },
+  "designSystems": [
+    {
+      "artifact": "https://claude.ai/artifact/LVyYp2tYiGaebDzsMpagj4",
+      "copiedAt": "2026-10-21T21:36:39Z",
+      "namespace": "omni",
+      "title": "Omni · Design System",
+      "version": "1792519850-2dc1"
+    }
+  ],
+  "launch": {
+    "page": "mobile",
+    "view": "canvas"
+  },
+  "notes": {
+    "e-claro": {
+      "kind": "title1",
+      "maxW": 3210,
+      "page": "estados",
+      "text": "Estados y casos borde · claro",
+      "w": 240,
+      "x": 0,
+      "y": -260
+    },
+    "e-nota": {
+      "fill": "orange",
+      "page": "estados",
+      "text": "A definir al tomarlo (#48): dónde corre el envío programado (la API se duerme sin tráfico), el registro de dispositivos y qué hacer con un token vencido, qué guarda la bandeja y por cuánto tiempo, y si el control por tipo vive en Perfil o en esta pantalla propia. Apagadas = el interruptor general en off: la bandeja conserva el historial y ofrece activarlas.",
+      "w": 360,
+      "x": 3290,
+      "y": 0
+    },
+    "e-oscuro": {
+      "kind": "title1",
+      "maxW": 3210,
+      "page": "estados",
+      "text": "Estados y casos borde · oscuro",
+      "w": 240,
+      "x": 0,
+      "y": 944
+    },
+    "m-claro": {
+      "kind": "title1",
+      "maxW": 2270,
+      "page": "mobile",
+      "text": "Mobile · claro",
+      "w": 240,
+      "x": 0,
+      "y": -260
+    },
+    "m-nota": {
+      "fill": "orange",
+      "page": "mobile",
+      "text": "Propuesta completa de #48: nada de esto existe hoy en el código (el módulo viejo se borró en #112). La bandeja es una ruta de stack, como Perfil: se abre desde la campana de Inicio, que muestra las no leídas, y desde una fila Notificaciones en Más. Cada mañana a las 8:00 (hora de Argentina) llega un push con el resumen; en la bandeja cada aviso queda por separado.",
+      "w": 360,
+      "x": 2350,
+      "y": 0
+    },
+    "m-nota-2": {
+      "fill": "blue",
+      "page": "mobile",
+      "text": "Qué avisa: la efeméride del día, los gastos vencidos y los que vencen hoy, y las juntadas con deuda sin saldar una vez por semana (acá, los lunes). Control: un interruptor general y uno por tipo. Se propone una pantalla propia de Ajustes, a la que se llega desde la bandeja y desde Perfil › Preferencias, en lugar del switch único de hoy. El permiso de Android se pide recién después de la hoja explicativa.",
+      "w": 360,
+      "x": 2350,
+      "y": 520
+    },
+    "m-oscuro": {
+      "kind": "title1",
+      "maxW": 2270,
+      "page": "mobile",
+      "text": "Mobile · oscuro",
+      "w": 240,
+      "x": 0,
+      "y": 944
+    },
+    "w-claro": {
+      "kind": "title1",
+      "maxW": 8000,
+      "page": "web",
+      "text": "Web · claro",
+      "w": 240,
+      "x": 0,
+      "y": -260
+    },
+    "w-nota": {
+      "fill": "blue",
+      "page": "web",
+      "text": "Web: la campana vive en el navbar, al lado del logo, con el contador de no leídas. El panel muestra los últimos avisos y Ver todas lleva a la bandeja. El permiso del navegador (Web Push) se pide solo cuando la persona toca Activar en el aviso de la bandeja, nunca al cargar la página. Navegador bloqueado o sin soporte: la bandeja sigue funcionando y lo explica.",
+      "w": 360,
+      "x": 9120,
+      "y": 0
+    },
+    "w-oscuro": {
+      "kind": "title1",
+      "maxW": 8000,
+      "page": "web",
+      "text": "Web · oscuro",
+      "w": 240,
+      "x": 0,
+      "y": 1080
+    }
+  },
+  "order": [
+    "Web-bandeja.dc.html",
+    "Web-bandeja-oscuro.dc.html",
+    "Web-panel.dc.html",
+    "Web-panel-oscuro.dc.html",
+    "Web-permiso.dc.html",
+    "Web-permiso-oscuro.dc.html",
+    "Web-ajustes.dc.html",
+    "Web-ajustes-oscuro.dc.html",
+    "Web-bloqueado.dc.html",
+    "Web-bloqueado-oscuro.dc.html",
+    "Web-sin-soporte.dc.html",
+    "Web-sin-soporte-oscuro.dc.html",
+    "Est-carga.dc.html",
+    "Est-carga-oscuro.dc.html",
+    "Est-error.dc.html",
+    "Est-error-oscuro.dc.html",
+    "Est-vacia.dc.html",
+    "Est-vacia-oscuro.dc.html",
+    "Est-despertando.dc.html",
+    "Est-despertando-oscuro.dc.html",
+    "Est-apagadas.dc.html",
+    "Est-apagadas-oscuro.dc.html",
+    "Est-denegado.dc.html",
+    "Est-denegado-oscuro.dc.html",
+    "Est-pref.dc.html",
+    "Est-pref-oscuro.dc.html",
+    "Main.dc.html",
+    "Main-oscuro.dc.html",
+    "Entrada.dc.html",
+    "Entrada-oscuro.dc.html",
+    "Permiso.dc.html",
+    "Permiso-oscuro.dc.html",
+    "Ajustes.dc.html",
+    "Ajustes-oscuro.dc.html",
+    "Push.dc.html",
+    "Push-oscuro.dc.html"
+  ],
+  "pages": [
+    {
+      "id": "mobile",
+      "name": "Mobile"
+    },
+    {
+      "id": "web",
+      "name": "Web"
+    },
+    {
+      "id": "estados",
+      "name": "Estados"
+    }
+  ],
+  "title": "Omni · Notificaciones"
+}

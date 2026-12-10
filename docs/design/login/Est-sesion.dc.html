@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Sesión sin verificar</title>
+<script src="../_shared/support.js"></script>
+<link rel="stylesheet" href="../_shared/omni-theme.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{color:inherit}
+</style>
+</helmet>
+<div class="om-screen" data-theme="{{tema}}">
+  <main style="height: 100%; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: 16px; padding: 56px 20px 32px">
+    <section class="om-card" role="alert" aria-labelledby="ss-t">
+      <div class="om-state" style="padding: 16px 8px">
+        <span class="om-state__icon om-state__icon--error"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="28" height="28"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16.5v.5"></path></svg></span>
+        <h1 class="om-state__title" id="ss-t">No se pudo conectar con el servidor</h1>
+        <p class="om-state__text">Revisá tu conexión e intentá de nuevo.</p>
+        <button type="button" class="om-btn om-btn--outline om-btn--destructive om-btn--full" style="margin-top: 8px">Reintentar</button>
+      </div>
+    </section>
+    <a class="om-btn om-btn--subtle om-btn--full" href="Main{{sfx}}.dc.html" style="text-decoration: none">Cerrar sesión</a>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var tema = this.props.tema ?? 'light';
+    return { tema: tema, sfx: tema === 'dark' ? '-oscuro' : '' };
+  }
+}
+</script>
+</body>
+</html>

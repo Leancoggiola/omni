@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Web · Agregar película o serie</title>
+<script src="../_shared/support.js"></script>
+<link rel="stylesheet" href="../_shared/omni-theme.css">
+<link rel="stylesheet" href="./media.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{color:inherit}
+a.om-btn--filled.om-link,a.om-btn--filled.om-link:hover{color:var(--on-primary-fill)}a.om-btn--light.om-link,a.om-btn--light.om-link:hover{color:var(--on-primary-surface)}a.om-btn--outline.om-link,a.om-btn--outline.om-link:hover,a.om-btn--subtle.om-link,a.om-btn--subtle.om-link:hover{color:var(--primary)}a.om-btn--destructive.om-btn--filled.om-link,a.om-btn--destructive.om-btn--filled.om-link:hover{color:var(--on-destructive-fill)}a.om-btn--destructive.om-btn--outline.om-link,a.om-btn--destructive.om-btn--outline.om-link:hover{color:var(--destructive)}a.om-btn--success.om-btn--filled.om-link,a.om-btn--success.om-btn--filled.om-link:hover{color:var(--on-success-fill)}a.om-fab.om-link,a.om-fab.om-link:hover{color:var(--on-primary-fill)}a.om-iconbtn--light.om-link,a.om-iconbtn--light.om-link:hover{color:var(--on-primary-surface)}
+
+</style>
+</helmet>
+<div data-theme="{{tema}}" style="position: relative; min-height: 980px; font-family: var(--font-sans); color: var(--text); font-size: 14px; line-height: 20px; background: var(--canvas)">
+  <div aria-hidden="true">
+    <dc-import name="Web-media" tema="{{tema}}" hint-size="100%,980px"></dc-import>
+  </div>
+  <div style="position: absolute; inset: 0; background: var(--overlay); display: flex; align-items: flex-start; justify-content: center; padding: 96px 16px 16px">
+    <section class="md-modal" role="dialog" aria-modal="true" aria-labelledby="wa-title">
+      <div class="md-sheethead">
+        <h2 class="om-display om-display-md" id="wa-title">Agregar película / serie</h2>
+        <a class="om-iconbtn om-link" href="Web-media{{sfx}}.dc.html" aria-label="Cerrar"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"></path></svg></a>
+      </div>
+
+      <div class="om-field">
+        <label class="om-label" for="wa-titulo">Título <span class="om-req" aria-hidden="true">*</span></label>
+        <div class="om-input-wrap">
+          <input class="{{inputCls}}" id="wa-titulo" type="text" role="combobox" aria-expanded="{{openAttr}}" aria-controls="wa-opciones" aria-required="true" aria-invalid="{{errAttr}}" aria-describedby="wa-err" placeholder="Buscar en TMDB..." value="{{query}}" onChange="{{onQuery}}" onFocus="{{openDd}}" style="padding-right: 40px">
+          <svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" style="position: absolute; right: 12px; color: var(--text-muted); pointer-events: none"><path d="m6 9 6 6 6-6"></path></svg>
+        </div>
+        <sc-if value="{{showErr}}" hint-placeholder-val="{{ false }}"><span class="om-error" id="wa-err">Seleccioná un título desde TMDB</span></sc-if>
+        <sc-if value="{{open}}" hint-placeholder-val="{{ true }}">
+          <div class="md-dropdown" id="wa-opciones" role="listbox" aria-label="Resultados de TMDB">
+            <sc-for list="{{results}}" as="r" hint-placeholder-count="4">
+              <button type="button" class="md-result" role="option" aria-selected="{{r.selected}}" aria-disabled="{{r.disabled}}" onClick="{{r.pick}}">
+                <span class="{{r.thumb}}" aria-hidden="true"><sc-if value="{{r.noPoster}}" hint-placeholder-val="{{ false }}"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path d="M4 10h16v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"></path><path d="m4 10-.6-3.4a1 1 0 0 1 .8-1.2l13.8-2.4a1 1 0 0 1 1.2.8L19.8 7"></path></svg></sc-if></span>
+                <span class="md-result__titles">
+                  <span class="md-title md-title--one" style="font-size: 14px; line-height: 20px">{{r.title}}</span>
+                  <span class="om-caption">{{r.sub}}</span>
+                </span>
+              </button>
+            </sc-for>
+          </div>
+        </sc-if>
+      </div>
+
+      <div class="md-modal__grid">
+        <div class="om-field">
+          <label class="om-label" for="wa-tipo">Tipo</label>
+          <div class="md-wselect" style="flex: none">
+            <select class="om-input" id="wa-tipo" disabled value="{{type}}" onChange="{{noop}}">
+              <option value="movie">Película</option>
+              <option value="tv">Serie</option>
+            </select>
+            <svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path d="m6 9 6 6 6-6"></path></svg>
+          </div>
+        </div>
+        <div class="om-field">
+          <label class="om-label" for="wa-estado">Estado</label>
+          <div class="md-wselect" style="flex: none">
+            <select class="om-input" id="wa-estado" value="{{status}}" onChange="{{onStatus}}">
+              <option value="to_watch">Pendiente</option>
+              <option value="watching">Viendo</option>
+              <option value="watched">Vista</option>
+            </select>
+            <svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path d="m6 9 6 6 6-6"></path></svg>
+          </div>
+        </div>
+      </div>
+
+      <sc-if value="{{hasPreview}}" hint-placeholder-val="{{ false }}">
+        <div class="om-field" style="gap: 8px">
+          <span class="om-label" style="font-weight: 500">Poster (TMDB)</span>
+          <div class="{{previewCls}}" role="img" aria-label="{{query}}"></div>
+        </div>
+      </sc-if>
+
+      <div class="md-modal__foot">
+        <a class="om-btn om-btn--outline om-link" href="Web-media{{sfx}}.dc.html">Cancelar</a>
+        <sc-if value="{{hasSel}}" hint-placeholder-val="{{ false }}">
+          <a class="om-btn om-btn--filled om-link" href="Web-media{{sfx}}.dc.html">Guardar</a>
+        </sc-if>
+        <sc-if value="{{noSel}}" hint-placeholder-val="{{ true }}">
+          <button type="button" class="om-btn om-btn--filled" onClick="{{submitEmpty}}">Guardar</button>
+        </sc-if>
+      </div>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":980}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { query: 'Dune', open: true, sel: null, status: 'to_watch', err: false };
+  }
+  renderVals() {
+    var self = this;
+    var tema = this.props.tema ?? 'light';
+    var s = this.state;
+    var base = [
+      { id: 'dune', title: 'Dune', type: 'movie', p: 'md-p-brand', added: false },
+      { id: 'dune2', title: 'Dune: Parte dos', type: 'movie', p: 'md-p-ember', added: true },
+      { id: 'prophecy', title: 'Dune: La profecía', type: 'tv', p: 'md-p-deep', added: false },
+      { id: 'jodo', title: 'Jodorowsky’s Dune', type: 'movie', p: 'md-p-none', added: false }
+    ];
+    var TYPE = { movie: 'Película', tv: 'Serie' };
+    var picked = null;
+    base.forEach(function (r) { if (r.id === s.sel) picked = r; });
+    var results = base.map(function (r) {
+      return {
+        title: r.title,
+        sub: TYPE[r.type] + (r.added ? ' · Ya en tu lista' : ''),
+        thumb: 'md-thumb ' + r.p,
+        noPoster: r.p === 'md-p-none',
+        selected: s.sel === r.id ? 'true' : 'false',
+        disabled: r.added ? 'true' : 'false',
+        pick: function () { if (!r.added) self.setState({ sel: r.id, query: r.title, open: false, err: false }); }
+      };
+    });
+    return {
+      tema: tema,
+      sfx: tema === 'dark' ? '-oscuro' : '',
+      query: s.query,
+      open: s.open,
+      openAttr: s.open ? 'true' : 'false',
+      results: results,
+      onQuery: function (e) { self.setState({ query: e.target.value, sel: null, open: true }); },
+      openDd: function () { self.setState({ open: true }); },
+      type: picked ? picked.type : 'movie',
+      status: s.status,
+      onStatus: function (e) { self.setState({ status: e.target.value }); },
+      noop: function () {},
+      hasPreview: !!picked && picked.p !== 'md-p-none',
+      previewCls: 'md-preview ' + (picked ? picked.p : ''),
+      hasSel: !!picked,
+      noSel: !picked,
+      showErr: s.err && !picked,
+      errAttr: s.err && !picked ? 'true' : 'false',
+      inputCls: 'om-input' + (s.err && !picked ? ' om-input--error' : ''),
+      submitEmpty: function () { self.setState({ err: true, open: false }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

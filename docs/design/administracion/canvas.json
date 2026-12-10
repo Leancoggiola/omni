@@ -1,0 +1,507 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-10-19T12:00:00Z"
+  },
+  "title": "Omni · Administración",
+  "launch": {
+    "view": "canvas",
+    "page": "web"
+  },
+  "pages": [
+    {
+      "id": "web",
+      "name": "Web"
+    },
+    {
+      "id": "mobile",
+      "name": "Mobile"
+    },
+    {
+      "id": "estados",
+      "name": "Estados"
+    },
+    {
+      "id": "exploraciones",
+      "name": "Administración mobile (#235)"
+    }
+  ],
+  "boards": {
+    "Main.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 980,
+      "title": "1 · Administración · claro",
+      "page": "web",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "Main-oscuro.dc.html": {
+      "x": 0,
+      "y": 1340,
+      "w": 1440,
+      "h": 980,
+      "title": "1 · Administración · oscuro",
+      "page": "web",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "Web-crear.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 980,
+      "title": "2 · Crear usuario · claro",
+      "page": "web",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "Web-crear-oscuro.dc.html": {
+      "x": 1520,
+      "y": 1340,
+      "w": 1440,
+      "h": 980,
+      "title": "2 · Crear usuario · oscuro",
+      "page": "web",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "Web-creado.dc.html": {
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 980,
+      "title": "3 · Usuario creado · claro",
+      "page": "web",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "Web-creado-oscuro.dc.html": {
+      "x": 3040,
+      "y": 1340,
+      "w": 1440,
+      "h": 980,
+      "title": "3 · Usuario creado · oscuro",
+      "page": "web",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "Web-eliminar.dc.html": {
+      "x": 4560,
+      "y": 0,
+      "w": 1440,
+      "h": 980,
+      "title": "4 · Eliminar usuario · claro",
+      "page": "web",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "Web-eliminar-oscuro.dc.html": {
+      "x": 4560,
+      "y": 1340,
+      "w": 1440,
+      "h": 980,
+      "title": "4 · Eliminar usuario · oscuro",
+      "page": "web",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "Web-eliminado.dc.html": {
+      "x": 6080,
+      "y": 0,
+      "w": 1440,
+      "h": 980,
+      "title": "5 · Usuario eliminado · claro",
+      "page": "web",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "Web-eliminado-oscuro.dc.html": {
+      "x": 6080,
+      "y": 1340,
+      "w": 1440,
+      "h": 980,
+      "title": "5 · Usuario eliminado · oscuro",
+      "page": "web",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "Mas-admin.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "1 · Más (ADMIN) · claro",
+      "page": "mobile",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Mas-admin-oscuro.dc.html": {
+      "x": 0,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "title": "1 · Más (ADMIN) · oscuro",
+      "page": "mobile",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Mas-abajo.dc.html": {
+      "x": 470,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "2 · Más, final de la lista · claro",
+      "page": "mobile",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Mas-abajo-oscuro.dc.html": {
+      "x": 470,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "title": "2 · Más, final de la lista · oscuro",
+      "page": "mobile",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Mas-usuario.dc.html": {
+      "x": 940,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "3 · Más (USER) · claro",
+      "page": "mobile",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Mas-usuario-oscuro.dc.html": {
+      "x": 940,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "title": "3 · Más (USER) · oscuro",
+      "page": "mobile",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Est-carga.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 980,
+      "title": "Cargando usuarios · claro",
+      "page": "estados",
+      "expand": "fill"
+    },
+    "Est-carga-oscuro.dc.html": {
+      "x": 0,
+      "y": 1340,
+      "w": 1440,
+      "h": 980,
+      "title": "Cargando usuarios · oscuro",
+      "page": "estados",
+      "expand": "fill"
+    },
+    "Est-error.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 980,
+      "title": "Error al cargar · claro",
+      "page": "estados",
+      "expand": "fill"
+    },
+    "Est-error-oscuro.dc.html": {
+      "x": 1520,
+      "y": 1340,
+      "w": 1440,
+      "h": 980,
+      "title": "Error al cargar · oscuro",
+      "page": "estados",
+      "expand": "fill"
+    },
+    "Est-vacio.dc.html": {
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 980,
+      "title": "Sin usuarios · claro",
+      "page": "estados",
+      "expand": "fill"
+    },
+    "Est-vacio-oscuro.dc.html": {
+      "x": 3040,
+      "y": 1340,
+      "w": 1440,
+      "h": 980,
+      "title": "Sin usuarios · oscuro",
+      "page": "estados",
+      "expand": "fill"
+    },
+    "Est-despertando.dc.html": {
+      "x": 4560,
+      "y": 0,
+      "w": 1440,
+      "h": 980,
+      "title": "API despertando · claro",
+      "page": "estados",
+      "expand": "fill"
+    },
+    "Est-despertando-oscuro.dc.html": {
+      "x": 4560,
+      "y": 1340,
+      "w": 1440,
+      "h": 980,
+      "title": "API despertando · oscuro",
+      "page": "estados",
+      "expand": "fill"
+    },
+    "Est-crear-validacion.dc.html": {
+      "x": 6080,
+      "y": 0,
+      "w": 1440,
+      "h": 980,
+      "title": "Crear: validación · claro",
+      "page": "estados",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "Est-crear-validacion-oscuro.dc.html": {
+      "x": 6080,
+      "y": 1340,
+      "w": 1440,
+      "h": 980,
+      "title": "Crear: validación · oscuro",
+      "page": "estados",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "Est-crear-fallo.dc.html": {
+      "x": 7600,
+      "y": 0,
+      "w": 1440,
+      "h": 980,
+      "title": "Crear: usuario duplicado · claro",
+      "page": "estados",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "Est-crear-fallo-oscuro.dc.html": {
+      "x": 7600,
+      "y": 1340,
+      "w": 1440,
+      "h": 980,
+      "title": "Crear: usuario duplicado · oscuro",
+      "page": "estados",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "Est-eliminar-fallo.dc.html": {
+      "x": 9120,
+      "y": 0,
+      "w": 1440,
+      "h": 980,
+      "title": "Eliminar falló · claro",
+      "page": "estados",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "Est-eliminar-fallo-oscuro.dc.html": {
+      "x": 9120,
+      "y": 1340,
+      "w": 1440,
+      "h": 980,
+      "title": "Eliminar falló · oscuro",
+      "page": "estados",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "Exp-admin.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Administración mobile · claro",
+      "page": "exploraciones",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Exp-admin-oscuro.dc.html": {
+      "x": 0,
+      "y": 1340,
+      "w": 390,
+      "h": 844,
+      "title": "Administración mobile · oscuro",
+      "page": "exploraciones",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Exp-crear.dc.html": {
+      "x": 470,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Crear usuario mobile · claro",
+      "page": "exploraciones",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Exp-crear-oscuro.dc.html": {
+      "x": 470,
+      "y": 1340,
+      "w": 390,
+      "h": 844,
+      "title": "Crear usuario mobile · oscuro",
+      "page": "exploraciones",
+      "is_interactive": true,
+      "radius": 40
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Main-oscuro.dc.html",
+    "Web-crear.dc.html",
+    "Web-crear-oscuro.dc.html",
+    "Web-creado.dc.html",
+    "Web-creado-oscuro.dc.html",
+    "Web-eliminar.dc.html",
+    "Web-eliminar-oscuro.dc.html",
+    "Web-eliminado.dc.html",
+    "Web-eliminado-oscuro.dc.html",
+    "Mas-admin.dc.html",
+    "Mas-admin-oscuro.dc.html",
+    "Mas-abajo.dc.html",
+    "Mas-abajo-oscuro.dc.html",
+    "Mas-usuario.dc.html",
+    "Mas-usuario-oscuro.dc.html",
+    "Est-carga.dc.html",
+    "Est-carga-oscuro.dc.html",
+    "Est-error.dc.html",
+    "Est-error-oscuro.dc.html",
+    "Est-vacio.dc.html",
+    "Est-vacio-oscuro.dc.html",
+    "Est-despertando.dc.html",
+    "Est-despertando-oscuro.dc.html",
+    "Est-crear-validacion.dc.html",
+    "Est-crear-validacion-oscuro.dc.html",
+    "Est-crear-fallo.dc.html",
+    "Est-crear-fallo-oscuro.dc.html",
+    "Est-eliminar-fallo.dc.html",
+    "Est-eliminar-fallo-oscuro.dc.html",
+    "Exp-admin.dc.html",
+    "Exp-admin-oscuro.dc.html",
+    "Exp-crear.dc.html",
+    "Exp-crear-oscuro.dc.html"
+  ],
+  "notes": {
+    "w-claro": {
+      "x": 0,
+      "y": -260,
+      "text": "Web · claro",
+      "kind": "title1",
+      "maxW": 7520,
+      "page": "web"
+    },
+    "w-oscuro": {
+      "x": 0,
+      "y": 1080,
+      "text": "Web · oscuro",
+      "kind": "title1",
+      "maxW": 7520,
+      "page": "web"
+    },
+    "m-claro": {
+      "x": 0,
+      "y": -260,
+      "text": "Mobile · claro",
+      "kind": "title1",
+      "maxW": 1330,
+      "page": "mobile"
+    },
+    "m-oscuro": {
+      "x": 0,
+      "y": 944,
+      "text": "Mobile · oscuro",
+      "kind": "title1",
+      "maxW": 1330,
+      "page": "mobile"
+    },
+    "e-claro": {
+      "x": 0,
+      "y": -260,
+      "text": "Estados y casos borde · claro",
+      "kind": "title1",
+      "maxW": 10560,
+      "page": "estados"
+    },
+    "e-oscuro": {
+      "x": 0,
+      "y": 1080,
+      "text": "Estados y casos borde · oscuro",
+      "kind": "title1",
+      "maxW": 10560,
+      "page": "estados"
+    },
+    "x-claro": {
+      "x": 0,
+      "y": -260,
+      "text": "Administración mobile · claro",
+      "kind": "title1",
+      "maxW": 860,
+      "page": "exploraciones"
+    },
+    "x-oscuro": {
+      "x": 0,
+      "y": 1080,
+      "text": "Administración mobile · oscuro",
+      "kind": "title1",
+      "maxW": 860,
+      "page": "exploraciones"
+    },
+    "x-nota": {
+      "x": 940,
+      "y": 0,
+      "w": 360,
+      "text": "Administración y Crear usuario en mobile ya están implementadas (#235). Estas mesas fueron el diseño de partida y no se volvieron a comparar con el código. En web, un USER que entra a /admin vuelve a Inicio sin aviso (AdminRoute).",
+      "fill": "orange",
+      "page": "exploraciones"
+    },
+    "m-nota": {
+      "x": 1410,
+      "y": 0,
+      "w": 360,
+      "text": "Administración solo aparece para rol ADMIN, en una tarjeta propia debajo de Módulos, y abre la pantalla de usuarios. La mesa 2 muestra el final de la lista con el scroll al fondo.",
+      "fill": "blue",
+      "page": "mobile"
+    },
+    "cambios-1127-web": {
+      "x": 7600,
+      "y": 0,
+      "w": 380,
+      "fill": "orange",
+      "page": "web",
+      "text": "Cambios en esta página (27/11, según develop@c5a2616)\n\nBarra web: Gimnasio, Alacena y Dividir gastos figuran habilitados; siguen como Pronto solo Gastos y PC Control (NAV_REGISTRY)."
+    },
+    "cambios-1127-mobile": {
+      "x": 1850,
+      "y": 0,
+      "w": 380,
+      "fill": "orange",
+      "page": "mobile",
+      "text": "Cambios en esta página (27/11, según develop@c5a2616)\n\n\"Más\": Gimnasio, Dividir gastos y Administración están habilitados y llevan chevron. Gastos y PC Control siguen como Próximamente."
+    }
+  },
+  "designSystems": [
+    {
+      "title": "Omni · Design System",
+      "namespace": "omni",
+      "artifact": "https://claude.ai/artifact/LVyYp2tYiGaebDzsMpagj4",
+      "version": "1793746869-1af8",
+      "copiedAt": "2026-11-04T19:20:58Z"
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Mi Perfil · guardar falló</title>
+<script src="../_shared/support.js"></script>
+<link rel="stylesheet" href="../_shared/omni-theme.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{color:inherit}
+.pm-body{position:absolute;left:0;right:0;top:152px;bottom:0;overflow-y:auto;padding:4px 20px 40px;display:flex;flex-direction:column;gap:16px}
+.pm-head{display:flex;flex-direction:column;gap:4px}
+.om-input.pm-ro[disabled]{color:var(--text-muted);background:var(--disabled-surface);border-color:transparent;cursor:not-allowed}
+.pm-toastdock{position:absolute;left:16px;right:16px;bottom:24px}
+.pm-toastdock .om-toast{max-width:none;width:100%;align-items:center}
+</style>
+</helmet>
+<div class="om-screen" data-theme="{{tema}}">
+  <div style="padding: 56px 20px 0">
+    <header class="om-header">
+      <a class="om-iconbtn om-iconbtn--glass" href="Main{{sfx}}.dc.html" aria-label="Volver a Más"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M15 6l-6 6 6 6"></path></svg></a>
+      <div class="om-header__titles">
+        <h1 class="om-display om-display-lg">Mi <em>Perfil</em></h1>
+        <span class="om-header__sub">Gestioná tu información personal y preferencias</span>
+      </div>
+    </header>
+  </div>
+
+  <div class="pm-body">
+    <section class="om-card" aria-labelledby="g-info" style="flex: none">
+      <div class="pm-head">
+        <h2 class="om-card__title" id="g-info">Información personal</h2>
+        <span class="om-caption">Actualizá tus datos personales</span>
+      </div>
+      <div class="om-field">
+        <label class="om-label" for="g-nombre">Nombre completo</label>
+        <div class="om-input-wrap">
+          <svg class="om-icon om-input-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1-4 4-6 8-6s7 2 8 6"></path></svg>
+          <input class="om-input om-input--icon pm-ro" id="g-nombre" value="Ana Gómez" disabled aria-describedby="g-nombre-d">
+        </div>
+        <span class="om-desc" id="g-nombre-d">No se puede editar</span>
+      </div>
+      <div class="om-field">
+        <label class="om-label" for="g-email">Email</label>
+        <div class="om-input-wrap">
+          <svg class="om-icon om-input-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>
+          <input class="om-input om-input--icon pm-ro" id="g-email" type="email" value="ana@ejemplo.com" disabled aria-describedby="g-email-d">
+        </div>
+        <span class="om-desc" id="g-email-d">No se puede editar</span>
+      </div>
+      <div class="om-field">
+        <label class="om-label" for="g-tel">Teléfono</label>
+        <div class="om-input-wrap">
+          <svg class="om-icon om-input-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"></path></svg>
+          <input class="om-input om-input--icon" id="g-tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" placeholder="+34 123 456 789" value="{{phone}}" onChange="{{onPhone}}">
+        </div>
+      </div>
+      <div class="om-field">
+        <label class="om-label" for="g-nac">Fecha de nacimiento</label>
+        <div class="om-input-wrap">
+          <svg class="om-icon om-input-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"></path></svg>
+          <input class="om-input om-input--icon" id="g-nac" inputmode="numeric" placeholder="dd/mm/aaaa" value="14/03/1990">
+        </div>
+      </div>
+      <button type="button" class="om-btn om-btn--filled om-btn--full" disabled="{{saveDisabled}}" aria-busy="{{savingAria}}" onClick="{{save}}">
+        <sc-if value="{{saving}}" hint-placeholder-val="{{ false }}"><span class="om-spinner" aria-hidden="true"></span><span class="om-sr">Guardando</span></sc-if>
+        <sc-if value="{{notSaving}}" hint-placeholder-val="{{ true }}"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"></path><path d="M7 3v5h8V3M7 21v-7h10v7"></path></svg>Guardar cambios</sc-if>
+      </button>
+    </section>
+  </div>
+
+  <sc-if value="{{toastOn}}" hint-placeholder-val="{{ true }}">
+    <div class="pm-toastdock">
+      <div class="om-toast om-toast--error" role="alert">
+        <span class="om-toast__dot"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16.5v.5"></path></svg></span>
+        <div style="display: flex; flex-direction: column; flex: 1; min-width: 0"><strong>Error</strong><span>No se pudieron guardar los cambios</span></div>
+        <button type="button" class="om-iconbtn" aria-label="Cerrar notificación" onClick="{{closeToast}}" style="margin: -8px -8px -8px 0"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { phone: '+54 9 351 555 0199', saving: false, toast: true };
+  }
+  componentWillUnmount() {
+    clearTimeout(this.saveTimer);
+  }
+  renderVals() {
+    var self = this;
+    var s = this.state;
+    var tema = this.props.tema ?? 'light';
+    var dirty = s.phone.trim() !== '+54 9 351 555 0142';
+    return {
+      tema: tema,
+      sfx: tema === 'dark' ? '-oscuro' : '',
+      phone: s.phone,
+      onPhone: function (e) { self.setState({ phone: e.target.value }); },
+      saving: s.saving,
+      notSaving: !s.saving,
+      savingAria: s.saving ? 'true' : 'false',
+      saveDisabled: !dirty || s.saving,
+      save: function () {
+        if (!dirty || self.state.saving) return;
+        self.setState({ saving: true, toast: false });
+        self.saveTimer = setTimeout(function () { self.setState({ saving: false, toast: true }); }, 900);
+      },
+      toastOn: s.toast,
+      closeToast: function () { self.setState({ toast: false }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

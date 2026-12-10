@@ -4,17 +4,18 @@
 
 ## Índice
 
-| Carpeta / doc                          | Contenido                           |
-| -------------------------------------- | ----------------------------------- |
-| [architecture.md](./architecture.md)   | Monorepo, API/Web/Mobile, auth dual |
-| [design-system.md](./design-system.md) | Paleta, tokens y paridad web/mobile |
-| [getting-started/](./getting-started/) | Setup local                         |
-| [product/](./product/)                 | Project management / Roadmap        |
-| [web/](./web/)                         | Tooling, features y prompts web     |
-| [mobile/](./mobile/)                   | Tooling, features y prompts mobile  |
-| [api/](./api/)                         | Prisma, tests de rutas              |
-| [ops/](./ops/)                         | Deploy y releases                   |
-| [tooling/](./tooling/)                 | Playwright, E2E                     |
+| Carpeta / doc                          | Contenido                                        |
+| -------------------------------------- | ------------------------------------------------ |
+| [architecture.md](./architecture.md)   | Monorepo, API/Web/Mobile, auth dual              |
+| [design-system.md](./design-system.md) | Paleta, tokens y paridad web/mobile              |
+| [design/](./design/)                   | Canvas exportados: boards, capturas y decisiones |
+| [getting-started/](./getting-started/) | Setup local                                      |
+| [product/](./product/)                 | Project management / Roadmap                     |
+| [web/](./web/)                         | Tooling, features y prompts web                  |
+| [mobile/](./mobile/)                   | Tooling, features y prompts mobile               |
+| [api/](./api/)                         | Prisma, tests de rutas                           |
+| [ops/](./ops/)                         | Deploy y releases                                |
+| [tooling/](./tooling/)                 | Playwright, E2E                                  |
 
 ### Getting started
 

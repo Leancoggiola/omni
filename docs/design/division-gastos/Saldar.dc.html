@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Saldar cuentas</title>
+    <script src="../_shared/support.js"></script>
+    <link rel="stylesheet" href="../_shared/omni-theme.css" />
+  </head>
+  <body>
+    <x-dc>
+      <helmet>
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap"
+        />
+        <style>
+          body {
+            margin: 0;
+          }
+          a {
+            color: inherit;
+          }
+          a:hover {
+            color: inherit;
+          }
+          a.om-btn--filled.om-link,
+          a.om-btn--filled.om-link:hover {
+            color: var(--on-primary-fill);
+          }
+          a.om-btn--light.om-link,
+          a.om-btn--light.om-link:hover {
+            color: var(--on-primary-surface);
+          }
+          a.om-btn--outline.om-link,
+          a.om-btn--outline.om-link:hover,
+          a.om-btn--subtle.om-link,
+          a.om-btn--subtle.om-link:hover {
+            color: var(--primary);
+          }
+          a.om-btn--destructive.om-btn--filled.om-link,
+          a.om-btn--destructive.om-btn--filled.om-link:hover {
+            color: var(--on-destructive-fill);
+          }
+          a.om-btn--destructive.om-btn--outline.om-link,
+          a.om-btn--destructive.om-btn--outline.om-link:hover {
+            color: var(--destructive);
+          }
+          a.om-btn--success.om-btn--filled.om-link,
+          a.om-btn--success.om-btn--filled.om-link:hover {
+            color: var(--on-success-fill);
+          }
+          a.om-fab.om-link,
+          a.om-fab.om-link:hover {
+            color: var(--on-primary-fill);
+          }
+          a.om-iconbtn--light.om-link,
+          a.om-iconbtn--light.om-link:hover {
+            color: var(--on-primary-surface);
+          }
+        </style>
+      </helmet>
+      <div class="om-screen" data-theme="{{tema}}">
+        <div class="om-scrim"></div>
+        <section
+          class="om-sheet"
+          aria-label="Saldar cuentas"
+          style="
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 72px;
+            bottom: 0;
+            gap: 16px;
+            padding-bottom: 32px;
+          "
+        >
+          <span class="om-sheet__grabber" aria-hidden="true"></span>
+          <div
+            style="
+              display: flex;
+              align-items: flex-start;
+              justify-content: space-between;
+            "
+          >
+            <div style="display: flex; flex-direction: column; gap: 4px">
+              <h1 class="om-display om-display-lg">Saldar cuentas</h1>
+              <span class="om-caption"
+                >Asado del sábado · 4 personas · $ 96.000</span
+              >
+            </div>
+            <a
+              class="om-iconbtn om-iconbtn--light"
+              href="Feed{{sfx}}.dc.html"
+              aria-label="Cerrar"
+              ><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M6 6l12 12M18 6 6 18"></path></svg
+            ></a>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <sc-for list="{{transfers}}" as="t" hint-placeholder-count="3">
+              <div class="om-transfer">
+                <span class="{{t.avatar}}">{{t.ini}}</span>
+                <div
+                  style="
+                    display: flex;
+                    flex-direction: column;
+                    flex: 1;
+                    min-width: 0;
+                  "
+                >
+                  <span
+                    style="font-size: 14px; line-height: 20px; font-weight: 600"
+                    >{{t.from}} → {{t.to}}</span
+                  >
+                  <span class="om-amount">{{t.amount}}</span>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+
+          <hr class="om-divider" />
+
+          <div
+            role="group"
+            aria-label="Saldo de cada participante"
+            style="display: flex; flex-direction: column; gap: 12px"
+          >
+            <sc-for list="{{balances}}" as="b" hint-placeholder-count="4">
+              <div style="display: flex; align-items: center; gap: 12px">
+                <span class="{{b.avatar}}">{{b.ini}}</span>
+                <div
+                  style="
+                    display: flex;
+                    flex-direction: column;
+                    flex: 1;
+                    min-width: 0;
+                  "
+                >
+                  <span
+                    style="font-size: 14px; line-height: 20px; font-weight: 600"
+                    >{{b.name}}</span
+                  >
+                  <span class="om-caption"
+                    >pagó {{b.paid}} · gastó {{b.owed}}</span
+                  >
+                </div>
+                <span
+                  style="font-size: 16px; line-height: 24px; font-weight: 700; color: {{b.color}}"
+                  >{{b.diff}}</span
+                >
+              </div>
+            </sc-for>
+          </div>
+
+          <a
+            class="om-btn om-btn--filled om-btn--success om-btn--lg om-btn--full om-link"
+            href="Saldada{{sfx}}.dc.html"
+            style="margin-top: auto"
+            ><svg
+              class="om-icon"
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+            >
+              <path d="M5 12.5 10 17l9-10"></path></svg
+            >Marcar como saldada</a
+          >
+        </section>
+      </div>
+    </x-dc>
+    <script
+      type="text/x-dc"
+      data-dc-script
+      data-props='{"tema":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":844}}'
+    >
+      class Component extends DCLogic {
+        renderVals() {
+          var tema = this.props.tema ?? 'light';
+          return {
+            tema: tema,
+            sfx: tema === 'dark' ? '-oscuro' : '',
+            transfers: [
+              { from: 'Juan Pablo', ini: 'JP', avatar: 'om-avatar om-avatar--sm om-avatar--plum', to: 'vos', amount: '$ 17.250' },
+              { from: 'Sofía', ini: 'SR', avatar: 'om-avatar om-avatar--sm om-avatar--slate', to: 'vos', amount: '$ 16.500' },
+              { from: 'Sofía', ini: 'SR', avatar: 'om-avatar om-avatar--sm om-avatar--slate', to: 'Martín', amount: '$ 750' }
+            ],
+            balances: [
+              { ini: 'AG', avatar: 'om-avatar om-avatar--sm', name: 'Vos', paid: '$ 60.000', owed: '$ 26.250', diff: '+$ 33.750', color: 'var(--success)' },
+              { ini: 'MA', avatar: 'om-avatar om-avatar--sm om-avatar--sage', name: 'Martín', paid: '$ 27.000', owed: '$ 26.250', diff: '+$ 750', color: 'var(--success)' },
+              { ini: 'SR', avatar: 'om-avatar om-avatar--sm om-avatar--slate', name: 'Sofía', paid: '$ 9.000', owed: '$ 26.250', diff: '−$ 17.250', color: 'var(--accent)' },
+              { ini: 'JP', avatar: 'om-avatar om-avatar--sm om-avatar--plum', name: 'Juan Pablo', paid: '$ 0', owed: '$ 17.250', diff: '−$ 17.250', color: 'var(--accent)' }
+            ]
+          };
+        }
+      }
+    </script>
+  </body>
+</html>

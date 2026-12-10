@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Inicio con la campana</title>
+<script src="../_shared/support.js"></script>
+<link rel="stylesheet" href="../_shared/omni-theme.css">
+<link rel="stylesheet" href="./notificaciones.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{color:inherit}
+</style>
+</helmet>
+<div class="om-screen" data-theme="{{tema}}">
+  <div class="nt-stack nt-stack--tabs">
+    <div class="nt-top" style="justify-content: space-between">
+      <span class="om-overline">Martes 20 de octubre</span>
+      <a class="om-iconbtn om-iconbtn--glass nt-bell om-link" href="Main{{sfx}}.dc.html" aria-label="Notificaciones, 3 sin leer"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"></path><path d="M10 20a2 2 0 0 0 4 0"></path></svg><span class="nt-count" aria-hidden="true">3</span></a>
+    </div>
+
+    <section class="om-card" aria-labelledby="in-t">
+      <div class="om-col" style="gap: 4px">
+        <span class="om-header__sub">Buenas tardes,</span>
+        <h1 class="om-display om-display-lg" id="in-t"><em>Ana</em></h1>
+      </div>
+      <div class="om-highlight">
+        <div class="om-highlight__bar"><span></span></div>
+        <div class="om-highlight__body">
+          <span class="om-highlight__chip" aria-hidden="true"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM4 10h16M9 2v4M15 2v4"></path></svg></span>
+          <div class="om-col" style="gap: 4px; min-width: 0">
+            <span style="font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase">Efemérides de hoy</span>
+            <p style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 600">En 1973 se inauguró la Ópera de Sídney.</p>
+            <a href="#" style="font-size: 14px; line-height: 20px; font-weight: 600; text-decoration: underline">Leer en Wikipedia</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <a class="om-card om-link" href="Main{{sfx}}.dc.html" style="flex-direction: row; align-items: center; gap: 12px; padding: 16px; text-decoration: none">
+      <span class="nt-ic nt-ic--vencido" aria-hidden="true"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"></path></svg></span>
+      <span class="nt-body">
+        <span class="nt-title">2 gastos para pagar</span>
+        <span class="nt-text">Expensas venció ayer · Internet vence hoy</span>
+      </span>
+      <svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" style="flex: none; color: var(--text-muted)"><path d="m9 5 7 7-7 7"></path></svg>
+    </a>
+    <span class="om-tag-proposed" style="align-self: flex-start">Propuesta · resumen de avisos en Inicio</span>
+  </div>
+
+  <div class="om-tabdock">
+    <nav class="om-tabbar" aria-label="Principal">
+      <a class="om-tab" href="Entrada{{sfx}}.dc.html" aria-current="page"><span class="om-tab__pill"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"></path></svg></span>Inicio</a>
+      <a class="om-tab" href="#"><span class="om-tab__pill"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m10 9 5 3-5 3z"></path></svg></span>Media</a>
+      <a class="om-tab" href="#"><span class="om-tab__pill"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16v13H4zM8 7V4h8v3"></path></svg></span>Alacena</a>
+      <a class="om-tab" href="#"><span class="om-tab__pill"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.2"></circle><circle cx="12" cy="12" r="1.2"></circle><circle cx="19" cy="12" r="1.2"></circle></svg></span>Más</a>
+    </nav>
+  </div>
+</div>
+<helmet><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap"></helmet></x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var tema = this.props.tema ?? 'light';
+    return { tema: tema, sfx: tema === 'dark' ? '-oscuro' : '' };
+  }
+}
+</script>
+</body>
+</html>

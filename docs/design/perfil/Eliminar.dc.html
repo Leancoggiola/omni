@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Eliminar cuenta</title>
+<script src="../_shared/support.js"></script>
+<link rel="stylesheet" href="../_shared/omni-theme.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{color:inherit}
+a.om-btn--filled.om-link,a.om-btn--filled.om-link:hover{color:var(--on-primary-fill)}a.om-btn--light.om-link,a.om-btn--light.om-link:hover{color:var(--on-primary-surface)}a.om-btn--outline.om-link,a.om-btn--outline.om-link:hover,a.om-btn--subtle.om-link,a.om-btn--subtle.om-link:hover{color:var(--primary)}a.om-btn--destructive.om-btn--filled.om-link,a.om-btn--destructive.om-btn--filled.om-link:hover{color:var(--on-destructive-fill)}a.om-btn--destructive.om-btn--outline.om-link,a.om-btn--destructive.om-btn--outline.om-link:hover{color:var(--destructive)}a.om-btn--success.om-btn--filled.om-link,a.om-btn--success.om-btn--filled.om-link:hover{color:var(--on-success-fill)}a.om-fab.om-link,a.om-fab.om-link:hover{color:var(--on-primary-fill)}a.om-iconbtn--light.om-link,a.om-iconbtn--light.om-link:hover{color:var(--on-primary-surface)}
+
+</style>
+</helmet>
+<div class="om-screen" data-theme="{{tema}}">
+  <div aria-hidden="true" style="position: absolute; inset: 0">
+    <dc-import name="Perfil-abajo" tema="{{tema}}" hint-size="390px,844px"></dc-import>
+  </div>
+  <div class="om-scrim"></div>
+  <div class="om-dock">
+    <section class="om-sheet" role="dialog" aria-modal="true" aria-labelledby="e-title" aria-describedby="e-desc" style="padding-bottom: 40px; gap: 24px">
+      <span class="om-sheet__grabber" aria-hidden="true"></span>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <h2 class="om-display om-display-md" id="e-title">Eliminar cuenta</h2>
+        <p id="e-desc" style="margin: 0; font-size: 16px; line-height: 24px; color: var(--text-muted)">¿Seguro que querés eliminar tu cuenta? Esta acción no se puede deshacer. Se borrarán todos tus datos de forma permanente.</p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <button type="button" class="om-btn om-btn--filled om-btn--destructive om-btn--full" aria-busy="{{busy}}" onClick="{{confirm}}">
+          <sc-if value="{{deleting}}" hint-placeholder-val="{{ false }}"><span class="om-spinner" aria-hidden="true"></span><span class="om-sr">Eliminando cuenta</span></sc-if>
+          <sc-if value="{{idle}}" hint-placeholder-val="{{ true }}">Sí, eliminar mi cuenta</sc-if>
+        </button>
+        <a class="om-btn om-btn--outline om-btn--full om-link" href="Perfil-abajo{{sfx}}.dc.html">Cancelar</a>
+      </div>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { deleting: false };
+  }
+  renderVals() {
+    var self = this;
+    var tema = this.props.tema ?? 'light';
+    return {
+      tema: tema,
+      sfx: tema === 'dark' ? '-oscuro' : '',
+      deleting: this.state.deleting,
+      idle: !this.state.deleting,
+      busy: this.state.deleting ? 'true' : 'false',
+      confirm: function () { self.setState({ deleting: true }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

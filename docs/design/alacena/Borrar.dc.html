@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Alacena · Confirmar eliminación</title>
+    <script src="../_shared/support.js"></script>
+    <link rel="stylesheet" href="../_shared/omni-theme.css" />
+    <link rel="stylesheet" href="./alacena.css" />
+  </head>
+  <body>
+    <x-dc>
+      <helmet>
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap"
+        />
+        <style>
+          body {
+            margin: 0;
+          }
+          a {
+            color: inherit;
+          }
+          a:hover {
+            color: inherit;
+          }
+a.om-btn--filled.om-link,a.om-btn--filled.om-link:hover{color:var(--on-primary-fill)}a.om-btn--light.om-link,a.om-btn--light.om-link:hover{color:var(--on-primary-surface)}a.om-btn--outline.om-link,a.om-btn--outline.om-link:hover,a.om-btn--subtle.om-link,a.om-btn--subtle.om-link:hover{color:var(--primary)}a.om-btn--destructive.om-btn--filled.om-link,a.om-btn--destructive.om-btn--filled.om-link:hover{color:var(--on-destructive-fill)}a.om-btn--destructive.om-btn--outline.om-link,a.om-btn--destructive.om-btn--outline.om-link:hover{color:var(--destructive)}a.om-btn--success.om-btn--filled.om-link,a.om-btn--success.om-btn--filled.om-link:hover{color:var(--on-success-fill)}a.om-fab.om-link,a.om-fab.om-link:hover{color:var(--on-primary-fill)}a.om-iconbtn--light.om-link,a.om-iconbtn--light.om-link:hover{color:var(--on-primary-surface)}
+
+        </style>
+      </helmet>
+      <div class="om-screen" data-theme="{{tema}}">
+        <div style="position: absolute; inset: 0" aria-hidden="true">
+          <sc-if value="{{enLista}}" hint-placeholder-val="{{ false }}"
+            ><dc-import
+              name="Lista"
+              tema="{{tema}}"
+              hint-size="390px,844px"
+            ></dc-import
+          ></sc-if>
+          <sc-if value="{{enInventario}}" hint-placeholder-val="{{ true }}"
+            ><dc-import
+              name="Main"
+              tema="{{tema}}"
+              hint-size="390px,844px"
+            ></dc-import
+          ></sc-if>
+        </div>
+        <div class="om-scrim"></div>
+        <section
+          class="om-sheet al-sheet"
+          role="alertdialog"
+          aria-modal="true"
+          aria-labelledby="bo-title"
+          aria-describedby="bo-desc"
+        >
+          <span class="om-sheet__grabber" aria-hidden="true"></span>
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <h2 class="om-display om-display-md" id="bo-title">{{titulo}}</h2>
+            <p
+              id="bo-desc"
+              style="
+                margin: 0;
+                font-size: 16px;
+                line-height: 24px;
+                color: var(--text-muted);
+              "
+            >
+              {{texto}}
+            </p>
+          </div>
+          <a
+            class="om-btn om-btn--filled om-btn--destructive om-btn--lg om-btn--full om-link"
+            href="{{volver}}{{sfx}}.dc.html"
+            >{{cta}}</a
+          >
+          <a
+            class="om-btn om-btn--outline om-btn--lg om-btn--full om-link"
+            href="{{volver}}{{sfx}}.dc.html"
+            >Cancelar</a
+          >
+        </section>
+      </div>
+    </x-dc>
+    <script
+      type="text/x-dc"
+      data-dc-script
+      data-props='{"tema":{"editor":"enum","options":["light","dark"],"default":"light"},"que":{"editor":"enum","options":["producto","comprados"],"default":"producto"},"$preview":{"width":390,"height":844}}'
+    >
+      class Component extends DCLogic {
+        renderVals() {
+          var tema = this.props.tema ?? 'light';
+          var comp = (this.props.que ?? 'producto') === 'comprados';
+          return {
+            tema: tema, sfx: tema === 'dark' ? '-oscuro' : '',
+            enLista: comp, enInventario: !comp,
+            volver: comp ? 'Lista' : 'Main',
+            titulo: comp ? '¿Limpiar los comprados?' : '¿Eliminar Leche entera?',
+            texto: comp ? 'Se quitan de la lista los ítems ya comprados. Esta acción no se puede deshacer.' : 'Se borra del inventario y también su ítem automático sin tildar de la lista. Esta acción no se puede deshacer.',
+            cta: comp ? 'Limpiar comprados' : 'Eliminar'
+          };
+        }
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Juntadas · cargando</title>
+<script src="../_shared/support.js"></script>
+<link rel="stylesheet" href="../_shared/omni-theme.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{color:inherit}
+</style>
+</helmet>
+<div class="om-screen" data-theme="{{tema}}" aria-busy="true">
+  <div style="padding: 56px 20px 0; display: flex; flex-direction: column; gap: 16px">
+    <header class="om-header">
+      <div class="om-header__titles">
+        <h1 class="om-display om-display-xl">Gastos <em>compartidos</em></h1>
+        <span class="om-skel" style="width: 220px; height: 16px"></span>
+      </div>
+    </header>
+    <span class="om-overline">Activas</span>
+    <div class="om-card" style="padding: 16px; gap: 12px">
+      <div style="display: flex; justify-content: space-between; gap: 12px"><span class="om-skel" style="width: 160px; height: 20px"></span><span class="om-skel" style="width: 96px; height: 24px; border-radius: var(--radius-full)"></span></div>
+      <span class="om-skel" style="width: 200px; height: 12px"></span>
+      <span class="om-skel" style="height: 40px; border-radius: var(--radius-lg)"></span>
+    </div>
+    <div class="om-card" style="padding: 16px; gap: 12px">
+      <div style="display: flex; justify-content: space-between; gap: 12px"><span class="om-skel" style="width: 180px; height: 20px"></span><span class="om-skel" style="width: 88px; height: 24px; border-radius: var(--radius-full)"></span></div>
+      <span class="om-skel" style="width: 180px; height: 12px"></span>
+      <span class="om-skel" style="height: 40px; border-radius: var(--radius-lg)"></span>
+    </div>
+    <div style="display: flex; justify-content: center; padding-top: 8px"><span class="om-spinner" role="status" aria-label="Cargando juntadas" style="width: 28px; height: 28px; color: var(--primary)"></span></div>
+  </div>
+  <div class="om-tabdock">
+    <nav class="om-tabbar" aria-label="Principal">
+      <a class="om-tab" href="#"><span class="om-tab__pill"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"></path></svg></span>Inicio</a>
+      <a class="om-tab" href="#"><span class="om-tab__pill"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m10 9 5 3-5 3z"></path></svg></span>Media</a>
+      <a class="om-tab" href="#"><span class="om-tab__pill"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16v13H4zM8 7V4h8v3"></path></svg></span>Alacena</a>
+      <a class="om-tab" href="#" aria-current="page"><span class="om-tab__pill"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.2"></circle><circle cx="12" cy="12" r="1.2"></circle><circle cx="19" cy="12" r="1.2"></circle></svg></span>Más</a>
+    </nav>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { tema: this.props.tema ?? 'light' };
+  }
+}
+</script>
+</body>
+</html>

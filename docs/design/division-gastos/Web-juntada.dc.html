@@ -1,0 +1,707 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Web · Juntada</title>
+    <script src="../_shared/support.js"></script>
+    <link rel="stylesheet" href="../_shared/omni-theme.css" />
+  </head>
+  <body>
+    <x-dc>
+      <helmet>
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap"
+        />
+        <style>
+          body {
+            margin: 0;
+          }
+          a {
+            color: inherit;
+          }
+          a:hover {
+            color: inherit;
+          }
+          a.om-btn--filled.om-link,
+          a.om-btn--filled.om-link:hover {
+            color: var(--on-primary-fill);
+          }
+          a.om-btn--light.om-link,
+          a.om-btn--light.om-link:hover {
+            color: var(--on-primary-surface);
+          }
+          a.om-btn--outline.om-link,
+          a.om-btn--outline.om-link:hover,
+          a.om-btn--subtle.om-link,
+          a.om-btn--subtle.om-link:hover {
+            color: var(--primary);
+          }
+          a.om-btn--destructive.om-btn--filled.om-link,
+          a.om-btn--destructive.om-btn--filled.om-link:hover {
+            color: var(--on-destructive-fill);
+          }
+          a.om-btn--destructive.om-btn--outline.om-link,
+          a.om-btn--destructive.om-btn--outline.om-link:hover {
+            color: var(--destructive);
+          }
+          a.om-btn--success.om-btn--filled.om-link,
+          a.om-btn--success.om-btn--filled.om-link:hover {
+            color: var(--on-success-fill);
+          }
+          a.om-fab.om-link,
+          a.om-fab.om-link:hover {
+            color: var(--on-primary-fill);
+          }
+          a.om-iconbtn--light.om-link,
+          a.om-iconbtn--light.om-link:hover {
+            color: var(--on-primary-surface);
+          }
+          .om-btn[disabled] {
+            opacity: 0.45;
+            cursor: not-allowed;
+          }
+        </style>
+      </helmet>
+      <div
+        class="om-page"
+        data-theme="{{tema}}"
+        style="display: flex; flex-wrap: wrap; gap: 24px; padding: 16px"
+      >
+        <aside
+          class="om-navbar"
+          aria-label="Módulos"
+          style="
+            flex: 1 1 240px;
+            max-width: 304px;
+            width: auto;
+            align-self: flex-start;
+          "
+        >
+          <div
+            style="
+              display: flex;
+              align-items: center;
+              gap: 12px;
+              padding: 0 8px 16px;
+              border-bottom: 1px solid var(--hairline);
+              margin-bottom: 8px;
+            "
+          >
+            <img
+              src="../_shared/logo.png"
+              alt=""
+              width="44"
+              height="44"
+              style="border-radius: 50%"
+            />
+            <div style="display: flex; flex-direction: column">
+              <span class="om-display om-display-md">Omni</span>
+              <span class="om-caption">Hub personal</span>
+            </div>
+          </div>
+          <nav
+            aria-label="Principal"
+            style="display: flex; flex-direction: column; gap: 4px"
+          >
+            <sc-for list="{{nav}}" as="n" hint-placeholder-count="8">
+              <a
+                class="{{n.cls}}"
+                href="{{n.href}}"
+                aria-current="{{n.current}}"
+                aria-disabled="{{n.disabled}}"
+                ><span class="om-navitem__icon"
+                  ><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24">
+                    <path d="{{n.d}}"></path></svg></span
+                ><span style="flex: 1">{{n.label}}</span
+                ><sc-if value="{{n.soon}}" hint-placeholder-val="{{ false }}"
+                  ><span class="om-badge om-badge--dimmed">Pronto</span></sc-if
+                ></a
+              >
+            </sc-for>
+            <span class="om-overline" style="padding: 12px 8px 4px">Admin</span>
+            <a class="om-navitem" href="#"
+              ><span class="om-navitem__icon"
+                ><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="3"></circle>
+                  <path
+                    d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"
+                  ></path></svg></span
+              ><span style="flex: 1">Administración</span></a
+            >
+          </nav>
+          <div
+            style="
+              margin-top: 12px;
+              padding: 12px;
+              border-radius: var(--radius-lg);
+              background: var(--surface);
+              border: 1px solid var(--hairline);
+              display: flex;
+              align-items: center;
+              gap: 12px;
+            "
+          >
+            <span class="om-avatar">AG</span>
+            <div
+              style="
+                display: flex;
+                flex-direction: column;
+                flex: 1;
+                min-width: 0;
+              "
+            >
+              <span
+                style="
+                  font-size: 14px;
+                  line-height: 20px;
+                  font-weight: 600;
+                  white-space: nowrap;
+                  overflow: hidden;
+                  text-overflow: ellipsis;
+                "
+                >Ana Gómez</span
+              >
+              <span
+                class="om-caption"
+                style="
+                  white-space: nowrap;
+                  overflow: hidden;
+                  text-overflow: ellipsis;
+                "
+                >ana@ejemplo.com</span
+              >
+            </div>
+            <button type="button" class="om-iconbtn" aria-label="Cambiar tema">
+              <svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"></path>
+              </svg>
+            </button>
+            <button type="button" class="om-iconbtn" aria-label="Cerrar sesión">
+              <svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"></path>
+              </svg>
+            </button>
+          </div>
+        </aside>
+
+        <main
+          style="
+            flex: 999 1 640px;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            padding: 16px 8px 16px 0;
+          "
+        >
+          <header
+            style="
+              display: flex;
+              flex-wrap: wrap;
+              justify-content: space-between;
+              align-items: flex-end;
+              gap: 16px;
+            "
+          >
+            <div class="om-header__titles">
+              <h1 class="om-display om-display-xl">
+                Gastos <em>compartidos</em>
+              </h1>
+              <span class="om-header__sub"
+                >Te deben $ 33.750 · debés $ 12.500</span
+              >
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap">
+              <a
+                class="om-btn om-btn--light om-link"
+                href="Web-amigos{{sfx}}.dc.html"
+                ><svg
+                  class="om-icon"
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  width="18"
+                  height="18"
+                >
+                  <circle cx="9" cy="9" r="3"></circle>
+                  <circle cx="17" cy="10" r="2.4"></circle>
+                  <path
+                    d="M3 19c.6-3 3-4.5 6-4.5s5.4 1.5 6 4.5M15 15c2.6-.4 5 .8 5.6 3.5"
+                  ></path></svg
+                >Amigos</a
+              >
+              <a
+                class="om-btn om-btn--filled om-link"
+                href="Web-nueva{{sfx}}.dc.html"
+                ><svg
+                  class="om-icon"
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  width="18"
+                  height="18"
+                >
+                  <path d="M12 5v14M5 12h14"></path></svg
+                >Nueva juntada</a
+              >
+            </div>
+          </header>
+
+          <div
+            style="
+              display: flex;
+              flex-wrap: wrap;
+              gap: 20px;
+              align-items: flex-start;
+            "
+          >
+            <section
+              aria-label="Juntadas"
+              style="
+                flex: 1 1 260px;
+                max-width: 320px;
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+              "
+            >
+              <span class="om-overline">Activas</span>
+              <a
+                class="om-card om-link"
+                href="#"
+                style="
+                  padding: 16px;
+                  gap: 8px;
+                  border: 2px solid var(--primary-border);
+                "
+              >
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    gap: 8px;
+                  "
+                >
+                  <span
+                    style="font-size: 16px; line-height: 24px; font-weight: 700"
+                    >Asado del sábado</span
+                  ><span class="om-caption">18/10</span>
+                </div>
+                <span
+                  class="om-caption"
+                  style="
+                    white-space: nowrap;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                  "
+                  >Martín: Bebidas · $ 27.000</span
+                >
+                <span
+                  class="om-badge om-badge--success"
+                  style="align-self: flex-start"
+                  >Te deben $ 33.750</span
+                >
+              </a>
+              <a
+                class="om-card om-link"
+                href="#"
+                style="padding: 16px; gap: 8px"
+              >
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    gap: 8px;
+                  "
+                >
+                  <span
+                    style="font-size: 16px; line-height: 24px; font-weight: 700"
+                    >Finde en Traslasierra</span
+                  ><span class="om-caption">11/10</span>
+                </div>
+                <span
+                  class="om-caption"
+                  style="
+                    white-space: nowrap;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                  "
+                  >Juan Pablo: Cabaña · $ 90.000</span
+                >
+                <span
+                  class="om-badge om-badge--accent"
+                  style="align-self: flex-start"
+                  >Debés $ 12.500</span
+                >
+              </a>
+              <span class="om-overline" style="margin-top: 4px">Saldadas</span>
+              <a
+                class="om-card om-link"
+                href="#"
+                style="
+                  padding: 16px;
+                  gap: 4px;
+                  flex-direction: row;
+                  align-items: center;
+                "
+              >
+                <span
+                  style="
+                    flex: 1;
+                    font-size: 14px;
+                    line-height: 20px;
+                    font-weight: 600;
+                  "
+                  >Cumple de Sofi</span
+                >
+                <span class="om-badge om-badge--success">Saldada</span>
+              </a>
+            </section>
+
+            <section
+              class="om-card"
+              aria-label="Feed de la juntada"
+              style="flex: 999 1 380px; min-width: 0; gap: 16px"
+            >
+              <div
+                style="
+                  display: flex;
+                  align-items: center;
+                  gap: 12px;
+                  padding-bottom: 12px;
+                  border-bottom: 1px solid var(--hairline);
+                "
+              >
+                <div class="om-header__titles">
+                  <h2 class="om-display om-display-md">Asado del sábado</h2>
+                  <span class="om-caption"
+                    >Sábado 18/10 · 4 personas · $ 96.000</span
+                  >
+                </div>
+                <span class="om-avatar-stack"
+                  ><span class="om-avatar om-avatar--sm">AG</span
+                  ><span class="om-avatar om-avatar--sm om-avatar--sage"
+                    >MA</span
+                  ><span class="om-avatar om-avatar--sm om-avatar--slate"
+                    >SR</span
+                  ><span class="om-avatar om-avatar--sm om-avatar--plum"
+                    >JP</span
+                  ></span
+                >
+                <button class="om-iconbtn" aria-label="Opciones de la juntada">
+                  <svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24">
+                    <circle cx="5" cy="12" r="1.2"></circle>
+                    <circle cx="12" cy="12" r="1.2"></circle>
+                    <circle cx="19" cy="12" r="1.2"></circle>
+                  </svg>
+                </button>
+              </div>
+              <div class="om-feed" style="max-width: 560px">
+                <span class="om-feed__day">Sábado 18</span>
+                <sc-for list="{{feed}}" as="f" hint-placeholder-count="3">
+                  <div class="om-feed__item">
+                    <span class="{{f.avatar}}">{{f.ini}}</span>
+                    <div class="om-bubble">
+                      <div class="om-bubble__meta">
+                        <span class="om-bubble__who">{{f.who}}</span
+                        ><span class="om-bubble__time">{{f.time}}</span>
+                      </div>
+                      <div class="om-bubble__main">
+                        <span>{{f.what}}</span
+                        ><span class="om-amount" style="font-size: 18px"
+                          >{{f.amount}}</span
+                        >
+                      </div>
+                      <sc-if
+                        value="{{f.partial}}"
+                        hint-placeholder-val="{{ false }}"
+                      >
+                        <div
+                          style="
+                            display: flex;
+                            align-items: center;
+                            gap: 8px;
+                            margin-top: 4px;
+                          "
+                        >
+                          <span class="om-avatar-stack" aria-hidden="true">
+                            <sc-for
+                              list="{{f.sharers}}"
+                              as="s"
+                              hint-placeholder-count="3"
+                            >
+                              <span class="{{s.avatar}}">{{s.ini}}</span>
+                            </sc-for>
+                          </span>
+                          <span class="om-caption">{{f.between}}</span>
+                        </div>
+                      </sc-if>
+                    </div>
+                  </div>
+                </sc-for>
+              </div>
+              <form
+                style="
+                  display: flex;
+                  flex-direction: column;
+                  gap: 12px;
+                  padding: 12px;
+                  border-radius: var(--radius-lg);
+                  background: var(--surface);
+                  border: 1px solid var(--hairline);
+                "
+              >
+                <div
+                  role="radiogroup"
+                  aria-label="Quién pagó"
+                  style="
+                    display: flex;
+                    flex-wrap: wrap;
+                    align-items: center;
+                    gap: 8px;
+                  "
+                >
+                  <span class="om-caption" style="font-weight: 600; width: 40px"
+                    >Pagó</span
+                  >
+                  <sc-for list="{{payers}}" as="p" hint-placeholder-count="4">
+                    <button
+                      type="button"
+                      class="om-chip"
+                      role="radio"
+                      aria-checked="{{p.checked}}"
+                      aria-pressed="{{p.checked}}"
+                      onClick="{{p.pick}}"
+                      style="height: 36px"
+                    >
+                      {{p.name}}
+                    </button>
+                  </sc-for>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 4px">
+                  <div
+                    role="group"
+                    aria-label="Entre quiénes"
+                    style="
+                      display: flex;
+                      flex-wrap: wrap;
+                      align-items: center;
+                      gap: 8px;
+                    "
+                  >
+                    <span
+                      class="om-caption"
+                      style="font-weight: 600; width: 40px"
+                      >Entre</span
+                    >
+                    <sc-for
+                      list="{{sharers}}"
+                      as="s"
+                      hint-placeholder-count="4"
+                    >
+                      <button
+                        type="button"
+                        class="om-chip"
+                        aria-pressed="{{s.pressed}}"
+                        onClick="{{s.toggle}}"
+                        style="height: 36px"
+                      >
+                        {{s.name}}
+                      </button>
+                    </sc-for>
+                  </div>
+                  <span
+                    class="om-caption"
+                    aria-live="polite"
+                    style="padding-left: 48px; color: {{splitColor}}; font-weight: {{splitWeight}}"
+                    >{{splitText}}</span
+                  >
+                </div>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap">
+                  <label class="om-sr" for="w-monto">Monto</label>
+                  <input
+                    class="om-input"
+                    id="w-monto"
+                    value="$ 27.000"
+                    style="flex: 0 1 140px; font-weight: 700"
+                  />
+                  <label class="om-sr" for="w-detalle">Detalle</label>
+                  <input
+                    class="om-input"
+                    id="w-detalle"
+                    value="Bebidas"
+                    style="flex: 1 1 200px"
+                  />
+                  <button
+                    type="submit"
+                    class="om-btn om-btn--filled"
+                    disabled="{{hasNone}}"
+                  >
+                    Agregar
+                  </button>
+                </div>
+              </form>
+            </section>
+
+            <section
+              class="om-card om-card--solid"
+              aria-label="Saldar cuentas"
+              style="flex: 1 1 260px; max-width: 320px; gap: 12px"
+            >
+              <h3 class="om-card__title">Saldar cuentas</h3>
+              <sc-for list="{{transfers}}" as="t" hint-placeholder-count="3">
+                <div class="om-transfer" style="padding: 8px 12px">
+                  <div
+                    style="
+                      display: flex;
+                      flex-direction: column;
+                      flex: 1;
+                      min-width: 0;
+                    "
+                  >
+                    <span
+                      style="
+                        font-size: 12px;
+                        line-height: 16px;
+                        font-weight: 600;
+                      "
+                      >{{t.from}} → {{t.to}}</span
+                    >
+                    <span class="om-amount">{{t.amount}}</span>
+                  </div>
+                </div>
+              </sc-for>
+              <hr class="om-divider" />
+              <div
+                role="group"
+                aria-label="Saldo de cada participante"
+                style="display: flex; flex-direction: column; gap: 12px"
+              >
+                <sc-for list="{{balances}}" as="b" hint-placeholder-count="4">
+                  <div style="display: flex; align-items: center; gap: 8px">
+                    <span class="{{b.avatar}}">{{b.ini}}</span>
+                    <div
+                      style="
+                        display: flex;
+                        flex-direction: column;
+                        flex: 1;
+                        min-width: 0;
+                      "
+                    >
+                      <span style="font-size: 14px; line-height: 20px"
+                        >{{b.name}}</span
+                      >
+                      <span class="om-caption"
+                        >pagó {{b.paid}} · gastó {{b.owed}}</span
+                      >
+                    </div>
+                    <span style="font-weight: 700; color: {{b.color}}"
+                      >{{b.diff}}</span
+                    >
+                  </div>
+                </sc-for>
+              </div>
+              <button
+                type="button"
+                class="om-btn om-btn--filled om-btn--success om-btn--full"
+              >
+                Marcar como saldada
+              </button>
+            </section>
+          </div>
+        </main>
+      </div>
+    </x-dc>
+    <script
+      type="text/x-dc"
+      data-dc-script
+      data-props='{"tema":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":980}}'
+    >
+      class Component extends DCLogic {
+        constructor(props) {
+          super(props);
+          this.state = { payer: 'MA', shared: ['AG', 'MA', 'SR'] };
+        }
+        renderVals() {
+          var self = this;
+          var tema = this.props.tema ?? 'light';
+          var navDefs = [
+            ['Inicio', 'M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z', false],
+            ['Películas', 'M3 5h18v14H3zM10 9l5 3-5 3z', false],
+            ['Gimnasio', 'M4 9v6M8 7v10M16 7v10M20 9v6M8 12h8', false],
+            ['Gastos', 'M4 6h16v12H4zM4 10h16M8 15h3', true],
+            ['PC Control', 'M3 5h18v11H3zM8 20h8M12 16v4', true],
+            ['Alacena', 'M4 7h16v13H4zM8 7V4h8v3', false],
+            ['Dividir gastos', 'M9 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 19c.6-3 3-4.5 6-4.5s5.4 1.5 6 4.5M15 15c2.6-.4 5 .8 5.6 3.5', false],
+            ['Perfil', 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1-4 4-6 8-6s7 2 8 6', false]
+          ];
+          var nav = navDefs.map(function (n) {
+            var on = n[0] === 'Dividir gastos';
+            return { label: n[0], d: n[1], soon: n[2], disabled: n[2] ? 'true' : 'false', current: on ? 'page' : 'false', cls: 'om-navitem' + (n[2] ? ' om-navitem--soon' : '') };
+          });
+          var people = [
+            { id: 'AG', name: 'Vos' }, { id: 'MA', name: 'Martín' }, { id: 'SR', name: 'Sofía' }, { id: 'JP', name: 'Juan Pablo' }
+          ];
+          var payers = people.map(function (p) {
+            return { name: p.name, checked: self.state.payer === p.id ? 'true' : 'false', pick: function () { self.setState({ payer: p.id }); } };
+          });
+          var shared = this.state.shared;
+          var sharers = people.map(function (p) {
+            var on = shared.indexOf(p.id) !== -1;
+            return {
+              name: p.name,
+              pressed: on ? 'true' : 'false',
+              toggle: function () {
+                var next = on ? shared.filter(function (id) { return id !== p.id; }) : shared.concat([p.id]);
+                self.setState({ shared: next });
+              }
+            };
+          });
+          var amount = 27000;
+          var n = shared.length;
+          var each = n > 0 ? Math.floor((amount / n) * 100) / 100 : 0;
+          var fmt = function (v) {
+            var parts = v.toFixed(2).split('.');
+            var int = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+            return '$ ' + int + (parts[1] === '00' ? '' : ',' + parts[1]);
+          };
+          var splitText = n > 0 ? 'Se divide entre ' + n + ' de ' + people.length + ' · ' + fmt(each) + ' c/u' : 'Elegí al menos una persona';
+          return {
+            tema: tema,
+            sfx: tema === 'dark' ? '-oscuro' : '',
+            nav: nav,
+            payers: payers,
+            sharers: sharers,
+            hasNone: n === 0,
+            splitText: splitText,
+            splitColor: n > 0 ? 'var(--text-dimmed)' : 'var(--destructive)',
+            splitWeight: n > 0 ? '400' : '600',
+            transfers: [
+              { from: 'Juan Pablo', to: 'vos', amount: '$ 17.250' },
+              { from: 'Sofía', to: 'vos', amount: '$ 16.500' },
+              { from: 'Sofía', to: 'Martín', amount: '$ 750' }
+            ],
+            feed: [
+              { ini: 'AG', avatar: 'om-avatar om-avatar--sm', who: 'Ana', time: '12:40', what: 'Carne y achuras', amount: '$ 60.000', partial: false, sharers: [], between: '' },
+              { ini: 'SR', avatar: 'om-avatar om-avatar--sm om-avatar--slate', who: 'Sofía', time: '13:05', what: 'Carbón y hielo', amount: '$ 9.000', partial: false, sharers: [], between: '' },
+              {
+                ini: 'MA', avatar: 'om-avatar om-avatar--sm om-avatar--sage', who: 'Martín', time: '13:20', what: 'Bebidas', amount: '$ 27.000', partial: true,
+                sharers: [
+                  { ini: 'AG', avatar: 'om-avatar om-avatar--xs' },
+                  { ini: 'MA', avatar: 'om-avatar om-avatar--xs om-avatar--sage' },
+                  { ini: 'SR', avatar: 'om-avatar om-avatar--xs om-avatar--slate' }
+                ],
+                between: 'Entre vos, Martín y Sofía · $ 9.000 c/u'
+              }
+            ],
+            balances: [
+              { ini: 'AG', avatar: 'om-avatar om-avatar--xs', name: 'Vos', paid: '$ 60.000', owed: '$ 26.250', diff: '+$ 33.750', color: 'var(--success)' },
+              { ini: 'MA', avatar: 'om-avatar om-avatar--xs om-avatar--sage', name: 'Martín', paid: '$ 27.000', owed: '$ 26.250', diff: '+$ 750', color: 'var(--success)' },
+              { ini: 'SR', avatar: 'om-avatar om-avatar--xs om-avatar--slate', name: 'Sofía', paid: '$ 9.000', owed: '$ 26.250', diff: '−$ 17.250', color: 'var(--accent)' },
+              { ini: 'JP', avatar: 'om-avatar om-avatar--xs om-avatar--plum', name: 'Juan Pablo', paid: '$ 0', owed: '$ 17.250', diff: '−$ 17.250', color: 'var(--accent)' }
+            ]
+          };
+        }
+      }
+    </script>
+  </body>
+</html>

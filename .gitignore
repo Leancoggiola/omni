@@ -92,3 +92,5 @@ postman-collection.json
 
 # Artefactos locales de exploración (no fuente)
 media-full-list.yml
+# Runtime de los canvas de diseño (no se versiona)
+docs/design/_shared/support.js

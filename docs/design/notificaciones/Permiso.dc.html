@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Pedir permiso de notificaciones</title>
+<script src="../_shared/support.js"></script>
+<link rel="stylesheet" href="../_shared/omni-theme.css">
+<link rel="stylesheet" href="./notificaciones.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{color:inherit}
+</style>
+</helmet>
+<div class="om-screen" data-theme="{{tema}}">
+  <div style="position: absolute; inset: 0" aria-hidden="true" inert="">
+    <dc-import name="Entrada" tema="{{tema}}" hint-size="390px,844px"></dc-import>
+  </div>
+  <div class="om-scrim"></div>
+  <div class="nt-dock">
+    <section class="om-sheet" role="dialog" aria-modal="true" aria-labelledby="pm-t" aria-describedby="pm-d">
+      <span class="om-sheet__grabber" aria-hidden="true"></span>
+      <span class="nt-hero" aria-hidden="true"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="32" height="32"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"></path><path d="M10 20a2 2 0 0 0 4 0"></path></svg></span>
+      <div class="om-col" style="gap: 4px; text-align: center">
+        <h2 class="om-display om-display-md" id="pm-t">¿Te avisamos cada <em>mañana</em>?</h2>
+        <p id="pm-d" style="margin: 0; font-size: 14px; line-height: 20px; color: var(--text-muted)">Un resumen a las 8:00 con lo que tenés pendiente:</p>
+      </div>
+      <ul class="nt-bullets">
+        <li><span class="nt-ic nt-ic--efe" aria-hidden="true"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM4 10h16M9 2v4M15 2v4"></path></svg></span>La efeméride del día</li>
+        <li><span class="nt-ic nt-ic--vencido" aria-hidden="true"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"></path></svg></span>Los gastos vencidos y los que vencen hoy</li>
+        <li><span class="nt-ic nt-ic--juntada" aria-hidden="true"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M9 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 19c.6-3 3-4.5 6-4.5s5.4 1.5 6 4.5M15 15c2.6-.4 5 .8 5.6 3.5"></path></svg></span>Las juntadas sin saldar, una vez por semana</li>
+      </ul>
+      <p class="om-caption" style="margin: 0; text-align: center">Después Android te va a pedir permiso. Podés cambiar qué te avisamos cuando quieras.</p>
+      <div class="om-col">
+        <a class="om-btn om-btn--filled om-btn--lg om-btn--full om-link" href="Main{{sfx}}.dc.html">Activar notificaciones</a>
+        <a class="om-btn om-btn--outline om-btn--lg om-btn--full om-link" href="Entrada{{sfx}}.dc.html">Ahora no</a>
+      </div>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var tema = this.props.tema ?? 'light';
+    return { tema: tema, sfx: tema === 'dark' ? '-oscuro' : '' };
+  }
+}
+</script>
+</body>
+</html>

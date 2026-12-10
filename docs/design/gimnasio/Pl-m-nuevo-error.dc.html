@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Gimnasio · Nuevo plan · nombre vacío</title>
+    <script src="../_shared/support.js"></script>
+    <link rel="stylesheet" href="../_shared/omni-theme.css" />
+    <link rel="stylesheet" href="./gym.css" />
+  </head>
+  <body>
+    <x-dc>
+      <helmet>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap" />
+        <style>
+          body {
+            margin: 0;
+          }
+          a {
+            color: inherit;
+          }
+          a:hover {
+            color: inherit;
+          }
+          a.om-btn--filled.om-link,
+          a.om-btn--filled.om-link:hover {
+            color: var(--on-primary-fill);
+          }
+          a.om-btn--light.om-link,
+          a.om-btn--light.om-link:hover {
+            color: var(--on-primary-surface);
+          }
+          a.om-btn--outline.om-link,
+          a.om-btn--outline.om-link:hover,
+          a.om-btn--subtle.om-link,
+          a.om-btn--subtle.om-link:hover {
+            color: var(--primary);
+          }
+          a.om-btn--destructive.om-btn--filled.om-link,
+          a.om-btn--destructive.om-btn--filled.om-link:hover {
+            color: var(--on-destructive-fill);
+          }
+          a.om-btn--destructive.om-btn--outline.om-link,
+          a.om-btn--destructive.om-btn--outline.om-link:hover {
+            color: var(--destructive);
+          }
+          a.om-fab.om-link,
+          a.om-fab.om-link:hover {
+            color: var(--on-primary-fill);
+          }
+          a.om-iconbtn--light.om-link,
+          a.om-iconbtn--light.om-link:hover {
+            color: var(--on-primary-surface);
+          }
+          a.om-iconbtn--filled.om-link,
+          a.om-iconbtn--filled.om-link:hover {
+            color: var(--on-primary-fill);
+          }
+          a.om-tab.om-link {
+            color: var(--text-muted);
+          }
+          a.om-tab[aria-current="page"].om-link {
+            color: var(--on-primary-surface);
+          }
+          a.gy-action--danger,
+          a.gy-action--danger:hover {
+            color: var(--destructive);
+          }
+          a.om-navitem--soon.om-link {
+            color: var(--text-muted);
+          }
+          a.om-navitem[aria-current="page"].om-link {
+            color: var(--on-primary-surface);
+          }
+        </style>
+      </helmet>
+      <div class="om-screen" data-theme="{{tema}}">
+<div class="gy-stack"><header class="om-header" style="align-items: center">
+  <a class="om-iconbtn om-iconbtn--glass om-link" href="Main{{sfx}}.dc.html" aria-label="Volver"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"></path></svg></a>
+  <div class="om-header__titles"><h1 class="om-display om-display-md">Tus <em>planes</em></h1><span class="om-header__sub">Planes de entrenamiento</span></div>
+</header><div class="om-segmented" role="tablist" aria-label="Estado del plan"><button type="button" role="tab" aria-selected="true">Activos</button><button type="button" role="tab" aria-selected="false">Archivados</button></div><div class="gy-list" style="gap: 8px"><a class="om-card om-card--solid gy-row om-link" href="Main{{sfx}}.dc.html" aria-label="Fuerza 3 días, 3 días · 8 ejercicios"><span class="gy-tile" aria-hidden="true"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M4 9v6M8 7v10M16 7v10M20 9v6M8 12h8"></path></svg></span><span class="gy-body"><span class="gy-name">Fuerza 3 días</span><span class="gy-meta">3 días · 8 ejercicios</span></span><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" style="color: var(--text-muted)"><path d="m9 6 6 6-6 6"></path></svg></a><a class="om-card om-card--solid gy-row om-link" href="Main{{sfx}}.dc.html" aria-label="Hipertrofia, 5 días · 17 ejercicios"><span class="gy-tile" aria-hidden="true"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M4 9v6M8 7v10M16 7v10M20 9v6M8 12h8"></path></svg></span><span class="gy-body"><span class="gy-name">Hipertrofia</span><span class="gy-meta">5 días · 17 ejercicios</span></span><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" style="color: var(--text-muted)"><path d="m9 6 6 6-6 6"></path></svg></a><a class="om-card om-card--solid gy-row om-link" href="Main{{sfx}}.dc.html" aria-label="Vuelta a la rutina, 2 días · 6 ejercicios"><span class="gy-tile" aria-hidden="true"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M4 9v6M8 7v10M16 7v10M20 9v6M8 12h8"></path></svg></span><span class="gy-body"><span class="gy-name">Vuelta a la rutina</span><span class="gy-meta">2 días · 6 ejercicios</span></span><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" style="color: var(--text-muted)"><path d="m9 6 6 6-6 6"></path></svg></a></div></div><div class="om-scrim" aria-hidden="true"></div><section class="om-sheet gy-sheet" role="dialog" aria-modal="true" aria-labelledby="pn-t" style="gap: 16px"><span class="om-sheet__grabber" aria-hidden="true"></span><div class="gy-sheethead"><div style="min-width: 0"><h2 class="om-display om-display-md" id="pn-t">Nuevo plan</h2><span class="om-caption">Después agregás los ejercicios por día</span></div><a class="om-iconbtn om-iconbtn--light om-link" href="Planes{{sfx}}.dc.html" aria-label="Cerrar"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"></path></svg></a></div><div class="om-field"><div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px"><label class="om-label" for="pn-nombre">Nombre <span class="om-req" aria-hidden="true">*</span></label><span class="gy-count">0/120</span></div><input class="om-input om-input--error" id="pn-nombre" type="text" maxlength="120" value="" placeholder="Ej: Fuerza 3 días" aria-invalid="true" aria-describedby="pn-nombre-e" /><span class="om-error" id="pn-nombre-e" role="alert">Ponele un nombre al plan</span></div><a class="om-btn om-btn--filled om-btn--lg om-btn--full om-link" href="Est-sindias{{sfx}}.dc.html">Crear plan</a></section>
+      </div>
+    </x-dc>
+    <script
+      type="text/x-dc"
+      data-dc-script
+      data-props='{"tema":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":844}}'
+    >
+      class Component extends DCLogic {
+        renderVals() {
+          var tema = this.props.tema ?? 'light';
+          return { tema: tema, sfx: tema === 'dark' ? '-oscuro' : '' };
+        }
+      }
+    </script>
+  </body>
+</html>

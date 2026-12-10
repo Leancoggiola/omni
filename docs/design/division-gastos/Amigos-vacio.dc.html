@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Sin amigos</title>
+<script src="../_shared/support.js"></script>
+<link rel="stylesheet" href="../_shared/omni-theme.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{color:inherit}
+a.om-btn--filled.om-link,a.om-btn--filled.om-link:hover{color:var(--on-primary-fill)}a.om-btn--outline.om-link,a.om-btn--outline.om-link:hover{color:var(--primary)}a.om-fab.om-link,a.om-fab.om-link:hover{color:var(--on-primary-fill)}
+.om-btn[disabled]{opacity:0.45;cursor:not-allowed}
+</style>
+</helmet>
+<div class="om-screen" data-theme="{{tema}}">
+  <div style="padding: 56px 20px 0; display: flex; flex-direction: column; gap: 16px">
+    <header class="om-header" style="align-items: center">
+      <a class="om-iconbtn om-iconbtn--glass" href="Main{{sfx}}.dc.html" aria-label="Volver"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M15 6l-6 6 6 6"></path></svg></a>
+      <div class="om-header__titles"><h1 class="om-display om-display-lg">Amigos</h1></div>
+    </header>
+    <form style="display: flex; flex-direction: column; gap: 12px">
+      <div class="om-field">
+        <label class="om-label" for="amigo">Nombre <span class="om-req">*</span></label>
+        <input class="om-input" id="amigo" placeholder="Nombre del amigo">
+      </div>
+      <div class="om-field">
+        <label class="om-label" for="alias">Alias <span class="om-req">*</span></label>
+        <input class="om-input" id="alias" placeholder="Ej: martin.rios">
+        <span class="om-caption">Entre 6 y 20 caracteres: letras, números, puntos y guiones.</span>
+      </div>
+      <button type="button" class="om-btn om-btn--filled om-btn--full" disabled>Agregar</button>
+    </form>
+    <div class="om-state" style="margin-top: 24px">
+      <span class="om-state__icon"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="28" height="28"><circle cx="9" cy="9" r="3"></circle><circle cx="17" cy="10" r="2.4"></circle><path d="M3 19c.6-3 3-4.5 6-4.5s5.4 1.5 6 4.5M15 15c2.6-.4 5 .8 5.6 3.5"></path></svg></span>
+      <h2 class="om-state__title">Sin amigos guardados</h2>
+      <p class="om-state__text">Sumá a quienes se repiten en tus juntadas.</p>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var tema = this.props.tema ?? 'light';
+    return { tema: tema, sfx: tema === 'dark' ? '-oscuro' : '' };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Push del resumen diario</title>
+<script src="../_shared/support.js"></script>
+<link rel="stylesheet" href="../_shared/omni-theme.css">
+<link rel="stylesheet" href="./notificaciones.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{color:inherit}
+</style>
+</helmet>
+<div class="om-screen" data-theme="{{tema}}">
+  <div class="nt-lock">
+    <span class="nt-clock" aria-hidden="true">8:00</span>
+    <span class="nt-date">martes 20 de octubre</span>
+
+    <article class="nt-os" aria-label="Notificación de Omni">
+      <div class="nt-os__head"><img src="../_shared/logo.png" alt=""><span>Omni · ahora</span></div>
+      <strong style="font-size: 16px; line-height: 24px">Tu resumen de hoy</strong>
+      <ul class="nt-os__lines">
+        <li>Expensas venció ayer: $95.000</li>
+        <li>Internet vence hoy: $18.500</li>
+        <li>Efeméride: en 1973 se inauguró la Ópera de Sídney</li>
+      </ul>
+      <div class="nt-os__acts">
+        <a class="om-btn om-btn--sm om-btn--subtle om-link" href="Main{{sfx}}.dc.html">Ver en Omni</a>
+      </div>
+    </article>
+
+    <article class="nt-os" aria-label="Notificación anterior de Omni" style="gap: 4px">
+      <div class="nt-os__head"><img src="../_shared/logo.png" alt=""><span>Omni · ayer, 8:00</span></div>
+      <strong style="font-size: 14px; line-height: 20px">Tu resumen del lunes</strong>
+      <span style="font-size: 14px; line-height: 20px; color: var(--text-muted)">Asado del sábado: le debés $8.750 a Camila · y 1 más</span>
+    </article>
+
+    <p style="margin: auto 0 0; max-width: 300px; text-align: center; font-size: 12px; line-height: 16px; color: var(--brand-0)">Un solo push por día con todo junto. Los lunes suma las juntadas con deuda. Tocarlo abre la bandeja.</p>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var tema = this.props.tema ?? 'light';
+    return { tema: tema, sfx: tema === 'dark' ? '-oscuro' : '' };
+  }
+}
+</script>
+</body>
+</html>

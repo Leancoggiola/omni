@@ -1,0 +1,385 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-10-18T23:40:00Z"
+  },
+  "title": "Omni · Perfil y Más",
+  "launch": {
+    "view": "canvas",
+    "page": "mobile"
+  },
+  "pages": [
+    {
+      "id": "mobile",
+      "name": "Mobile"
+    },
+    {
+      "id": "web",
+      "name": "Web"
+    },
+    {
+      "id": "estados",
+      "name": "Estados"
+    }
+  ],
+  "boards": {
+    "Main.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "1 · Más (ADMIN) · claro",
+      "page": "mobile",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Main-oscuro.dc.html": {
+      "x": 0,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "title": "1 · Más (ADMIN) · oscuro",
+      "page": "mobile",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Perfil.dc.html": {
+      "x": 470,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "2 · Perfil · claro",
+      "page": "mobile",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Perfil-oscuro.dc.html": {
+      "x": 470,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "title": "2 · Perfil · oscuro",
+      "page": "mobile",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Perfil-abajo.dc.html": {
+      "x": 940,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "3 · Perfil, contraseña y cuenta · claro",
+      "page": "mobile",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Perfil-abajo-oscuro.dc.html": {
+      "x": 940,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "title": "3 · Perfil, contraseña y cuenta · oscuro",
+      "page": "mobile",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Contrasena.dc.html": {
+      "x": 1410,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "4 · Cambiar contraseña con errores · claro",
+      "page": "mobile",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Contrasena-oscuro.dc.html": {
+      "x": 1410,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "title": "4 · Cambiar contraseña con errores · oscuro",
+      "page": "mobile",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Eliminar.dc.html": {
+      "x": 1880,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "5 · Eliminar cuenta · claro",
+      "page": "mobile",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Eliminar-oscuro.dc.html": {
+      "x": 1880,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "title": "5 · Eliminar cuenta · oscuro",
+      "page": "mobile",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Web-perfil.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 1900,
+      "title": "Web · Perfil · claro",
+      "page": "web",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "Web-perfil-oscuro.dc.html": {
+      "x": 0,
+      "y": 2260,
+      "w": 1440,
+      "h": 1900,
+      "title": "Web · Perfil · oscuro",
+      "page": "web",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "Web-error.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 1900,
+      "title": "Web · Guardar y contraseña fallaron · claro",
+      "page": "web",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "Web-error-oscuro.dc.html": {
+      "x": 1520,
+      "y": 2260,
+      "w": 1440,
+      "h": 1900,
+      "title": "Web · Guardar y contraseña fallaron · oscuro",
+      "page": "web",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "Est-carga.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Cargando perfil · claro",
+      "page": "estados",
+      "radius": 40
+    },
+    "Est-carga-oscuro.dc.html": {
+      "x": 0,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "title": "Cargando perfil · oscuro",
+      "page": "estados",
+      "radius": 40
+    },
+    "Est-error.dc.html": {
+      "x": 470,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Error al cargar · claro",
+      "page": "estados",
+      "radius": 40
+    },
+    "Est-error-oscuro.dc.html": {
+      "x": 470,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "title": "Error al cargar · oscuro",
+      "page": "estados",
+      "radius": 40
+    },
+    "Est-despertando.dc.html": {
+      "x": 940,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "API despertando · claro",
+      "page": "estados",
+      "radius": 40
+    },
+    "Est-despertando-oscuro.dc.html": {
+      "x": 940,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "title": "API despertando · oscuro",
+      "page": "estados",
+      "radius": 40
+    },
+    "Est-guardar.dc.html": {
+      "x": 1410,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Guardar falló · claro",
+      "page": "estados",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Est-guardar-oscuro.dc.html": {
+      "x": 1410,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "title": "Guardar falló · oscuro",
+      "page": "estados",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Est-pref.dc.html": {
+      "x": 1880,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Preferencia no guardada · claro",
+      "page": "estados",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Est-pref-oscuro.dc.html": {
+      "x": 1880,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "title": "Preferencia no guardada · oscuro",
+      "page": "estados",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Est-usuario.dc.html": {
+      "x": 2350,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Más sin rol ADMIN · claro",
+      "page": "estados",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Est-usuario-oscuro.dc.html": {
+      "x": 2350,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "title": "Más sin rol ADMIN · oscuro",
+      "page": "estados",
+      "is_interactive": true,
+      "radius": 40
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Main-oscuro.dc.html",
+    "Perfil.dc.html",
+    "Perfil-oscuro.dc.html",
+    "Perfil-abajo.dc.html",
+    "Perfil-abajo-oscuro.dc.html",
+    "Contrasena.dc.html",
+    "Contrasena-oscuro.dc.html",
+    "Eliminar.dc.html",
+    "Eliminar-oscuro.dc.html",
+    "Web-perfil.dc.html",
+    "Web-perfil-oscuro.dc.html",
+    "Web-error.dc.html",
+    "Web-error-oscuro.dc.html",
+    "Est-carga.dc.html",
+    "Est-carga-oscuro.dc.html",
+    "Est-error.dc.html",
+    "Est-error-oscuro.dc.html",
+    "Est-despertando.dc.html",
+    "Est-despertando-oscuro.dc.html",
+    "Est-guardar.dc.html",
+    "Est-guardar-oscuro.dc.html",
+    "Est-pref.dc.html",
+    "Est-pref-oscuro.dc.html",
+    "Est-usuario.dc.html",
+    "Est-usuario-oscuro.dc.html"
+  ],
+  "notes": {
+    "m-claro": {
+      "x": 0,
+      "y": -260,
+      "text": "Mobile · claro",
+      "kind": "title1",
+      "maxW": 2270,
+      "page": "mobile"
+    },
+    "m-oscuro": {
+      "x": 0,
+      "y": 944,
+      "text": "Mobile · oscuro",
+      "kind": "title1",
+      "maxW": 2270,
+      "page": "mobile"
+    },
+    "w-claro": {
+      "x": 0,
+      "y": -260,
+      "text": "Web · claro",
+      "kind": "title1",
+      "maxW": 2960,
+      "page": "web"
+    },
+    "w-oscuro": {
+      "x": 0,
+      "y": 2000,
+      "text": "Web · oscuro",
+      "kind": "title1",
+      "maxW": 2960,
+      "page": "web"
+    },
+    "e-claro": {
+      "x": 0,
+      "y": -260,
+      "text": "Estados y casos borde · claro",
+      "kind": "title1",
+      "maxW": 2740,
+      "page": "estados"
+    },
+    "e-oscuro": {
+      "x": 0,
+      "y": 944,
+      "text": "Estados y casos borde · oscuro",
+      "kind": "title1",
+      "maxW": 2740,
+      "page": "estados"
+    },
+    "cambios-1127-web": {
+      "x": 3040,
+      "y": 0,
+      "w": 380,
+      "fill": "orange",
+      "page": "web",
+      "text": "Cambios en esta página (27/11, según develop@c5a2616)\n\nBarra web: Gimnasio, Alacena y Dividir gastos figuran habilitados; siguen como Pronto solo Gastos y PC Control (NAV_REGISTRY)."
+    },
+    "cambios-1127-mobile": {
+      "x": 2350,
+      "y": 0,
+      "w": 380,
+      "fill": "orange",
+      "page": "mobile",
+      "text": "Cambios en esta página (27/11, según develop@c5a2616)\n\n\"Más\": Gimnasio, Dividir gastos y Administración están habilitados y llevan chevron. Gastos y PC Control siguen como Próximamente."
+    }
+  },
+  "designSystems": [
+    {
+      "title": "Omni · Design System",
+      "namespace": "omni",
+      "artifact": "https://claude.ai/artifact/LVyYp2tYiGaebDzsMpagj4",
+      "version": "1793746869-1af8",
+      "copiedAt": "2026-11-04T19:20:58Z"
+    }
+  ]
+}

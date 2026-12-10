@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Alacena · Detalle del producto</title>
+    <script src="../_shared/support.js"></script>
+    <link rel="stylesheet" href="../_shared/omni-theme.css" />
+    <link rel="stylesheet" href="./alacena.css" />
+  </head>
+  <body>
+    <x-dc>
+      <helmet>
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap"
+        />
+        <style>
+          body {
+            margin: 0;
+          }
+          a {
+            color: inherit;
+          }
+          a:hover {
+            color: inherit;
+          }
+a.om-btn--filled.om-link,a.om-btn--filled.om-link:hover{color:var(--on-primary-fill)}a.om-btn--light.om-link,a.om-btn--light.om-link:hover{color:var(--on-primary-surface)}a.om-btn--outline.om-link,a.om-btn--outline.om-link:hover,a.om-btn--subtle.om-link,a.om-btn--subtle.om-link:hover{color:var(--primary)}a.om-btn--destructive.om-btn--filled.om-link,a.om-btn--destructive.om-btn--filled.om-link:hover{color:var(--on-destructive-fill)}a.om-btn--destructive.om-btn--outline.om-link,a.om-btn--destructive.om-btn--outline.om-link:hover{color:var(--destructive)}a.om-btn--success.om-btn--filled.om-link,a.om-btn--success.om-btn--filled.om-link:hover{color:var(--on-success-fill)}a.om-fab.om-link,a.om-fab.om-link:hover{color:var(--on-primary-fill)}a.om-iconbtn--light.om-link,a.om-iconbtn--light.om-link:hover{color:var(--on-primary-surface)}
+
+        </style>
+      </helmet>
+      <div class="om-screen" data-theme="{{tema}}">
+        <div style="position: absolute; inset: 0" aria-hidden="true">
+          <dc-import
+            name="Main"
+            tema="{{tema}}"
+            hint-size="390px,844px"
+          ></dc-import>
+        </div>
+        <div class="om-scrim"></div>
+        <section
+          class="om-sheet al-sheet"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="dt-title"
+          style="top: 120px; gap: 16px"
+        >
+          <span class="om-sheet__grabber" aria-hidden="true"></span>
+          <div class="al-sheethead">
+            <div
+              style="
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                min-width: 0;
+              "
+            >
+              <span class="al-tile al-tile--low" aria-hidden="true"
+                ><svg
+                  class="om-icon"
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  width="22"
+                  height="22"
+                >
+                  <path
+                    d="M8 3h8l1 4v13a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V7zM7 7h10"
+                  ></path></svg
+              ></span>
+              <div style="min-width: 0">
+                <h2 class="om-display om-display-md" id="dt-title">
+                  Leche entera
+                </h2>
+                <span class="om-caption">Lácteos</span>
+              </div>
+            </div>
+            <a
+              class="om-iconbtn om-iconbtn--light om-link"
+              href="Main{{sfx}}.dc.html"
+              aria-label="Cerrar"
+              ><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M6 6l12 12M18 6 6 18"></path></svg
+            ></a>
+          </div>
+
+          <div class="al-flags">
+            <span class="om-badge om-badge--accent">Bajo stock</span>
+          </div>
+
+          <div
+            class="al-stepper"
+            role="group"
+            aria-label="Cantidad en la alacena"
+          >
+            <button
+              type="button"
+              class="om-iconbtn om-iconbtn--filled"
+              aria-label="Restar uno"
+            >
+              <svg
+                class="om-icon"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                style="stroke-width: 2.4"
+              >
+                <path d="M5 12h14"></path>
+              </svg>
+            </button>
+            <div class="al-stepper__n" role="status" aria-live="polite">
+              1<small>paquete · mínimo 2</small>
+            </div>
+            <button
+              type="button"
+              class="om-iconbtn om-iconbtn--filled"
+              aria-label="Sumar uno"
+            >
+              <svg
+                class="om-icon"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                style="stroke-width: 2.4"
+              >
+                <path d="M12 5v14M5 12h14"></path>
+              </svg>
+            </button>
+          </div>
+
+          <div>
+            <div class="al-kv"><span>Unidad</span><span>Paquetes</span></div>
+            <div class="al-kv"><span>Mínimo</span><span>2 paquetes</span></div>
+            <div class="al-kv">
+              <span>Vencimiento</span><span>Sin fecha</span>
+            </div>
+            <sc-if value="{{vinculado}}" hint-placeholder-val="{{ false }}">
+              <div class="al-kv">
+                <span>Agregado por</span
+                ><span
+                  style="display: inline-flex; align-items: center; gap: 8px"
+                  ><span
+                    class="om-avatar om-avatar--xs al-av-sage"
+                    aria-hidden="true"
+                    >MA</span
+                  >Martín</span
+                >
+              </div>
+            </sc-if>
+          </div>
+
+          <a
+            class="om-btn om-btn--filled om-btn--lg om-btn--full om-link"
+            href="Agregar-item{{sfx}}.dc.html"
+            ><svg
+              class="om-icon"
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              style="stroke-width: 2.4"
+            >
+              <path d="M12 5v14M5 12h14"></path></svg
+            >Agregar a la lista</a
+          >
+          <a class="om-btn om-btn--outline om-btn--lg om-btn--full om-link" href="Editar{{sfx}}.dc.html">Editar</a><a class="om-btn om-btn--outline om-btn--destructive om-btn--lg om-btn--full om-link" href="Borrar{{sfx}}.dc.html">Eliminar</a>
+        </section>
+      </div>
+    </x-dc>
+    <script
+      type="text/x-dc"
+      data-dc-script
+      data-props='{"tema":{"editor":"enum","options":["light","dark"],"default":"light"},"vinculado":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'
+    >
+      class Component extends DCLogic {
+        renderVals() {
+          var tema = this.props.tema ?? 'light';
+          return { tema: tema, sfx: tema === 'dark' ? '-oscuro' : '', vinculado: !!this.props.vinculado };
+        }
+      }
+    </script>
+  </body>
+</html>

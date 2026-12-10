@@ -1,0 +1,1733 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-11-30T12:00:00Z"
+  },
+  "title": "Omni · Comidas",
+  "launch": {
+    "view": "canvas",
+    "page": "hoy"
+  },
+  "pages": [
+    {
+      "id": "hoy",
+      "name": "Mobile · Hoy"
+    },
+    {
+      "id": "catalogo",
+      "name": "Mobile · Catálogo"
+    },
+    {
+      "id": "historial",
+      "name": "Mobile · Historial"
+    },
+    {
+      "id": "web",
+      "name": "Web"
+    },
+    {
+      "id": "estados",
+      "name": "Estados y errores"
+    },
+    {
+      "id": "nav",
+      "name": "Navegación"
+    }
+  ],
+  "boards": {
+    "Main.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "page": "hoy",
+      "title": "¿Qué comemos? · cena",
+      "is_interactive": true
+    },
+    "Main-oscuro.dc.html": {
+      "x": 0,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "page": "hoy",
+      "title": "¿Qué comemos? · cena",
+      "is_interactive": true
+    },
+    "Sugerencia.dc.html": {
+      "x": 470,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "page": "hoy",
+      "title": "Sugerencia",
+      "is_interactive": true
+    },
+    "Sugerencia-oscuro.dc.html": {
+      "x": 470,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "page": "hoy",
+      "title": "Sugerencia",
+      "is_interactive": true
+    },
+    "Sugerencia-otra.dc.html": {
+      "x": 940,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "page": "hoy",
+      "title": "Otra sugerencia",
+      "is_interactive": true
+    },
+    "Sugerencia-otra-oscuro.dc.html": {
+      "x": 940,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "page": "hoy",
+      "title": "Otra sugerencia",
+      "is_interactive": true
+    },
+    "Elegida.dc.html": {
+      "x": 1410,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "page": "hoy",
+      "title": "Cena registrada",
+      "is_interactive": true
+    },
+    "Elegida-oscuro.dc.html": {
+      "x": 1410,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "page": "hoy",
+      "title": "Cena registrada",
+      "is_interactive": true
+    },
+    "Elegida-sobras.dc.html": {
+      "x": 1880,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "page": "hoy",
+      "title": "Quedaron sobras",
+      "is_interactive": true
+    },
+    "Elegida-sobras-oscuro.dc.html": {
+      "x": 1880,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "page": "hoy",
+      "title": "Quedaron sobras",
+      "is_interactive": true
+    },
+    "Sobras.dc.html": {
+      "x": 0,
+      "y": 2408,
+      "w": 390,
+      "h": 844,
+      "page": "hoy",
+      "title": "Con sobras pendientes",
+      "is_interactive": true
+    },
+    "Sobras-oscuro.dc.html": {
+      "x": 0,
+      "y": 3612,
+      "w": 390,
+      "h": 844,
+      "page": "hoy",
+      "title": "Con sobras pendientes",
+      "is_interactive": true
+    },
+    "Sobras-comidas.dc.html": {
+      "x": 470,
+      "y": 2408,
+      "w": 390,
+      "h": 844,
+      "page": "hoy",
+      "title": "Comieron sobras",
+      "is_interactive": true
+    },
+    "Sobras-comidas-oscuro.dc.html": {
+      "x": 470,
+      "y": 3612,
+      "w": 390,
+      "h": 844,
+      "page": "hoy",
+      "title": "Comieron sobras",
+      "is_interactive": true
+    },
+    "Manana.dc.html": {
+      "x": 940,
+      "y": 2408,
+      "w": 390,
+      "h": 844,
+      "page": "hoy",
+      "title": "Hoy completo → mañana",
+      "is_interactive": true
+    },
+    "Manana-oscuro.dc.html": {
+      "x": 940,
+      "y": 3612,
+      "w": 390,
+      "h": 844,
+      "page": "hoy",
+      "title": "Hoy completo → mañana",
+      "is_interactive": true
+    },
+    "Salteada.dc.html": {
+      "x": 1410,
+      "y": 2408,
+      "w": 390,
+      "h": 844,
+      "page": "hoy",
+      "title": "Saltear el turno",
+      "is_interactive": true
+    },
+    "Salteada-oscuro.dc.html": {
+      "x": 1410,
+      "y": 3612,
+      "w": 390,
+      "h": 844,
+      "page": "hoy",
+      "title": "Saltear el turno",
+      "is_interactive": true
+    },
+    "Cambiar.dc.html": {
+      "x": 1880,
+      "y": 2408,
+      "w": 390,
+      "h": 844,
+      "page": "hoy",
+      "title": "Cambiar lo registrado",
+      "is_interactive": true
+    },
+    "Cambiar-oscuro.dc.html": {
+      "x": 1880,
+      "y": 3612,
+      "w": 390,
+      "h": 844,
+      "page": "hoy",
+      "title": "Cambiar lo registrado",
+      "is_interactive": true
+    },
+    "Elegir.dc.html": {
+      "x": 0,
+      "y": 4816,
+      "w": 390,
+      "h": 844,
+      "page": "hoy",
+      "title": "Elegir yo",
+      "is_interactive": true
+    },
+    "Elegir-oscuro.dc.html": {
+      "x": 0,
+      "y": 6020,
+      "w": 390,
+      "h": 844,
+      "page": "hoy",
+      "title": "Elegir yo",
+      "is_interactive": true
+    },
+    "Otra.dc.html": {
+      "x": 470,
+      "y": 4816,
+      "w": 390,
+      "h": 844,
+      "page": "hoy",
+      "title": "Comimos otra cosa",
+      "is_interactive": true
+    },
+    "Otra-oscuro.dc.html": {
+      "x": 470,
+      "y": 6020,
+      "w": 390,
+      "h": 844,
+      "page": "hoy",
+      "title": "Comimos otra cosa",
+      "is_interactive": true
+    },
+    "Otra-ok.dc.html": {
+      "x": 940,
+      "y": 4816,
+      "w": 390,
+      "h": 844,
+      "page": "hoy",
+      "title": "Otra cosa registrada",
+      "is_interactive": true
+    },
+    "Otra-ok-oscuro.dc.html": {
+      "x": 940,
+      "y": 6020,
+      "w": 390,
+      "h": 844,
+      "page": "hoy",
+      "title": "Otra cosa registrada",
+      "is_interactive": true
+    },
+    "Agotadas.dc.html": {
+      "x": 1410,
+      "y": 4816,
+      "w": 390,
+      "h": 844,
+      "page": "hoy",
+      "title": "Se acabaron las opciones",
+      "is_interactive": true
+    },
+    "Agotadas-oscuro.dc.html": {
+      "x": 1410,
+      "y": 6020,
+      "w": 390,
+      "h": 844,
+      "page": "hoy",
+      "title": "Se acabaron las opciones",
+      "is_interactive": true
+    },
+    "Fallback.dc.html": {
+      "x": 1880,
+      "y": 4816,
+      "w": 390,
+      "h": 844,
+      "page": "hoy",
+      "title": "Todo se comió hace poco",
+      "is_interactive": true
+    },
+    "Fallback-oscuro.dc.html": {
+      "x": 1880,
+      "y": 6020,
+      "w": 390,
+      "h": 844,
+      "page": "hoy",
+      "title": "Todo se comió hace poco",
+      "is_interactive": true
+    },
+    "Sin-platos.dc.html": {
+      "x": 2350,
+      "y": 4816,
+      "w": 390,
+      "h": 844,
+      "page": "hoy",
+      "title": "Sin platos para la cena",
+      "is_interactive": true
+    },
+    "Sin-platos-oscuro.dc.html": {
+      "x": 2350,
+      "y": 6020,
+      "w": 390,
+      "h": 844,
+      "page": "hoy",
+      "title": "Sin platos para la cena",
+      "is_interactive": true
+    },
+    "Catalogo.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "page": "catalogo",
+      "title": "Catálogo",
+      "is_interactive": true
+    },
+    "Catalogo-oscuro.dc.html": {
+      "x": 0,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "page": "catalogo",
+      "title": "Catálogo",
+      "is_interactive": true
+    },
+    "Plato-form.dc.html": {
+      "x": 470,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "page": "catalogo",
+      "title": "Nuevo plato",
+      "is_interactive": true
+    },
+    "Plato-form-oscuro.dc.html": {
+      "x": 470,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "page": "catalogo",
+      "title": "Nuevo plato",
+      "is_interactive": true
+    },
+    "Plato-ok.dc.html": {
+      "x": 940,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "page": "catalogo",
+      "title": "Plato agregado",
+      "is_interactive": true
+    },
+    "Plato-ok-oscuro.dc.html": {
+      "x": 940,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "page": "catalogo",
+      "title": "Plato agregado",
+      "is_interactive": true
+    },
+    "Plato-duplicado.dc.html": {
+      "x": 1410,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "page": "catalogo",
+      "title": "Nombre repetido (409)",
+      "is_interactive": true
+    },
+    "Plato-duplicado-oscuro.dc.html": {
+      "x": 1410,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "page": "catalogo",
+      "title": "Nombre repetido (409)",
+      "is_interactive": true
+    },
+    "Plato-acciones.dc.html": {
+      "x": 1880,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "page": "catalogo",
+      "title": "Acciones del plato",
+      "is_interactive": true
+    },
+    "Plato-acciones-oscuro.dc.html": {
+      "x": 1880,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "page": "catalogo",
+      "title": "Acciones del plato",
+      "is_interactive": true
+    },
+    "Plato-editar.dc.html": {
+      "x": 2350,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "page": "catalogo",
+      "title": "Editar plato",
+      "is_interactive": true
+    },
+    "Plato-editar-oscuro.dc.html": {
+      "x": 2350,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "page": "catalogo",
+      "title": "Editar plato",
+      "is_interactive": true
+    },
+    "Plato-borrar.dc.html": {
+      "x": 0,
+      "y": 2408,
+      "w": 390,
+      "h": 844,
+      "page": "catalogo",
+      "title": "Borrar plato",
+      "is_interactive": true
+    },
+    "Plato-borrar-oscuro.dc.html": {
+      "x": 0,
+      "y": 3612,
+      "w": 390,
+      "h": 844,
+      "page": "catalogo",
+      "title": "Borrar plato",
+      "is_interactive": true
+    },
+    "Pausados.dc.html": {
+      "x": 470,
+      "y": 2408,
+      "w": 390,
+      "h": 844,
+      "page": "catalogo",
+      "title": "Pausados",
+      "is_interactive": true
+    },
+    "Pausados-oscuro.dc.html": {
+      "x": 470,
+      "y": 3612,
+      "w": 390,
+      "h": 844,
+      "page": "catalogo",
+      "title": "Pausados",
+      "is_interactive": true
+    },
+    "Pausado-acciones.dc.html": {
+      "x": 940,
+      "y": 2408,
+      "w": 390,
+      "h": 844,
+      "page": "catalogo",
+      "title": "Reactivar plato",
+      "is_interactive": true
+    },
+    "Pausado-acciones-oscuro.dc.html": {
+      "x": 940,
+      "y": 3612,
+      "w": 390,
+      "h": 844,
+      "page": "catalogo",
+      "title": "Reactivar plato",
+      "is_interactive": true
+    },
+    "Busqueda-vacia.dc.html": {
+      "x": 1410,
+      "y": 2408,
+      "w": 390,
+      "h": 844,
+      "page": "catalogo",
+      "title": "Búsqueda sin resultados",
+      "is_interactive": true
+    },
+    "Busqueda-vacia-oscuro.dc.html": {
+      "x": 1410,
+      "y": 3612,
+      "w": 390,
+      "h": 844,
+      "page": "catalogo",
+      "title": "Búsqueda sin resultados",
+      "is_interactive": true
+    },
+    "Ajustes.dc.html": {
+      "x": 1880,
+      "y": 2408,
+      "w": 390,
+      "h": 844,
+      "page": "catalogo",
+      "title": "Ajustes de sugerencias",
+      "is_interactive": true
+    },
+    "Ajustes-oscuro.dc.html": {
+      "x": 1880,
+      "y": 3612,
+      "w": 390,
+      "h": 844,
+      "page": "catalogo",
+      "title": "Ajustes de sugerencias",
+      "is_interactive": true
+    },
+    "Plato-404.dc.html": {
+      "x": 2350,
+      "y": 2408,
+      "w": 390,
+      "h": 844,
+      "page": "catalogo",
+      "title": "Plato borrado por Ana (404)",
+      "is_interactive": true
+    },
+    "Plato-404-oscuro.dc.html": {
+      "x": 2350,
+      "y": 3612,
+      "w": 390,
+      "h": 844,
+      "page": "catalogo",
+      "title": "Plato borrado por Ana (404)",
+      "is_interactive": true
+    },
+    "Historial.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "page": "historial",
+      "title": "Historial",
+      "is_interactive": true
+    },
+    "Historial-oscuro.dc.html": {
+      "x": 0,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "page": "historial",
+      "title": "Historial",
+      "is_interactive": true
+    },
+    "Hist-acciones.dc.html": {
+      "x": 470,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "page": "historial",
+      "title": "Acciones de una comida",
+      "is_interactive": true
+    },
+    "Hist-acciones-oscuro.dc.html": {
+      "x": 470,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "page": "historial",
+      "title": "Acciones de una comida",
+      "is_interactive": true
+    },
+    "Hist-editar.dc.html": {
+      "x": 940,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "page": "historial",
+      "title": "Cambiar una comida",
+      "is_interactive": true
+    },
+    "Hist-editar-oscuro.dc.html": {
+      "x": 940,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "page": "historial",
+      "title": "Cambiar una comida",
+      "is_interactive": true
+    },
+    "Hist-pasada.dc.html": {
+      "x": 1410,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "page": "historial",
+      "title": "Cargar comida pasada",
+      "is_interactive": true
+    },
+    "Hist-pasada-oscuro.dc.html": {
+      "x": 1410,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "page": "historial",
+      "title": "Cargar comida pasada",
+      "is_interactive": true
+    },
+    "Hist-pasada-409.dc.html": {
+      "x": 1880,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "page": "historial",
+      "title": "Turno ya cargado (409)",
+      "is_interactive": true
+    },
+    "Hist-pasada-409-oscuro.dc.html": {
+      "x": 1880,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "page": "historial",
+      "title": "Turno ya cargado (409)",
+      "is_interactive": true
+    },
+    "Hist-borrar.dc.html": {
+      "x": 0,
+      "y": 2408,
+      "w": 390,
+      "h": 844,
+      "page": "historial",
+      "title": "Borrar una comida",
+      "is_interactive": true
+    },
+    "Hist-borrar-oscuro.dc.html": {
+      "x": 0,
+      "y": 3612,
+      "w": 390,
+      "h": 844,
+      "page": "historial",
+      "title": "Borrar una comida",
+      "is_interactive": true
+    },
+    "Hist-borrada.dc.html": {
+      "x": 470,
+      "y": 2408,
+      "w": 390,
+      "h": 844,
+      "page": "historial",
+      "title": "Comida borrada",
+      "is_interactive": true
+    },
+    "Hist-borrada-oscuro.dc.html": {
+      "x": 470,
+      "y": 3612,
+      "w": 390,
+      "h": 844,
+      "page": "historial",
+      "title": "Comida borrada",
+      "is_interactive": true
+    },
+    "Historial-vacio.dc.html": {
+      "x": 940,
+      "y": 2408,
+      "w": 390,
+      "h": 844,
+      "page": "historial",
+      "title": "Historial vacío",
+      "is_interactive": true
+    },
+    "Historial-vacio-oscuro.dc.html": {
+      "x": 940,
+      "y": 3612,
+      "w": 390,
+      "h": 844,
+      "page": "historial",
+      "title": "Historial vacío",
+      "is_interactive": true
+    },
+    "W-hoy.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 980,
+      "page": "web",
+      "title": "Web · ¿Qué comemos?",
+      "is_interactive": true
+    },
+    "W-hoy-oscuro.dc.html": {
+      "x": 0,
+      "y": 1340,
+      "w": 1440,
+      "h": 980,
+      "page": "web",
+      "title": "Web · ¿Qué comemos?",
+      "is_interactive": true
+    },
+    "W-sobras.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 980,
+      "page": "web",
+      "title": "Web · con sobras",
+      "is_interactive": true
+    },
+    "W-sobras-oscuro.dc.html": {
+      "x": 1520,
+      "y": 1340,
+      "w": 1440,
+      "h": 980,
+      "page": "web",
+      "title": "Web · con sobras",
+      "is_interactive": true
+    },
+    "W-sugerencia.dc.html": {
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 980,
+      "page": "web",
+      "title": "Web · sugerencia",
+      "is_interactive": true
+    },
+    "W-sugerencia-oscuro.dc.html": {
+      "x": 3040,
+      "y": 1340,
+      "w": 1440,
+      "h": 980,
+      "page": "web",
+      "title": "Web · sugerencia",
+      "is_interactive": true
+    },
+    "W-elegida.dc.html": {
+      "x": 4560,
+      "y": 0,
+      "w": 1440,
+      "h": 980,
+      "page": "web",
+      "title": "Web · cena registrada",
+      "is_interactive": true
+    },
+    "W-elegida-oscuro.dc.html": {
+      "x": 4560,
+      "y": 1340,
+      "w": 1440,
+      "h": 980,
+      "page": "web",
+      "title": "Web · cena registrada",
+      "is_interactive": true
+    },
+    "W-cambiar.dc.html": {
+      "x": 0,
+      "y": 2680,
+      "w": 1440,
+      "h": 980,
+      "page": "web",
+      "title": "Web · cambiar lo registrado",
+      "is_interactive": true
+    },
+    "W-cambiar-oscuro.dc.html": {
+      "x": 0,
+      "y": 4020,
+      "w": 1440,
+      "h": 980,
+      "page": "web",
+      "title": "Web · cambiar lo registrado",
+      "is_interactive": true
+    },
+    "W-elegir.dc.html": {
+      "x": 1520,
+      "y": 2680,
+      "w": 1440,
+      "h": 980,
+      "page": "web",
+      "title": "Web · elegir yo",
+      "is_interactive": true
+    },
+    "W-elegir-oscuro.dc.html": {
+      "x": 1520,
+      "y": 4020,
+      "w": 1440,
+      "h": 980,
+      "page": "web",
+      "title": "Web · elegir yo",
+      "is_interactive": true
+    },
+    "W-otra.dc.html": {
+      "x": 3040,
+      "y": 2680,
+      "w": 1440,
+      "h": 980,
+      "page": "web",
+      "title": "Web · comimos otra cosa",
+      "is_interactive": true
+    },
+    "W-otra-oscuro.dc.html": {
+      "x": 3040,
+      "y": 4020,
+      "w": 1440,
+      "h": 980,
+      "page": "web",
+      "title": "Web · comimos otra cosa",
+      "is_interactive": true
+    },
+    "W-409.dc.html": {
+      "x": 4560,
+      "y": 2680,
+      "w": 1440,
+      "h": 980,
+      "page": "web",
+      "title": "Web · Ana registró antes (409)",
+      "is_interactive": true
+    },
+    "W-409-oscuro.dc.html": {
+      "x": 4560,
+      "y": 4020,
+      "w": 1440,
+      "h": 980,
+      "page": "web",
+      "title": "Web · Ana registró antes (409)",
+      "is_interactive": true
+    },
+    "W-catalogo.dc.html": {
+      "x": 0,
+      "y": 5360,
+      "w": 1440,
+      "h": 980,
+      "page": "web",
+      "title": "Web · catálogo",
+      "is_interactive": true
+    },
+    "W-catalogo-oscuro.dc.html": {
+      "x": 0,
+      "y": 6700,
+      "w": 1440,
+      "h": 980,
+      "page": "web",
+      "title": "Web · catálogo",
+      "is_interactive": true
+    },
+    "W-catalogo-menu.dc.html": {
+      "x": 1520,
+      "y": 5360,
+      "w": 1440,
+      "h": 980,
+      "page": "web",
+      "title": "Web · menú del plato",
+      "is_interactive": true
+    },
+    "W-catalogo-menu-oscuro.dc.html": {
+      "x": 1520,
+      "y": 6700,
+      "w": 1440,
+      "h": 980,
+      "page": "web",
+      "title": "Web · menú del plato",
+      "is_interactive": true
+    },
+    "W-plato-form.dc.html": {
+      "x": 3040,
+      "y": 5360,
+      "w": 1440,
+      "h": 980,
+      "page": "web",
+      "title": "Web · nuevo plato",
+      "is_interactive": true
+    },
+    "W-plato-form-oscuro.dc.html": {
+      "x": 3040,
+      "y": 6700,
+      "w": 1440,
+      "h": 980,
+      "page": "web",
+      "title": "Web · nuevo plato",
+      "is_interactive": true
+    },
+    "W-plato-borrar.dc.html": {
+      "x": 4560,
+      "y": 5360,
+      "w": 1440,
+      "h": 980,
+      "page": "web",
+      "title": "Web · borrar plato",
+      "is_interactive": true
+    },
+    "W-plato-borrar-oscuro.dc.html": {
+      "x": 4560,
+      "y": 6700,
+      "w": 1440,
+      "h": 980,
+      "page": "web",
+      "title": "Web · borrar plato",
+      "is_interactive": true
+    },
+    "W-ajustes.dc.html": {
+      "x": 0,
+      "y": 8040,
+      "w": 1440,
+      "h": 980,
+      "page": "web",
+      "title": "Web · ajustes",
+      "is_interactive": true
+    },
+    "W-ajustes-oscuro.dc.html": {
+      "x": 0,
+      "y": 9380,
+      "w": 1440,
+      "h": 980,
+      "page": "web",
+      "title": "Web · ajustes",
+      "is_interactive": true
+    },
+    "W-historial.dc.html": {
+      "x": 1520,
+      "y": 8040,
+      "w": 1440,
+      "h": 980,
+      "page": "web",
+      "title": "Web · historial",
+      "is_interactive": true
+    },
+    "W-historial-oscuro.dc.html": {
+      "x": 1520,
+      "y": 9380,
+      "w": 1440,
+      "h": 980,
+      "page": "web",
+      "title": "Web · historial",
+      "is_interactive": true
+    },
+    "W-hist-pasada.dc.html": {
+      "x": 3040,
+      "y": 8040,
+      "w": 1440,
+      "h": 980,
+      "page": "web",
+      "title": "Web · cargar comida pasada",
+      "is_interactive": true
+    },
+    "W-hist-pasada-oscuro.dc.html": {
+      "x": 3040,
+      "y": 9380,
+      "w": 1440,
+      "h": 980,
+      "page": "web",
+      "title": "Web · cargar comida pasada",
+      "is_interactive": true
+    },
+    "W-hist-borrar.dc.html": {
+      "x": 4560,
+      "y": 8040,
+      "w": 1440,
+      "h": 980,
+      "page": "web",
+      "title": "Web · borrar una comida",
+      "is_interactive": true
+    },
+    "W-hist-borrar-oscuro.dc.html": {
+      "x": 4560,
+      "y": 9380,
+      "w": 1440,
+      "h": 980,
+      "page": "web",
+      "title": "Web · borrar una comida",
+      "is_interactive": true
+    },
+    "W-primer-uso.dc.html": {
+      "x": 0,
+      "y": 10720,
+      "w": 1440,
+      "h": 980,
+      "page": "web",
+      "title": "Web · primer uso",
+      "is_interactive": true
+    },
+    "W-primer-uso-oscuro.dc.html": {
+      "x": 0,
+      "y": 12060,
+      "w": 1440,
+      "h": 980,
+      "page": "web",
+      "title": "Web · primer uso",
+      "is_interactive": true
+    },
+    "W-carga.dc.html": {
+      "x": 1520,
+      "y": 10720,
+      "w": 1440,
+      "h": 980,
+      "page": "web",
+      "title": "Web · cargando",
+      "is_interactive": true
+    },
+    "W-carga-oscuro.dc.html": {
+      "x": 1520,
+      "y": 12060,
+      "w": 1440,
+      "h": 980,
+      "page": "web",
+      "title": "Web · cargando",
+      "is_interactive": true
+    },
+    "W-error.dc.html": {
+      "x": 3040,
+      "y": 10720,
+      "w": 1440,
+      "h": 980,
+      "page": "web",
+      "title": "Web · error al cargar",
+      "is_interactive": true
+    },
+    "W-error-oscuro.dc.html": {
+      "x": 3040,
+      "y": 12060,
+      "w": 1440,
+      "h": 980,
+      "page": "web",
+      "title": "Web · error al cargar",
+      "is_interactive": true
+    },
+    "Primer-uso.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "page": "estados",
+      "title": "Primer uso",
+      "is_interactive": true
+    },
+    "Primer-uso-oscuro.dc.html": {
+      "x": 0,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "page": "estados",
+      "title": "Primer uso",
+      "is_interactive": true
+    },
+    "Tipicos.dc.html": {
+      "x": 470,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "page": "estados",
+      "title": "Platos típicos",
+      "is_interactive": true
+    },
+    "Tipicos-oscuro.dc.html": {
+      "x": 470,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "page": "estados",
+      "title": "Platos típicos",
+      "is_interactive": true
+    },
+    "Tipicos-ok.dc.html": {
+      "x": 940,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "page": "estados",
+      "title": "Catálogo inicial cargado",
+      "is_interactive": true
+    },
+    "Tipicos-ok-oscuro.dc.html": {
+      "x": 940,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "page": "estados",
+      "title": "Catálogo inicial cargado",
+      "is_interactive": true
+    },
+    "Carga.dc.html": {
+      "x": 1410,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "page": "estados",
+      "title": "Cargando",
+      "is_interactive": true
+    },
+    "Carga-oscuro.dc.html": {
+      "x": 1410,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "page": "estados",
+      "title": "Cargando",
+      "is_interactive": true
+    },
+    "Error.dc.html": {
+      "x": 1880,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "page": "estados",
+      "title": "Error al cargar",
+      "is_interactive": true
+    },
+    "Error-oscuro.dc.html": {
+      "x": 1880,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "page": "estados",
+      "title": "Error al cargar",
+      "is_interactive": true
+    },
+    "Wake.dc.html": {
+      "x": 2350,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "page": "estados",
+      "title": "Servidor despertando",
+      "is_interactive": true
+    },
+    "Wake-oscuro.dc.html": {
+      "x": 2350,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "page": "estados",
+      "title": "Servidor despertando",
+      "is_interactive": true
+    },
+    "Hoy-409.dc.html": {
+      "x": 0,
+      "y": 2408,
+      "w": 390,
+      "h": 844,
+      "page": "estados",
+      "title": "Ana registró antes (409)",
+      "is_interactive": true
+    },
+    "Hoy-409-oscuro.dc.html": {
+      "x": 0,
+      "y": 3612,
+      "w": 390,
+      "h": 844,
+      "page": "estados",
+      "title": "Ana registró antes (409)",
+      "is_interactive": true
+    },
+    "Red.dc.html": {
+      "x": 470,
+      "y": 2408,
+      "w": 390,
+      "h": 844,
+      "page": "estados",
+      "title": "Sin conexión al elegir",
+      "is_interactive": true
+    },
+    "Red-oscuro.dc.html": {
+      "x": 470,
+      "y": 3612,
+      "w": 390,
+      "h": 844,
+      "page": "estados",
+      "title": "Sin conexión al elegir",
+      "is_interactive": true
+    },
+    "Mas.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "page": "nav",
+      "title": "Más → Comidas",
+      "is_interactive": true
+    },
+    "Mas-oscuro.dc.html": {
+      "x": 0,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "page": "nav",
+      "title": "Más → Comidas",
+      "is_interactive": true
+    },
+    "Widget.dc.html": {
+      "x": 470,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "page": "nav",
+      "title": "Widget en Inicio",
+      "is_interactive": true
+    },
+    "Widget-oscuro.dc.html": {
+      "x": 470,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "page": "nav",
+      "title": "Widget en Inicio",
+      "is_interactive": true
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Main-oscuro.dc.html",
+    "Sugerencia.dc.html",
+    "Sugerencia-oscuro.dc.html",
+    "Sugerencia-otra.dc.html",
+    "Sugerencia-otra-oscuro.dc.html",
+    "Elegida.dc.html",
+    "Elegida-oscuro.dc.html",
+    "Elegida-sobras.dc.html",
+    "Elegida-sobras-oscuro.dc.html",
+    "Sobras.dc.html",
+    "Sobras-oscuro.dc.html",
+    "Sobras-comidas.dc.html",
+    "Sobras-comidas-oscuro.dc.html",
+    "Manana.dc.html",
+    "Manana-oscuro.dc.html",
+    "Salteada.dc.html",
+    "Salteada-oscuro.dc.html",
+    "Cambiar.dc.html",
+    "Cambiar-oscuro.dc.html",
+    "Elegir.dc.html",
+    "Elegir-oscuro.dc.html",
+    "Otra.dc.html",
+    "Otra-oscuro.dc.html",
+    "Otra-ok.dc.html",
+    "Otra-ok-oscuro.dc.html",
+    "Agotadas.dc.html",
+    "Agotadas-oscuro.dc.html",
+    "Fallback.dc.html",
+    "Fallback-oscuro.dc.html",
+    "Sin-platos.dc.html",
+    "Sin-platos-oscuro.dc.html",
+    "Catalogo.dc.html",
+    "Catalogo-oscuro.dc.html",
+    "Plato-form.dc.html",
+    "Plato-form-oscuro.dc.html",
+    "Plato-ok.dc.html",
+    "Plato-ok-oscuro.dc.html",
+    "Plato-duplicado.dc.html",
+    "Plato-duplicado-oscuro.dc.html",
+    "Plato-acciones.dc.html",
+    "Plato-acciones-oscuro.dc.html",
+    "Plato-editar.dc.html",
+    "Plato-editar-oscuro.dc.html",
+    "Plato-borrar.dc.html",
+    "Plato-borrar-oscuro.dc.html",
+    "Pausados.dc.html",
+    "Pausados-oscuro.dc.html",
+    "Pausado-acciones.dc.html",
+    "Pausado-acciones-oscuro.dc.html",
+    "Busqueda-vacia.dc.html",
+    "Busqueda-vacia-oscuro.dc.html",
+    "Ajustes.dc.html",
+    "Ajustes-oscuro.dc.html",
+    "Plato-404.dc.html",
+    "Plato-404-oscuro.dc.html",
+    "Historial.dc.html",
+    "Historial-oscuro.dc.html",
+    "Hist-acciones.dc.html",
+    "Hist-acciones-oscuro.dc.html",
+    "Hist-editar.dc.html",
+    "Hist-editar-oscuro.dc.html",
+    "Hist-pasada.dc.html",
+    "Hist-pasada-oscuro.dc.html",
+    "Hist-pasada-409.dc.html",
+    "Hist-pasada-409-oscuro.dc.html",
+    "Hist-borrar.dc.html",
+    "Hist-borrar-oscuro.dc.html",
+    "Hist-borrada.dc.html",
+    "Hist-borrada-oscuro.dc.html",
+    "Historial-vacio.dc.html",
+    "Historial-vacio-oscuro.dc.html",
+    "W-hoy.dc.html",
+    "W-hoy-oscuro.dc.html",
+    "W-sobras.dc.html",
+    "W-sobras-oscuro.dc.html",
+    "W-sugerencia.dc.html",
+    "W-sugerencia-oscuro.dc.html",
+    "W-elegida.dc.html",
+    "W-elegida-oscuro.dc.html",
+    "W-cambiar.dc.html",
+    "W-cambiar-oscuro.dc.html",
+    "W-elegir.dc.html",
+    "W-elegir-oscuro.dc.html",
+    "W-otra.dc.html",
+    "W-otra-oscuro.dc.html",
+    "W-409.dc.html",
+    "W-409-oscuro.dc.html",
+    "W-catalogo.dc.html",
+    "W-catalogo-oscuro.dc.html",
+    "W-catalogo-menu.dc.html",
+    "W-catalogo-menu-oscuro.dc.html",
+    "W-plato-form.dc.html",
+    "W-plato-form-oscuro.dc.html",
+    "W-plato-borrar.dc.html",
+    "W-plato-borrar-oscuro.dc.html",
+    "W-ajustes.dc.html",
+    "W-ajustes-oscuro.dc.html",
+    "W-historial.dc.html",
+    "W-historial-oscuro.dc.html",
+    "W-hist-pasada.dc.html",
+    "W-hist-pasada-oscuro.dc.html",
+    "W-hist-borrar.dc.html",
+    "W-hist-borrar-oscuro.dc.html",
+    "W-primer-uso.dc.html",
+    "W-primer-uso-oscuro.dc.html",
+    "W-carga.dc.html",
+    "W-carga-oscuro.dc.html",
+    "W-error.dc.html",
+    "W-error-oscuro.dc.html",
+    "Primer-uso.dc.html",
+    "Primer-uso-oscuro.dc.html",
+    "Tipicos.dc.html",
+    "Tipicos-oscuro.dc.html",
+    "Tipicos-ok.dc.html",
+    "Tipicos-ok-oscuro.dc.html",
+    "Carga.dc.html",
+    "Carga-oscuro.dc.html",
+    "Error.dc.html",
+    "Error-oscuro.dc.html",
+    "Wake.dc.html",
+    "Wake-oscuro.dc.html",
+    "Hoy-409.dc.html",
+    "Hoy-409-oscuro.dc.html",
+    "Red.dc.html",
+    "Red-oscuro.dc.html",
+    "Mas.dc.html",
+    "Mas-oscuro.dc.html",
+    "Widget.dc.html",
+    "Widget-oscuro.dc.html"
+  ],
+  "notes": {
+    "t-hoy-r1-c": {
+      "x": 0,
+      "y": -240,
+      "text": "Camino feliz: sugerir y elegir · claro",
+      "kind": "title1",
+      "maxW": 2270,
+      "page": "hoy"
+    },
+    "t-hoy-r1-o": {
+      "x": 0,
+      "y": 964,
+      "text": "Camino feliz: sugerir y elegir · oscuro",
+      "kind": "title1",
+      "maxW": 2270,
+      "page": "hoy"
+    },
+    "n-hoy-r1-0": {
+      "x": 2350,
+      "y": 0,
+      "w": 380,
+      "text": "PRÓXIMA COMIDA (Confirmado por Leandro)\nAntes de las 16 h el turno es almuerzo; después, cena. Si el turno ya está registrado, pasa al siguiente (cena → almuerzo de mañana). El segmentado Almuerzo/Cena cambia el turno a mano solo para esta pantalla. La hora es la del dispositivo.\n\nSUGERIME\nSorteo con peso entre los platos activos aptos para el turno y que no se comieron en los últimos N días (N = 4 por defecto, ajustable por hogar). Peso = días desde la última vez (Nunca = el máximo). Lo calcula la API (GET /meals/suggestion?slot&exclude=ids) para que web y mobile den lo mismo.",
+      "page": "hoy"
+    },
+    "n-hoy-r1-1": {
+      "x": 2350,
+      "y": 620,
+      "w": 380,
+      "text": "OTRA (Confirmado por Leandro)\nCada «Otra» manda los descartados de la ronda en exclude; la ronda vive en el cliente y se reinicia al cambiar de turno o salir de la pantalla. El texto explica por qué se sugiere («Hace 9 días que no la comen»).\n\nLA ELIJO = REGISTRA (Confirmado por Leandro)\nUn solo paso: crea la comida del turno (fecha + turno). Toast «Cena registrada». Se corrige con Cambiar o desde el historial.\n\nQUEDARON SOBRAS\nSwitch en la card registrada. Al prenderlo: toast con la fecha de vencimiento (3 días, Confirmado por Leandro).",
+      "page": "hoy"
+    },
+    "t-hoy-r2-c": {
+      "x": 0,
+      "y": 2168,
+      "text": "Sobras, turno siguiente, saltear y cambiar · claro",
+      "kind": "title1",
+      "maxW": 2270,
+      "page": "hoy"
+    },
+    "t-hoy-r2-o": {
+      "x": 0,
+      "y": 3372,
+      "text": "Sobras, turno siguiente, saltear y cambiar · oscuro",
+      "kind": "title1",
+      "maxW": 2270,
+      "page": "hoy"
+    },
+    "n-hoy-r2-0": {
+      "x": 2350,
+      "y": 2408,
+      "w": 380,
+      "text": "SOBRAS PENDIENTES\nVan arriba de todo y antes del sorteo: «Comer sobras» pasa a ser el botón principal y «Sugerime» queda outline (un solo primario). «Ahora no» las oculta solo para este turno. Si hay más de una, la card muestra la que vence primero y una línea con las demás. Vencen solas a los 3 días: no hay aviso, desaparecen. Comer sobras registra la comida con el plato original y la marca «De sobras»; cuenta como haber comido ese plato para la regla de no repetir. Consume la sobra: si queda más, vuelven a prender «Quedaron sobras».",
+      "page": "hoy"
+    },
+    "n-hoy-r2-1": {
+      "x": 2350,
+      "y": 3028,
+      "w": 380,
+      "text": "HOY COMPLETO\nCon almuerzo y cena registrados, la pantalla ofrece el almuerzo de mañana. Elegir ahí ya registra mañana (Confirmado por Leandro): sirve para saber qué descongelar o comprar.\n\nSALTEAR\nSin confirmación: es barato de deshacer desde el historial. Registra el turno como «Salteada» y avanza.\n\nCAMBIAR\nactionSheet: Sugerime otra, Elegir del catálogo, Comimos otra cosa, Borrar registro. Cambiar reemplaza la comida del turno (PUT), no crea otra.",
+      "page": "hoy"
+    },
+    "t-hoy-r3-c": {
+      "x": 0,
+      "y": 4576,
+      "text": "Elegir yo, otra cosa y casos límite · claro",
+      "kind": "title1",
+      "maxW": 2740,
+      "page": "hoy"
+    },
+    "t-hoy-r3-o": {
+      "x": 0,
+      "y": 5780,
+      "text": "Elegir yo, otra cosa y casos límite · oscuro",
+      "kind": "title1",
+      "maxW": 2740,
+      "page": "hoy"
+    },
+    "n-hoy-r3-0": {
+      "x": 2820,
+      "y": 4816,
+      "w": 380,
+      "text": "ELEGIR YO\nHoja con buscador. Orden: Sobras pendientes, después los aptos para el turno de más viejo a más nuevo (los de la ventana de 4 días van al final con su «Hoy en el almuerzo»/«Ayer»), y al final «Solo almuerzo» (o «Solo cena»). Los pausados no aparecen. Tocar un plato registra igual que «La elijo».\n\nCOMIMOS OTRA COSA (Confirmado por Leandro)\nTexto libre, máx. 60, autocompleta con lo que cargaron antes en «otra cosa» (no con el catálogo). Switch «Fue cheat meal». Nunca entra al catálogo ni se sugiere; no lleva sobras.",
+      "page": "hoy"
+    },
+    "n-hoy-r3-1": {
+      "x": 2820,
+      "y": 5436,
+      "w": 380,
+      "text": "SE ACABARON LAS OPCIONES\nCuando el exclude deja el sorteo vacío, se muestra el último plato con un banner info y «Empezar de nuevo» (limpia la ronda).\n\nCATÁLOGO CORTO\nSi la ventana de N días deja afuera todo, la API sugiere el que hace más que no comen y la card lo avisa. Nunca se traba.\n\nSIN PLATOS PARA EL TURNO\nCatálogo con platos, pero ninguno activo apto: EmptyState con Agregar plato / Ver catálogo. El catálogo vacío del todo es el primer uso (página Estados).",
+      "page": "hoy"
+    },
+    "t-catalogo-r4-c": {
+      "x": 0,
+      "y": -240,
+      "text": "Catálogo: alta, edición y errores · claro",
+      "kind": "title1",
+      "maxW": 2740,
+      "page": "catalogo"
+    },
+    "t-catalogo-r4-o": {
+      "x": 0,
+      "y": 964,
+      "text": "Catálogo: alta, edición y errores · oscuro",
+      "kind": "title1",
+      "maxW": 2740,
+      "page": "catalogo"
+    },
+    "n-catalogo-r4-0": {
+      "x": 2820,
+      "y": 0,
+      "w": 380,
+      "text": "PLATO (Confirmado por Leandro)\nNombre (obligatorio, 1 a 60, único por hogar sin distinguir mayúsculas ni tildes: 409 «Ya tienen un plato con ese nombre.»), turno (Almuerzo, Cena o Los dos; se muestra «Almuerzo y cena») y esfuerzo opcional (Rápida / Elaborada). Nada de ingredientes, recetas ni macros en el MVP.\n\nLISTA\nOrden alfabético (Confirmado por Leandro). Badge a la derecha: «Hoy», «Ayer», «Hace N días» o «Nunca» (este último en color de marca). Filtros: Todos, Almuerzo, Cena, Pausados, con contador. Tocar la fila abre el actionSheet.",
+      "page": "catalogo"
+    },
+    "n-catalogo-r4-1": {
+      "x": 2820,
+      "y": 620,
+      "w": 380,
+      "text": "EDITAR\nMisma hoja que el alta; «Guardar cambios» deshabilitado sin cambios. Renombrar no toca el historial: cada comida guarda el nombre del plato al registrarse.\n\nAUTORÍA\nCatálogo e historial son del hogar (createdById / updatedById como Alacena). En el historial se ve «Registró Ana» / «Registraste vos».",
+      "page": "catalogo"
+    },
+    "t-catalogo-r5-c": {
+      "x": 0,
+      "y": 2168,
+      "text": "Pausar, borrar, búsqueda y ajustes · claro",
+      "kind": "title1",
+      "maxW": 2740,
+      "page": "catalogo"
+    },
+    "t-catalogo-r5-o": {
+      "x": 0,
+      "y": 3372,
+      "text": "Pausar, borrar, búsqueda y ajustes · oscuro",
+      "kind": "title1",
+      "maxW": 2740,
+      "page": "catalogo"
+    },
+    "n-catalogo-r5-0": {
+      "x": 2820,
+      "y": 2408,
+      "w": 380,
+      "text": "PAUSAR\nSaca el plato del sorteo y de «Elegir yo» sin borrarlo (el guiso en verano). Toast «Plato pausado». En Pausados, el actionSheet ofrece Reactivar.\n\nBORRAR\nconfirm() en hoja: «¿Borrar Milanesas con puré?» / «Sale del catálogo y no se sugiere más. Las comidas del historial lo siguen mostrando.» Las sobras pendientes de ese plato se borran con él (Confirmado por Leandro).\n\nBÚSQUEDA\nSin resultados ofrece «Agregar «pizza»» con el nombre precargado.",
+      "page": "catalogo"
+    },
+    "n-catalogo-r5-1": {
+      "x": 2820,
+      "y": 3028,
+      "w": 380,
+      "text": "AJUSTES (por hogar)\nIcono de ajustes en el header del catálogo. «No repetir un plato durante» 1 a 14 días (default 4). Las sobras vencen a los 3 días, fijo (se muestra pero no se edita).\n\n404\nSi Ana borró el plato mientras lo editabas: toast error «Ese plato ya no existe» y se revalida la lista.",
+      "page": "catalogo"
+    },
+    "t-historial-r6-c": {
+      "x": 0,
+      "y": -240,
+      "text": "Historial: ver, corregir y cargar · claro",
+      "kind": "title1",
+      "maxW": 2270,
+      "page": "historial"
+    },
+    "t-historial-r6-o": {
+      "x": 0,
+      "y": 964,
+      "text": "Historial: ver, corregir y cargar · oscuro",
+      "kind": "title1",
+      "maxW": 2270,
+      "page": "historial"
+    },
+    "n-historial-r6-0": {
+      "x": 2350,
+      "y": 0,
+      "w": 380,
+      "text": "HISTORIAL\nAgrupado por día, del más nuevo al más viejo, siempre con las dos filas (Almuerzo, Cena). Un turno vacío dice «Sin registrar» con «Cargar». Fechas como «Domingo 29/11». «Ver más» trae 10 días más.\n\nBADGES\nDe sobras (marca), Dejó sobras (acento), Cheat meal (destructivo), Salteada y Fuera del catálogo (atenuados). Una fila puede tener más de uno.\n\nCARGAR COMIDA PASADA\nFecha (hasta 30 días atrás, Confirmado por Leandro), turno y qué comieron: Del catálogo (select), Otra cosa (texto + cheat) o Salteada. Turno ya cargado: 409 en banner con el mensaje de la API.",
+      "page": "historial"
+    },
+    "n-historial-r6-1": {
+      "x": 2350,
+      "y": 620,
+      "w": 380,
+      "text": "ACCIONES DE UNA COMIDA (actionSheet)\nCambiar lo que comieron, «Quedaron sobras» / «Ya no quedan sobras» (según el estado), Borrar. Cambiar abre la misma hoja con fecha y turno fijos.",
+      "page": "historial"
+    },
+    "t-historial-r7-c": {
+      "x": 0,
+      "y": 2168,
+      "text": "Borrar y vacío · claro",
+      "kind": "title1",
+      "maxW": 1330,
+      "page": "historial"
+    },
+    "t-historial-r7-o": {
+      "x": 0,
+      "y": 3372,
+      "text": "Borrar y vacío · oscuro",
+      "kind": "title1",
+      "maxW": 1330,
+      "page": "historial"
+    },
+    "n-historial-r7-0": {
+      "x": 1410,
+      "y": 2408,
+      "w": 380,
+      "text": "BORRAR UNA COMIDA\nconfirm(): «¿Borrar la cena del domingo 29/11?» / «Guiso de lentejas sale del historial y se puede volver a sugerir. Las sobras pendientes de esa comida también se borran.» Toast «Comida borrada». El turno queda «Sin registrar».",
+      "page": "historial"
+    },
+    "t-web-r8-c": {
+      "x": 0,
+      "y": -240,
+      "text": "Web · Hoy · claro",
+      "kind": "title1",
+      "maxW": 6000,
+      "page": "web"
+    },
+    "t-web-r8-o": {
+      "x": 0,
+      "y": 1100,
+      "text": "Web · Hoy · oscuro",
+      "kind": "title1",
+      "maxW": 6000,
+      "page": "web"
+    },
+    "n-web-r8-0": {
+      "x": 6080,
+      "y": 0,
+      "w": 380,
+      "text": "WEB\nMismas reglas y textos que mobile. Dos columnas: a la izquierda el turno (card principal + accesos), a la derecha sobras, el resumen de hoy y ayer. Las tabs Hoy / Catálogo / Historial son rutas (/meals, /meals/catalog, /meals/history).",
+      "page": "web"
+    },
+    "t-web-r9-c": {
+      "x": 0,
+      "y": 2440,
+      "text": "Web · cambiar, elegir, otra cosa y 409 · claro",
+      "kind": "title1",
+      "maxW": 6000,
+      "page": "web"
+    },
+    "t-web-r9-o": {
+      "x": 0,
+      "y": 3780,
+      "text": "Web · cambiar, elegir, otra cosa y 409 · oscuro",
+      "kind": "title1",
+      "maxW": 6000,
+      "page": "web"
+    },
+    "n-web-r9-0": {
+      "x": 6080,
+      "y": 2680,
+      "w": 380,
+      "text": "En web, «Cambiar» abre un Menu (no actionSheet) y elegir / otra cosa son modales. Borrar registro usa el mismo alertdialog que el historial.",
+      "page": "web"
+    },
+    "t-web-r10-c": {
+      "x": 0,
+      "y": 5120,
+      "text": "Web · catálogo · claro",
+      "kind": "title1",
+      "maxW": 6000,
+      "page": "web"
+    },
+    "t-web-r10-o": {
+      "x": 0,
+      "y": 6460,
+      "text": "Web · catálogo · oscuro",
+      "kind": "title1",
+      "maxW": 6000,
+      "page": "web"
+    },
+    "n-web-r10-0": {
+      "x": 6080,
+      "y": 5360,
+      "w": 380,
+      "text": "Catálogo en tabla: Plato, Turno, Esfuerzo, Última vez y menú ⋯ (Editar, Pausar, Borrar). «Agregar plato» y Ajustes en el header.",
+      "page": "web"
+    },
+    "t-web-r11-c": {
+      "x": 0,
+      "y": 7800,
+      "text": "Web · ajustes e historial · claro",
+      "kind": "title1",
+      "maxW": 6000,
+      "page": "web"
+    },
+    "t-web-r11-o": {
+      "x": 0,
+      "y": 9140,
+      "text": "Web · ajustes e historial · oscuro",
+      "kind": "title1",
+      "maxW": 6000,
+      "page": "web"
+    },
+    "t-web-r12-c": {
+      "x": 0,
+      "y": 10480,
+      "text": "Web · primer uso y estados · claro",
+      "kind": "title1",
+      "maxW": 4480,
+      "page": "web"
+    },
+    "t-web-r12-o": {
+      "x": 0,
+      "y": 11820,
+      "text": "Web · primer uso y estados · oscuro",
+      "kind": "title1",
+      "maxW": 4480,
+      "page": "web"
+    },
+    "t-estados-r13-c": {
+      "x": 0,
+      "y": -240,
+      "text": "Primer uso y carga · claro",
+      "kind": "title1",
+      "maxW": 2740,
+      "page": "estados"
+    },
+    "t-estados-r13-o": {
+      "x": 0,
+      "y": 964,
+      "text": "Primer uso y carga · oscuro",
+      "kind": "title1",
+      "maxW": 2740,
+      "page": "estados"
+    },
+    "n-estados-r13-0": {
+      "x": 2820,
+      "y": 0,
+      "w": 380,
+      "text": "PRIMER USO\nCatálogo vacío: EmptyState con «Elegir platos típicos» (hoja con 12 chips, multi-selección) o «Agregar uno a mano». Los típicos entran como «Los dos» y sin esfuerzo, en un solo POST (bulk). La lista de típicos vive en @omni/shared. «Comimos otra cosa» funciona igual sin catálogo.\n\nESTADOS\nLoadingState con skeleton, ErrorState con Reintentar (el error de SWR nunca se muestra como vacío) y server-wake como banner info arriba, con el texto de SERVER_WAKE_MESSAGE.",
+      "page": "estados"
+    },
+    "t-estados-r14-c": {
+      "x": 0,
+      "y": 2168,
+      "text": "Concurrencia y red · claro",
+      "kind": "title1",
+      "maxW": 860,
+      "page": "estados"
+    },
+    "t-estados-r14-o": {
+      "x": 0,
+      "y": 3372,
+      "text": "Concurrencia y red · oscuro",
+      "kind": "title1",
+      "maxW": 860,
+      "page": "estados"
+    },
+    "n-estados-r14-0": {
+      "x": 940,
+      "y": 2408,
+      "w": 380,
+      "text": "HOGAR COMPARTIDO: DOS PERSONAS A LA VEZ\nUna comida por hogar + fecha + turno (único en la base). Si Ana registró la cena mientras vos mirabas la sugerencia, el POST responde 409: banner destructivo con el mensaje de la API en negrita y la línea de ayuda, y la pantalla se revalida mostrando lo que cargó Ana. Hoy revalida al enfocar (como la lista de media).\n\nRED\nToast error «No pudimos registrar la cena» y la sugerencia queda en pantalla para reintentar.",
+      "page": "estados"
+    },
+    "t-nav-r15-c": {
+      "x": 0,
+      "y": -240,
+      "text": "Navegación e Inicio · claro",
+      "kind": "title1",
+      "maxW": 860,
+      "page": "nav"
+    },
+    "t-nav-r15-o": {
+      "x": 0,
+      "y": 964,
+      "text": "Navegación e Inicio · oscuro",
+      "kind": "title1",
+      "maxW": 860,
+      "page": "nav"
+    },
+    "n-nav-r15-0": {
+      "x": 940,
+      "y": 0,
+      "w": 380,
+      "text": "NAVEGACIÓN\nNueva entrada del registro: meals → label «Comidas», path /meals, después de Alacena en MAIN_NAV_ORDER. Mobile: no es tab, se abre desde «Más» como pantalla de stack con Volver (Confirmado por Leandro); el acceso diario rápido es el widget de Inicio. Hasta que el PR la habilite figura «Pronto» / «Próximamente».\n\nWIDGET DE INICIO\nMuestra el turno actual: sin elegir (con sobras si hay y botón Sugerime) o ya registrado (nombre del plato y qué falta). Usa los tokens del tema, como los demás widgets.",
+      "page": "nav"
+    },
+    "n-nav-r15-1": {
+      "x": 940,
+      "y": 620,
+      "w": 380,
+      "text": "FUERA DEL MVP (Confirmado por Leandro)\nPlanificar varios días, ingredientes conectados con Alacena (sugerir con lo que hay y mandar faltantes a la lista de compras), recetas, fotos y macros. Fase 2 natural: ingredientes ↔ Alacena.",
+      "page": "nav"
+    }
+  },
+  "designSystems": [
+    {
+      "title": "Omni · Design System",
+      "namespace": "omni",
+      "artifact": "https://claude.ai/artifact/LVyYp2tYiGaebDzsMpagj4",
+      "version": null,
+      "copiedAt": "2026-11-30T12:00:00Z"
+    }
+  ]
+}

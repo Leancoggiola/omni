@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Gimnasio · Nuevo plan (oscuro)</title>
+    <script src="../_shared/support.js"></script>
+    <link rel="stylesheet" href="../_shared/omni-theme.css" />
+    <link rel="stylesheet" href="./gym.css" />
+  </head>
+  <body>
+    <x-dc>
+      <helmet>
+        <style>
+          body {
+            margin: 0;
+          }
+        </style>
+      </helmet>
+      <div data-theme="{{tema}}" style="width: 100%; min-height: 980px">
+        <dc-import name="Pl-w-nuevo" tema="{{tema}}" hint-size="100%,980px"></dc-import>
+      </div>
+    </x-dc>
+    <script
+      type="text/x-dc"
+      data-dc-script
+      data-props='{"tema":{"editor":"enum","options":["light","dark"],"default":"dark"},"$preview":{"width":1440,"height":980}}'
+    >
+      class Component extends DCLogic {
+        renderVals() {
+          return { tema: this.props.tema ?? 'dark' };
+        }
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Amigos</title>
+<script src="../_shared/support.js"></script>
+<link rel="stylesheet" href="../_shared/omni-theme.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{color:inherit}
+a.om-btn--filled.om-link,a.om-btn--filled.om-link:hover{color:var(--on-primary-fill)}a.om-btn--outline.om-link,a.om-btn--outline.om-link:hover{color:var(--primary)}a.om-fab.om-link,a.om-fab.om-link:hover{color:var(--on-primary-fill)}
+.om-btn[disabled]{opacity:0.45;cursor:not-allowed}
+</style>
+</helmet>
+<div class="om-screen" data-theme="{{tema}}">
+  <div style="padding: 56px 20px 0; display: flex; flex-direction: column; gap: 16px">
+    <header class="om-header" style="align-items: center">
+      <a class="om-iconbtn om-iconbtn--glass" href="Main{{sfx}}.dc.html" aria-label="Volver"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M15 6l-6 6 6 6"></path></svg></a>
+      <div class="om-header__titles"><h1 class="om-display om-display-lg">Amigos</h1></div>
+    </header>
+    <form style="display: flex; flex-direction: column; gap: 12px">
+      <div class="om-field">
+        <label class="om-label" for="amigo">Nombre <span class="om-req">*</span></label>
+        <input class="om-input" id="amigo" placeholder="Nombre del amigo">
+      </div>
+      <div class="om-field">
+        <label class="om-label" for="alias">Alias <span class="om-req">*</span></label>
+        <input class="om-input" id="alias" placeholder="Ej: martin.rios">
+        <span class="om-caption">Entre 6 y 20 caracteres: letras, números, puntos y guiones.</span>
+      </div>
+      <button type="button" class="om-btn om-btn--filled om-btn--full" disabled>Agregar</button>
+    </form>
+    <section class="om-card" style="gap: 0; padding-top: 4px; padding-bottom: 4px">
+      <div class="om-listrow">
+        <span class="om-avatar om-avatar--terra">CA</span>
+        <div class="om-listrow__titles">
+          <span class="om-listrow__title">Camila</span>
+          <span class="om-listrow__sub" style="color: var(--accent)">Debe $ 12.500</span>
+        </div>
+        <a class="om-iconbtn" href="Amigos-editar{{sfx}}.dc.html" aria-label="Editar a Camila"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M4 20h4L19 9l-4-4L4 16z"></path></svg></a>
+      </div>
+      <div class="om-listrow">
+        <span class="om-avatar om-avatar--plum">JP</span>
+        <div class="om-listrow__titles">
+          <span class="om-listrow__title">Juan Pablo</span>
+          <span class="om-listrow__sub" style="color: var(--accent)">Debe $ 17.250</span>
+        </div>
+        <a class="om-iconbtn" href="Amigos-editar{{sfx}}.dc.html" aria-label="Editar a Juan Pablo"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M4 20h4L19 9l-4-4L4 16z"></path></svg></a>
+      </div>
+      <div class="om-listrow">
+        <span class="om-avatar om-avatar--sage">MA</span>
+        <div class="om-listrow__titles">
+          <span class="om-listrow__title">Martín</span>
+          <span class="om-listrow__sub" style="color: var(--success)">Le deben $ 750</span>
+        </div>
+        <a class="om-iconbtn" href="Amigos-editar{{sfx}}.dc.html" aria-label="Editar a Martín"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M4 20h4L19 9l-4-4L4 16z"></path></svg></a>
+      </div>
+      <div class="om-listrow">
+        <span class="om-avatar om-avatar--slate">NI</span>
+        <div class="om-listrow__titles">
+          <span class="om-listrow__title">Nico</span>
+          <span class="om-listrow__sub" style="color: var(--success)">Al día</span>
+        </div>
+        <a class="om-iconbtn" href="Amigos-editar{{sfx}}.dc.html" aria-label="Editar a Nico"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M4 20h4L19 9l-4-4L4 16z"></path></svg></a>
+      </div>
+      <div class="om-listrow">
+        <span class="om-avatar om-avatar--slate">SR</span>
+        <div class="om-listrow__titles">
+          <span class="om-listrow__title">Sofía</span>
+          <span class="om-listrow__sub" style="color: var(--success)">Le deben $ 24.000</span>
+        </div>
+        <a class="om-iconbtn" href="Amigos-editar{{sfx}}.dc.html" aria-label="Editar a Sofía"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M4 20h4L19 9l-4-4L4 16z"></path></svg></a>
+      </div>
+    </section>
+  </div>
+  <p class="om-caption" style="margin: 16px 24px 0">Los amigos viven solo en tu Omni: no necesitan cuenta para sumarse a una juntada.</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var tema = this.props.tema ?? 'light';
+    return { tema: tema, sfx: tema === 'dark' ? '-oscuro' : '' };
+  }
+}
+</script>
+</body>
+</html>

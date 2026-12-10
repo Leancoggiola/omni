@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Lista compartida web</title>
+<script src="../_shared/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 1400px; height: 1180px; box-sizing: border-box; padding: 40px; display: flex; gap: 40px; background: #E9E3DC; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif">
+<sc-for list="{{panels}}" as="p" hint-placeholder-count="2">
+<div style="flex: 1; min-width: 0; box-sizing: border-box; padding: 28px; border-radius: 16px; background: {{p.canvas}}; color: {{p.text}}; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<div style="font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: {{p.dim}}">{{p.name}}</div>
+<div style="font-size: 12px; color: {{p.dim}}">Se actualiza solo cada 20 s</div>
+</div>
+<h1 style="margin: 0; font-size: 26px; font-weight: 700">Películas y series</h1>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{p.items}}" as="it" hint-placeholder-count="3">
+<div style="display: flex; gap: 14px; padding: 12px; border-radius: 12px; background: {{p.card}}; border: 1px solid {{p.border}}">
+<div style="width: 56px; height: 84px; flex-shrink: 0; border-radius: 6px; background: {{p.poster}}; display: flex; align-items: center; justify-content: center">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{p.dim}}" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M8 5l-2 4M13 5l-2 4M18 5l-2 4"/></svg>
+</div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 8px">
+<div style="display: flex; justify-content: space-between; gap: 8px; align-items: flex-start">
+<div style="font-size: 15px; font-weight: 600">{{it.title}}</div>
+<div style="flex-shrink: 0; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: {{p.badge}}; color: {{p.onBadge}}">{{it.type}}</div>
+</div>
+<div role="group" aria-label="{{it.aria}}" style="display: flex; align-items: center; gap: 8px">
+<div style="width: 24px; height: 24px; border-radius: 12px; background: {{it.avBg}}; color: {{it.avFg}}; font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{it.initials}}</div>
+<div style="font-size: 12px; color: {{p.dim}}">{{it.author}}</div>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: center">
+<div style="width: 170px; box-sizing: border-box; padding: 6px 10px; border-radius: 8px; border: 1px solid {{p.border}}; font-size: 13px; display: flex; justify-content: space-between"><span>{{it.status}}</span><span style="color: {{p.dim}}">&#9662;</span></div>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{p.danger}}" stroke-width="1.7" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>
+</div>
+</div>
+</div>
+</sc-for>
+</div>
+<div style="font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: {{p.dim}}; margin-top: 8px">Estados</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+<div style="padding: 20px 12px; border-radius: 12px; background: {{p.card}}; border: 1px solid {{p.border}}; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center">
+<div style="width: 28px; height: 28px; border-radius: 14px; border: 3px solid {{p.border}}; border-top-color: {{p.badge}}"></div>
+<div style="font-size: 13px; color: {{p.dim}}">Cargando tu lista</div>
+</div>
+<div style="padding: 20px 12px; border-radius: 12px; background: {{p.card}}; border: 1px solid {{p.border}}; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
+<div style="font-size: 14px; font-weight: 600">Tu lista está vacía</div>
+<div style="font-size: 12px; color: {{p.dim}}">Cuando alguno de los dos agregue algo, aparece acá.</div>
+<div style="margin-top: 4px; padding: 6px 12px; border-radius: 8px; background: {{p.wash}}; color: {{p.washText}}; font-size: 13px; font-weight: 600">+ Agregar</div>
+</div>
+<div style="padding: 20px 12px; border-radius: 12px; background: {{p.card}}; border: 1px solid {{p.border}}; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
+<div style="font-size: 14px; font-weight: 600">No se pudo cargar tu lista</div>
+<div style="font-size: 12px; color: {{p.dim}}">Revisá tu conexión e intentá de nuevo.</div>
+<div style="margin-top: 4px; padding: 6px 12px; border-radius: 8px; border: 1px solid {{p.border}}; font-size: 13px; font-weight: 600">Reintentar</div>
+</div>
+</div>
+</div>
+</sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1400,"height":1180}}'>
+class Component extends DCLogic {
+renderVals() {
+const mk = (dark) => {
+const t = dark
+? { name: 'Oscuro', canvas: '#141313', card: '#211E1C', border: '#3B3B3B', text: '#EDE8E3', dim: '#B3B3B3', poster: '#2C2826', badge: '#D29A76', onBadge: '#141313', danger: '#E58A7B', wash: '#3A2A20', washText: '#E4BC9E', self: ['#3A2A20', '#E4BC9E'], member: ['#223840', '#9CC3D2'] }
+: { name: 'Claro', canvas: '#F4F0EB', card: '#FFFDFB', border: '#E3DAD0', text: '#232323', dim: '#606060', poster: '#EDE5DC', badge: '#7A4530', onBadge: '#FFFFFF', danger: '#B3372B', wash: '#F2DAC7', washText: '#7A4530', self: ['#F2DAC7', '#7A4530'], member: ['#D9E6EB', '#244B5A'] };
+const row = (title, type, kind, author, initials, status) => ({
+title, type, status, author, initials,
+aria: 'Agregado por ' + author,
+avBg: kind === 'deleted' ? (dark ? '#3B3B3B' : '#E0E0E0') : t[kind][0],
+avFg: kind === 'deleted' ? (dark ? '#DDDDDD' : '#4D4D4D') : t[kind][1]
+});
+t.items = [
+row('Proyecto Hail Mary', 'Película', 'self', 'Vos', 'LE', 'Pendiente'),
+row('Severance', 'Serie', 'member', 'Ana', 'AN', 'Viendo'),
+row('Past Lives', 'Película', 'deleted', 'Cuenta eliminada', '?', 'Vista')
+];
+return t;
+};
+return { panels: [mk(false), mk(true)] };
+}
+}
+</script>
+</body>
+</html>
