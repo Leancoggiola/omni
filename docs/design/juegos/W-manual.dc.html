@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Juegos · Web · Cargar a mano</title>
+    <script src="../_shared/support.js"></script>
+    <link rel="stylesheet" href="../_shared/omni-theme.css" />
+    <link rel="stylesheet" href="./juegos.css" />
+  </head>
+  <body>
+    <x-dc>
+      <helmet>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap" />
+        <style>
+          body {
+            margin: 0;
+          }
+          a {
+            color: inherit;
+          }
+          a:hover {
+            color: inherit;
+          }
+          a.om-btn--filled.om-link,
+          a.om-btn--filled.om-link:hover {
+            color: var(--on-primary-fill);
+          }
+          a.om-btn--light.om-link,
+          a.om-btn--light.om-link:hover {
+            color: var(--on-primary-surface);
+          }
+          a.om-btn--outline.om-link,
+          a.om-btn--outline.om-link:hover,
+          a.om-btn--subtle.om-link,
+          a.om-btn--subtle.om-link:hover {
+            color: var(--primary);
+          }
+          a.om-btn--destructive.om-btn--filled.om-link,
+          a.om-btn--destructive.om-btn--filled.om-link:hover {
+            color: var(--on-destructive-fill);
+          }
+          a.om-btn--destructive.om-btn--outline.om-link,
+          a.om-btn--destructive.om-btn--outline.om-link:hover {
+            color: var(--destructive);
+          }
+          a.om-fab.om-link,
+          a.om-fab.om-link:hover {
+            color: var(--on-primary-fill);
+          }
+          a.om-iconbtn--light.om-link,
+          a.om-iconbtn--light.om-link:hover {
+            color: var(--on-primary-surface);
+          }
+          a.om-iconbtn--filled.om-link,
+          a.om-iconbtn--filled.om-link:hover {
+            color: var(--on-primary-fill);
+          }
+          a.om-tab.om-link {
+            color: var(--text-muted);
+          }
+          a.om-tab[aria-current="page"].om-link {
+            color: var(--on-primary-surface);
+          }
+          a.ju-action--danger,
+          a.ju-action--danger:hover {
+            color: var(--destructive);
+          }
+          a.om-navitem--soon.om-link {
+            color: var(--text-muted);
+          }
+          a.om-navitem[aria-current="page"].om-link {
+            color: var(--on-primary-surface);
+          }
+        </style>
+      </helmet>
+<div class="om-page" data-theme="{{tema}}" style="position: relative; display: flex; flex-wrap: wrap; gap: 24px; padding: 16px">
+<aside class="om-navbar" aria-label="Módulos" style="flex: 1 1 240px; max-width: 304px; width: auto; align-self: flex-start">
+<div style="display: flex; align-items: center; gap: 12px; padding: 0 8px 16px; border-bottom: 1px solid var(--hairline); margin-bottom: 8px"><img src="../_shared/logo.png" alt="" width="44" height="44" style="border-radius: 50%" /><div style="display: flex; flex-direction: column"><span class="om-display om-display-md">Omni</span><span class="om-caption">Hub personal</span></div></div>
+<nav aria-label="Principal" style="display: flex; flex-direction: column; gap: 4px"><a class="om-navitem om-link" href="#"><span class="om-navitem__icon"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"></path></svg></span><span style="flex: 1">Inicio</span></a><a class="om-navitem om-link" href="#"><span class="om-navitem__icon"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM10 9l5 3-5 3z"></path></svg></span><span style="flex: 1">Películas</span></a><a class="om-navitem om-link" href="#"><span class="om-navitem__icon"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9v6M8 7v10M16 7v10M20 9v6M8 12h8"></path></svg></span><span style="flex: 1">Gimnasio</span></a><a class="om-navitem om-link om-navitem--soon" href="#" aria-disabled="true"><span class="om-navitem__icon"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16v12H4zM4 10h16M8 15h3"></path></svg></span><span style="flex: 1">Gastos</span><span class="om-badge om-badge--dimmed">Pronto</span></a><a class="om-navitem om-link om-navitem--soon" href="#" aria-disabled="true"><span class="om-navitem__icon"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18v11H3zM8 20h8M12 16v4"></path></svg></span><span style="flex: 1">PC Control</span><span class="om-badge om-badge--dimmed">Pronto</span></a><a class="om-navitem om-link" href="#"><span class="om-navitem__icon"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16v13H4zM8 7V4h8v3"></path></svg></span><span style="flex: 1">Alacena</span></a><a class="om-navitem om-link om-navitem--soon" href="#" aria-disabled="true"><span class="om-navitem__icon"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3v7a2 2 0 0 0 4 0V3M8 10v11M17 21V3c-2.2 1-3.5 3.6-3.5 7.5 0 1.6.9 2.5 2.5 2.5h1"></path></svg></span><span style="flex: 1">Comidas</span><span class="om-badge om-badge--dimmed">Pronto</span></a><a class="om-navitem om-link" href="W-main{{sfx}}.dc.html" aria-current="page"><span class="om-navitem__icon"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6h10a5 5 0 0 1 5 5v2a4 4 0 0 1-7.2 2.4L14 14h-4l-.8 1.4A4 4 0 0 1 2 13v-2a5 5 0 0 1 5-5zM6 10v4M4 12h4M15 11h.01M18 13h.01"></path></svg></span><span style="flex: 1">Juegos</span></a><a class="om-navitem om-link" href="#"><span class="om-navitem__icon"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 19c.6-3 3-4.5 6-4.5s5.4 1.5 6 4.5M15 15c2.6-.4 5 .8 5.6 3.5"></path></svg></span><span style="flex: 1">Dividir gastos</span></a><a class="om-navitem om-link" href="#"><span class="om-navitem__icon"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1-4 4-6 8-6s7 2 8 6"></path></svg></span><span style="flex: 1">Perfil</span></a><span class="om-overline" style="padding: 12px 8px 4px">Admin</span><a class="om-navitem om-link" href="#"><span class="om-navitem__icon"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"></path></svg></span><span style="flex: 1">Administración</span></a></nav>
+<div style="margin-top: 12px; padding: 12px; border-radius: var(--radius-lg); background: var(--surface); border: 1px solid var(--hairline); display: flex; align-items: center; gap: 12px"><span class="om-avatar">AG</span><div style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-size: 14px; line-height: 20px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Ana Gómez</span><span class="om-caption" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">ana@ejemplo.com</span></div><button type="button" class="om-iconbtn" aria-label="Cambiar tema"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"></path></svg></button><button type="button" class="om-iconbtn" aria-label="Cerrar sesión"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"></path></svg></button></div>
+</aside>
+<main style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 24px; padding: 16px 8px 32px 0">
+<header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px"><div style="display: flex; align-items: center; gap: 16px; min-width: 0"><span class="om-iconbtn om-iconbtn--light" aria-hidden="true" style="width: 56px; height: 56px; border-radius: var(--radius-lg); cursor: default"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="26" height="26"><path d="M7 6h10a5 5 0 0 1 5 5v2a4 4 0 0 1-7.2 2.4L14 14h-4l-.8 1.4A4 4 0 0 1 2 13v-2a5 5 0 0 1 5-5zM6 10v4M4 12h4M15 11h.01M18 13h.01"></path></svg></span><div class="om-header__titles"><h1 class="om-display om-display-xl">Mis <em>juegos</em></h1><span class="om-header__sub">Lo que jugás, lo que tenés pendiente y las horas de cada uno</span></div></div><a class="om-btn om-btn--filled om-link" href="W-agregar{{sfx}}.dc.html"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" style="stroke-width: 2.4"><path d="M12 5v14M5 12h14"></path></svg>Agregar juego</a></header><div class="ju-wstats"><div class="om-card ju-wstat" role="group" aria-label="3 Jugando"><span class="ju-wstat__n">3</span><span class="ju-wstat__l">Jugando</span></div><div class="om-card ju-wstat" role="group" aria-label="2 Pendientes"><span class="ju-wstat__n">2</span><span class="ju-wstat__l">Pendientes</span></div><div class="om-card ju-wstat" role="group" aria-label="2 Terminados"><span class="ju-wstat__n">2</span><span class="ju-wstat__l">Terminados</span></div><div class="om-card ju-wstat" role="group" aria-label="253 h Horas totales"><span class="ju-wstat__n">253 h</span><span class="ju-wstat__l">Horas totales</span></div></div><div class="om-card ju-wtoolbar"><div class="om-input-wrap" style="flex: 1 1 240px"><svg class="om-icon om-input-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M11 17a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM20 20l-4.5-4.5"></path></svg><label class="om-sr" for="w-q">Buscar en tu biblioteca</label><input class="om-input om-input--icon" id="w-q" type="search" placeholder="Buscar..." /></div><div class="ju-wselect" style="flex: 0 1 180px"><label class="om-sr" for="w-plat">Plataforma</label><select class="om-input" id="w-plat"><option>Todas</option><option>PC</option><option>PlayStation</option><option>Xbox</option><option>Switch</option><option>Móvil</option><option>Otra</option></select><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path d="m6 9 6 6 6-6"></path></svg></div><div class="om-segmented ju-wseg ju-seg" role="radiogroup" aria-label="Estado" style="flex: 1 1 520px"><button type="button" role="radio" aria-checked="true">Todos</button><button type="button" role="radio" aria-checked="false">Jugando</button><button type="button" role="radio" aria-checked="false">Pendiente</button><button type="button" role="radio" aria-checked="false">Terminado</button></div></div><div class="ju-wgrid"><article class="om-card om-card--solid ju-gcard" aria-label="Celeste"><div class="ju-gcover ju-c-brand"><a class="om-iconbtn om-link" href="W-borrar{{sfx}}.dc.html" aria-label="Eliminar Celeste"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg></a></div><div class="ju-gbody"><a class="ju-title om-link" href="W-detalle{{sfx}}.dc.html">Celeste</a><div class="ju-gmeta"><span class="ju-plat">Switch</span><span class="ju-hours">Sin horas</span></div><div class="ju-status"><label class="om-sr" for="st-Celeste">Estado de Celeste</label><select id="st-Celeste" class="ju-st-backlog"><option selected>Pendiente</option><option>Jugando</option><option>Terminado</option></select><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></div></div></article><article class="om-card om-card--solid ju-gcard" aria-label="Disco Elysium"><div class="ju-gcover ju-c-dusk"><a class="om-iconbtn om-link" href="W-borrar{{sfx}}.dc.html" aria-label="Eliminar Disco Elysium"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg></a></div><div class="ju-gbody"><a class="ju-title om-link" href="W-detalle{{sfx}}.dc.html">Disco Elysium</a><div class="ju-gmeta"><span class="ju-plat">PC</span><span class="ju-hours">9 h</span></div><div class="ju-status"><label class="om-sr" for="st-DiscoElysium">Estado de Disco Elysium</label><select id="st-DiscoElysium" class="ju-st-playing"><option>Pendiente</option><option selected>Jugando</option><option>Terminado</option></select><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></div></div></article><article class="om-card om-card--solid ju-gcard" aria-label="Elden Ring"><div class="ju-gcover ju-c-ember"><a class="om-iconbtn om-link" href="W-borrar{{sfx}}.dc.html" aria-label="Eliminar Elden Ring"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg></a></div><div class="ju-gbody"><a class="ju-title om-link" href="W-detalle{{sfx}}.dc.html">Elden Ring</a><div class="ju-gmeta"><span class="ju-plat">PlayStation</span><span class="ju-hours">64 h</span></div><div class="ju-status"><label class="om-sr" for="st-EldenRing">Estado de Elden Ring</label><select id="st-EldenRing" class="ju-st-playing"><option>Pendiente</option><option selected>Jugando</option><option>Terminado</option></select><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></div></div></article><article class="om-card om-card--solid ju-gcard" aria-label="Hades"><div class="ju-gcover ju-c-terra"><a class="om-iconbtn om-link" href="W-borrar{{sfx}}.dc.html" aria-label="Eliminar Hades"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg></a></div><div class="ju-gbody"><a class="ju-title om-link" href="W-detalle{{sfx}}.dc.html">Hades</a><div class="ju-gmeta"><span class="ju-plat">PC</span><span class="ju-hours">42 h</span></div><div class="ju-status"><label class="om-sr" for="st-Hades">Estado de Hades</label><select id="st-Hades" class="ju-st-done"><option>Pendiente</option><option>Jugando</option><option selected>Terminado</option></select><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></div></div></article><article class="om-card om-card--solid ju-gcard" aria-label="Hollow Knight"><div class="ju-gcover ju-c-deep"><a class="om-iconbtn om-link" href="W-borrar{{sfx}}.dc.html" aria-label="Eliminar Hollow Knight"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg></a></div><div class="ju-gbody"><a class="ju-title om-link" href="W-detalle{{sfx}}.dc.html">Hollow Knight</a><div class="ju-gmeta"><span class="ju-plat">Switch</span><span class="ju-hours">18 h</span></div><div class="ju-status"><label class="om-sr" for="st-HollowKnight">Estado de Hollow Knight</label><select id="st-HollowKnight" class="ju-st-playing"><option>Pendiente</option><option selected>Jugando</option><option>Terminado</option></select><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></div></div></article><article class="om-card om-card--solid ju-gcard" aria-label="Outer Wilds"><div class="ju-gcover ju-c-sage"><a class="om-iconbtn om-link" href="W-borrar{{sfx}}.dc.html" aria-label="Eliminar Outer Wilds"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg></a></div><div class="ju-gbody"><a class="ju-title om-link" href="W-detalle{{sfx}}.dc.html">Outer Wilds</a><div class="ju-gmeta"><span class="ju-plat">Xbox</span><span class="ju-hours">Sin horas</span></div><div class="ju-status"><label class="om-sr" for="st-OuterWilds">Estado de Outer Wilds</label><select id="st-OuterWilds" class="ju-st-backlog"><option selected>Pendiente</option><option>Jugando</option><option>Terminado</option></select><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></div></div></article><article class="om-card om-card--solid ju-gcard" aria-label="Stardew Valley"><div class="ju-gcover ju-c-sage"><a class="om-iconbtn om-link" href="W-borrar{{sfx}}.dc.html" aria-label="Eliminar Stardew Valley"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg></a></div><div class="ju-gbody"><a class="ju-title om-link" href="W-detalle{{sfx}}.dc.html">Stardew Valley</a><div class="ju-gmeta"><span class="ju-plat">PC</span><span class="ju-hours">120 h</span></div><div class="ju-status"><label class="om-sr" for="st-StardewValley">Estado de Stardew Valley</label><select id="st-StardewValley" class="ju-st-done"><option>Pendiente</option><option>Jugando</option><option selected>Terminado</option></select><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></div></div></article></div>
+</main>
+<div style="position: absolute; inset: 0; background: var(--overlay); display: flex; align-items: flex-start; justify-content: center; padding: 96px 16px 16px"><section class="ju-modal" role="dialog" aria-modal="true" aria-labelledby="wm-t"><div class="ju-sheethead"><div style="min-width: 0"><h2 class="om-display om-display-md" id="wm-t">Cargar a mano</h2><span class="om-caption">Para juegos que no están en el catálogo</span></div></div><div class="om-field"><div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px"><label class="om-label" for="wm-n">Título <span class="om-req" aria-hidden="true">*</span></label><span class="ju-count">23/120</span></div><input class="om-input" id="wm-n" type="text" maxlength="120" value="Mi juego de la game jam" placeholder="" /></div><div class="om-grid-2" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px"><div class="om-field"><label class="om-label" for="wm-p">Plataforma <span class="om-req" aria-hidden="true">*</span></label><div class="ju-select"><select class="om-input" id="wm-p"><option selected>PC</option><option>PlayStation</option><option>Xbox</option><option>Switch</option><option>Móvil</option><option>Otra</option></select><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path d="m6 9 6 6 6-6"></path></svg></div></div><div class="om-field"><label class="om-label" for="wm-h">Horas jugadas</label><input class="om-input" id="wm-h" type="text" value="" placeholder="0" /><span class="om-desc">Opcional</span></div></div><div class="om-field"><span class="om-label" id="seg-l">Estado</span><div class="om-segmented ju-seg" role="radiogroup" aria-labelledby="seg-l"><button type="button" role="radio" aria-checked="true">Pendiente</button><button type="button" role="radio" aria-checked="false">Jugando</button><button type="button" role="radio" aria-checked="false">Terminado</button></div></div><div class="ju-modal__foot"><a class="om-btn om-btn--subtle om-link" href="W-agregar{{sfx}}.dc.html">Volver a buscar</a><span style="flex: 1"></span><a class="om-btn om-btn--outline om-link" href="W-main{{sfx}}.dc.html">Cancelar</a><a class="om-btn om-btn--filled om-link" href="W-main{{sfx}}.dc.html">Agregar</a></div></section></div>
+</div>
+    </x-dc>
+    <script
+      type="text/x-dc"
+      data-dc-script
+      data-props='{"tema":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":1220}}'
+    >
+      class Component extends DCLogic {
+        renderVals() {
+          var tema = this.props.tema ?? 'light';
+          return { tema: tema, sfx: tema === 'dark' ? '-oscuro' : '' };
+        }
+      }
+    </script>
+  </body>
+</html>

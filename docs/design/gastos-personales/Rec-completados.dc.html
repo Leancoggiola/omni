@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Gastos · Completados</title>
+    <script src="../_shared/support.js"></script>
+    <link rel="stylesheet" href="../_shared/omni-theme.css" />
+    <link rel="stylesheet" href="./gastos.css" />
+  </head>
+  <body>
+    <x-dc>
+      <helmet>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap" />
+        <style>
+          body {
+            margin: 0;
+          }
+          a {
+            color: inherit;
+          }
+          a:hover {
+            color: inherit;
+          }
+          a.om-btn--filled.om-link,
+          a.om-btn--filled.om-link:hover {
+            color: var(--on-primary-fill);
+          }
+          a.om-btn--light.om-link,
+          a.om-btn--light.om-link:hover {
+            color: var(--on-primary-surface);
+          }
+          a.om-btn--outline.om-link,
+          a.om-btn--outline.om-link:hover,
+          a.om-btn--subtle.om-link,
+          a.om-btn--subtle.om-link:hover {
+            color: var(--primary);
+          }
+          a.om-btn--destructive.om-btn--filled.om-link,
+          a.om-btn--destructive.om-btn--filled.om-link:hover {
+            color: var(--on-destructive-fill);
+          }
+          a.om-btn--destructive.om-btn--outline.om-link,
+          a.om-btn--destructive.om-btn--outline.om-link:hover {
+            color: var(--destructive);
+          }
+          a.om-fab.om-link,
+          a.om-fab.om-link:hover {
+            color: var(--on-primary-fill);
+          }
+          a.om-iconbtn--light.om-link,
+          a.om-iconbtn--light.om-link:hover {
+            color: var(--on-primary-surface);
+          }
+          a.om-iconbtn--filled.om-link,
+          a.om-iconbtn--filled.om-link:hover {
+            color: var(--on-primary-fill);
+          }
+          a.om-tab.om-link {
+            color: var(--text-muted);
+          }
+          a.om-tab[aria-current="page"].om-link {
+            color: var(--on-primary-surface);
+          }
+          a.gp-action--danger,
+          a.gp-action--danger:hover {
+            color: var(--destructive);
+          }
+          a.om-navitem--soon.om-link {
+            color: var(--text-muted);
+          }
+          a.om-navitem[aria-current="page"].om-link {
+            color: var(--on-primary-surface);
+          }
+        </style>
+      </helmet>
+      <div class="om-screen" data-theme="{{tema}}">
+<div class="gp-stack">
+<header class="om-header" style="align-items: center">
+  <a class="om-iconbtn om-iconbtn--glass om-link" href="Mas{{sfx}}.dc.html" aria-label="Volver"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"></path></svg></a>
+  <div class="om-header__titles"><h1 class="om-display om-display-md">Tus <em>gastos</em></h1><span class="om-header__sub">Jueves 10/12</span></div>
+</header>
+<nav class="om-segmented gp-tabsbar" aria-label="Secciones de Gastos"><a class="om-link" href="Main{{sfx}}.dc.html" style="flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; height: 40px; border-radius: var(--radius-full); font-size: 14px; font-weight: 600; text-decoration: none; color: var(--text-muted)">Gastos</a><a class="om-link" href="Recordatorios{{sfx}}.dc.html" style="flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; height: 40px; border-radius: var(--radius-full); font-size: 14px; font-weight: 700; text-decoration: none; background: var(--primary-surface); color: var(--on-primary-surface)" aria-current="page">Recordatorios <span class="om-badge om-badge--destructive" aria-label="1 vencido">1</span></a></nav>
+
+<div class="om-segmented" role="tablist" aria-label="Estado de los recordatorios"><a class="om-link" href="Recordatorios{{sfx}}.dc.html" role="tab" aria-selected="false" style="flex: 1; display: flex; align-items: center; justify-content: center; height: 36px; border-radius: var(--radius-full); font-size: 14px; font-weight: 600; text-decoration: none; color: var(--text-muted)">Pendientes · 4</a><a class="om-link" href="Rec-completados{{sfx}}.dc.html" role="tab" aria-selected="true" style="flex: 1; display: flex; align-items: center; justify-content: center; height: 36px; border-radius: var(--radius-full); font-size: 14px; font-weight: 700; text-decoration: none; background: var(--surface); color: var(--text); box-shadow: var(--shadow-card)">Completados</a></div><div class="gp-list" style="gap: 8px"><div class="om-card om-card--solid gp-row"><span class="gp-tile" aria-hidden="true"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></span><a class="gp-body om-link" href="Rec-acciones-completado{{sfx}}.dc.html" aria-label="Opciones de Arreglo del lavarropas"><span class="gp-name">Arreglo del lavarropas</span><span class="gp-meta">28/11 · Una vez · Media</span></a><span class="gp-due gp-due--done">Pagado el 28/11</span></div><div class="om-card om-card--solid gp-row"><span class="gp-tile" aria-hidden="true"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></span><a class="gp-body om-link" href="Rec-acciones-completado{{sfx}}.dc.html" aria-label="Opciones de Inscripción al club"><span class="gp-name">Inscripción al club</span><span class="gp-meta">03/11 · Una vez · Baja</span></a><span class="gp-due gp-due--done">Pagado el 03/11</span></div></div>
+</div>
+<div class="om-fabdock" style="bottom: 32px"><a class="om-fab om-link" href="Rec-nuevo{{sfx}}.dc.html"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" style="stroke-width: 2.4"><path d="M12 5v14M5 12h14"></path></svg>Nuevo recordatorio</a></div>
+      </div>
+    </x-dc>
+    <script
+      type="text/x-dc"
+      data-dc-script
+      data-props='{"tema":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":844}}'
+    >
+      class Component extends DCLogic {
+        renderVals() {
+          var tema = this.props.tema ?? 'light';
+          return { tema: tema, sfx: tema === 'dark' ? '-oscuro' : '' };
+        }
+      }
+    </script>
+  </body>
+</html>

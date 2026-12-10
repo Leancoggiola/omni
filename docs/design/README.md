@@ -17,6 +17,8 @@ Cada carpeta tiene un `README.md` con las páginas del canvas, los boards (claro
 | [Notificaciones](notificaciones/README.md) | 36 | [abrir](https://claude.ai/artifact/WxgizhroKXxkmXChSjYu6s) |
 | [Perfil y Más](perfil/README.md) | 26 | [abrir](https://claude.ai/artifact/LSMeWq5zY9s2ZFVygsjkDJ) |
 | [Administración](administracion/README.md) | 34 | [abrir](https://claude.ai/artifact/AdS96mycgHCPfo2cRTFji6) |
+| [Gastos personales](gastos-personales/README.md) | 88 | [abrir](https://claude.ai/artifact/CouSjiCbe2s2vwLM6fciPa) |
+| [Juegos](juegos/README.md) | 58 | [abrir](https://claude.ai/artifact/LuYLSkcxiQJwgh7wsXDtEj) |
 
 ## Compartido
 

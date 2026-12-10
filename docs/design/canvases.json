@@ -129,6 +129,24 @@
         "536ccbac438bef4e823eed8330c8c022": "../_shared/omni-theme.css",
         "f1798651cd0ad697c0e47a2522d81f4a": "../_shared/logo.png"
       }
+    },
+    {
+      "folder": "gastos-personales",
+      "title": "Omni · Gastos personales",
+      "slug": "5fa10eeb-42e5-4305-88f3-0952be109059",
+      "url": "https://claude.ai/artifact/CouSjiCbe2s2vwLM6fciPa",
+      "version": "1796907576-f5fb",
+      "moduleCss": "gastos.css",
+      "assets": {}
+    },
+    {
+      "folder": "juegos",
+      "title": "Omni · Juegos",
+      "slug": "a1339f21-baed-452a-88fb-24ca52267ac8",
+      "url": "https://claude.ai/artifact/LuYLSkcxiQJwgh7wsXDtEj",
+      "version": "1796907651-3218",
+      "moduleCss": "juegos.css",
+      "assets": {}
     }
   ]
 }
