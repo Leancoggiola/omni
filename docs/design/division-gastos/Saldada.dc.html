@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Juntada saldada</title>
+    <script src="../_shared/support.js"></script>
+    <link rel="stylesheet" href="../_shared/omni-theme.css" />
+  </head>
+  <body>
+    <x-dc>
+      <helmet>
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap"
+        />
+        <style>
+          body {
+            margin: 0;
+          }
+          a {
+            color: inherit;
+          }
+          a:hover {
+            color: inherit;
+          }
+        </style>
+      </helmet>
+      <div class="om-screen" data-theme="{{tema}}">
+        <div
+          style="
+            padding: 56px 20px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+          "
+        >
+          <header class="om-header" style="align-items: center">
+            <a
+              class="om-iconbtn om-iconbtn--glass"
+              href="Main{{sfx}}.dc.html"
+              aria-label="Volver"
+              ><svg
+                class="om-icon"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                width="20"
+                height="20"
+              >
+                <path d="M15 6l-6 6 6 6"></path></svg
+            ></a>
+            <div class="om-header__titles">
+              <h1 class="om-display om-display-md">Asado del sábado</h1>
+              <span class="om-caption">4 personas · $ 96.000</span>
+            </div>
+            <span class="om-badge om-badge--md om-badge--success">Saldada</span>
+            <a class="om-iconbtn om-iconbtn--glass" href="Est-menu{{sfx}}.dc.html" aria-label="Opciones de la juntada"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><circle cx="5" cy="12" r="1.2"></circle><circle cx="12" cy="12" r="1.2"></circle><circle cx="19" cy="12" r="1.2"></circle></svg></a>
+          </header>
+
+          <div class="om-feed" style="gap: 8px">
+            <span class="om-feed__day">Sábado 18</span>
+            <sc-for list="{{feed}}" as="f" hint-placeholder-count="3">
+              <div class="om-feed__item">
+                <span class="{{f.avatar}}">{{f.ini}}</span>
+                <div class="om-bubble" style="padding: 8px 16px">
+                  <div
+                    class="om-bubble__main"
+                    style="font-size: 14px; line-height: 20px"
+                  >
+                    <span
+                      ><b class="om-bubble__who">{{f.who}}</b> ·
+                      {{f.what}}</span
+                    ><span class="om-amount">{{f.amount}}</span>
+                  </div>
+                  <sc-if
+                    value="{{f.partial}}"
+                    hint-placeholder-val="{{ false }}"
+                  >
+                    <span class="om-caption">{{f.between}}</span>
+                  </sc-if>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+
+        <div class="om-dock">
+          <section
+            class="om-sheet"
+            aria-label="Juntada cerrada"
+            style="align-items: center; text-align: center; padding-top: 20px"
+          >
+            <span
+              style="
+                width: 56px;
+                height: 56px;
+                border-radius: 50%;
+                background: var(--success-surface);
+                color: var(--success);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+              "
+              ><svg
+                class="om-icon"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                width="28"
+                height="28"
+              >
+                <path d="M5 12.5 10 17l9-10"></path></svg
+            ></span>
+            <h2 class="om-display om-display-md">Todo saldado</h2>
+            <p
+              class="om-caption"
+              style="margin: -8px 0 0; font-size: 14px; line-height: 20px"
+            >
+              No queda nada pendiente.
+            </p>
+            <div style="display: flex; gap: 8px; width: 100%">
+              <button class="om-btn om-btn--outline" style="flex: 1">
+                Reabrir
+              </button>
+              <button class="om-btn om-btn--filled" style="flex: 1">
+                <svg
+                  class="om-icon"
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  width="18"
+                  height="18"
+                >
+                  <path d="M12 3v12M7 8l5-5 5 5"></path>
+                  <path d="M5 14v6h14v-6"></path></svg
+                >Compartir
+              </button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </x-dc>
+    <script
+      type="text/x-dc"
+      data-dc-script
+      data-props='{"tema":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":844}}'
+    >
+      class Component extends DCLogic {
+        renderVals() {
+          var tema = this.props.tema ?? 'light';
+          return {
+            tema: tema,
+            sfx: tema === 'dark' ? '-oscuro' : '',
+            feed: [
+              { ini: 'AG', avatar: 'om-avatar om-avatar--xs', who: 'Ana', what: 'Carne y achuras', amount: '$ 60.000', partial: false, between: '' },
+              { ini: 'SR', avatar: 'om-avatar om-avatar--xs om-avatar--slate', who: 'Sofía', what: 'Carbón y hielo', amount: '$ 9.000', partial: false, between: '' },
+              { ini: 'MA', avatar: 'om-avatar om-avatar--xs om-avatar--sage', who: 'Martín', what: 'Bebidas', amount: '$ 27.000', partial: true, between: 'Entre vos, Martín y Sofía' }
+            ]
+          };
+        }
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Propuesta · Escanear código de barras</title>
+    <script src="../_shared/support.js"></script>
+    <link rel="stylesheet" href="../_shared/omni-theme.css" />
+    <link rel="stylesheet" href="./alacena.css" />
+  </head>
+  <body>
+    <x-dc>
+      <helmet>
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap"
+        />
+        <style>
+          body {
+            margin: 0;
+          }
+          a {
+            color: inherit;
+          }
+          a:hover {
+            color: inherit;
+          }
+a.om-btn--filled.om-link,a.om-btn--filled.om-link:hover{color:var(--on-primary-fill)}a.om-btn--light.om-link,a.om-btn--light.om-link:hover{color:var(--on-primary-surface)}a.om-btn--outline.om-link,a.om-btn--outline.om-link:hover,a.om-btn--subtle.om-link,a.om-btn--subtle.om-link:hover{color:var(--primary)}a.om-btn--destructive.om-btn--filled.om-link,a.om-btn--destructive.om-btn--filled.om-link:hover{color:var(--on-destructive-fill)}a.om-btn--destructive.om-btn--outline.om-link,a.om-btn--destructive.om-btn--outline.om-link:hover{color:var(--destructive)}a.om-btn--success.om-btn--filled.om-link,a.om-btn--success.om-btn--filled.om-link:hover{color:var(--on-success-fill)}a.om-fab.om-link,a.om-fab.om-link:hover{color:var(--on-primary-fill)}a.om-iconbtn--light.om-link,a.om-iconbtn--light.om-link:hover{color:var(--on-primary-surface)}
+
+        </style>
+      </helmet>
+      <div class="om-screen" data-theme="{{tema}}">
+        <div style="position: absolute; inset: 0" aria-hidden="true">
+          <dc-import
+            name="Main"
+            tema="{{tema}}"
+            hint-size="390px,844px"
+          ></dc-import>
+        </div>
+        <div class="om-scrim"></div>
+        <section
+          class="om-sheet al-sheet"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="es-title"
+          style="gap: 16px"
+        >
+          <span class="om-sheet__grabber" aria-hidden="true"></span>
+          <div class="al-sheethead">
+            <h2 class="om-display om-display-md" id="es-title">
+              Escanear código
+            </h2>
+            <span class="om-badge om-badge--accent om-badge--md"
+              >Propuesta</span
+            >
+          </div>
+
+          <div
+            class="al-scan"
+            role="img"
+            aria-label="Vista de la cámara con un marco para el código de barras"
+          >
+            <div class="al-scan__frame">
+              <svg
+                class="om-icon"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                width="40"
+                height="40"
+              >
+                <path d="M4 6v12M7 6v12M10 6v12M14 6v12M17 6v12M20 6v12"></path>
+              </svg>
+            </div>
+          </div>
+          <p class="al-note" style="text-align: center">
+            Apuntá la cámara al código de barras del producto.
+          </p>
+
+          <div class="om-card om-card--solid al-row">
+            <span class="al-tile" aria-hidden="true"
+              ><svg
+                class="om-icon"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                width="22"
+                height="22"
+              >
+                <path
+                  d="M8 3h8l1 4v13a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V7zM7 7h10"
+                ></path></svg
+            ></span>
+            <span class="al-body"
+              ><span class="al-name">Leche entera 1 L</span
+              ><span class="al-meta">Lácteos · paquetes</span></span
+            >
+          </div>
+
+          <a
+            class="om-btn om-btn--filled om-btn--lg om-btn--full om-link"
+            href="Alta{{sfx}}.dc.html"
+            >Usar estos datos</a
+          >
+          <a
+            class="om-btn om-btn--outline om-btn--lg om-btn--full om-link"
+            href="Alta{{sfx}}.dc.html"
+            >Cargar a mano</a
+          >
+        </section>
+      </div>
+    </x-dc>
+    <script
+      type="text/x-dc"
+      data-dc-script
+      data-props='{"tema":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":844}}'
+    >
+      class Component extends DCLogic {
+        renderVals() {
+          var tema = this.props.tema ?? 'light';
+          return { tema: tema, sfx: tema === 'dark' ? '-oscuro' : '' };
+        }
+      }
+    </script>
+  </body>
+</html>

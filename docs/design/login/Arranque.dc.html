@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Arranque</title>
+<script src="../_shared/support.js"></script>
+<link rel="stylesheet" href="../_shared/omni-theme.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.lg-launch{display:flex;align-items:center;justify-content:center;overflow:hidden;background:var(--brand-0)}
+.lg-launch[data-theme="dark"]{background:var(--canvas)}
+.lg-launch__zoom{animation:lg-zoom 2.6s ease-in infinite}
+.lg-launch__logo{display:block;width:200px;height:200px;object-fit:contain;animation:lg-turn 1s linear infinite}
+@keyframes lg-turn{to{transform:rotate(360deg)}}
+@keyframes lg-zoom{0%,70%{transform:scale(1);opacity:1}77%{opacity:1}85%,100%{transform:scale(8);opacity:0}}
+@media (prefers-reduced-motion:reduce){.lg-launch__zoom,.lg-launch__logo{animation:none}}
+</style>
+</helmet>
+<div class="om-screen lg-launch" data-theme="{{tema}}" role="progressbar" aria-label="Cargando">
+  <div class="lg-launch__zoom"><img class="lg-launch__logo" src="../_shared/logo.png" alt=""></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { tema: this.props.tema ?? 'light' };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Web · Notificaciones</title>
+<script src="../_shared/support.js"></script>
+<link rel="stylesheet" href="../_shared/omni-theme.css">
+<link rel="stylesheet" href="./notificaciones.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{color:inherit}
+</style>
+</helmet>
+<div class="om-page" data-theme="{{tema}}" style="position: relative; display: flex; flex-wrap: wrap; gap: 24px; padding: 16px">
+  <aside class="om-navbar" aria-label="Módulos" style="flex: 1 1 240px; max-width: 288px; width: auto; align-self: flex-start">
+    <div class="nt-wbrand">
+      <img src="../_shared/logo.png" alt="" width="40" height="40">
+      <span class="om-display om-display-md">Omni</span>
+      <a class="om-iconbtn om-iconbtn--light nt-bell om-link" href="Web-bandeja{{sfx}}.dc.html" aria-label="Notificaciones, {{unread}} sin leer" aria-current="page"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"></path><path d="M10 20a2 2 0 0 0 4 0"></path></svg><sc-if value="{{hasUnread}}" hint-placeholder-val="{{ true }}"><span class="nt-count" aria-hidden="true">{{unread}}</span></sc-if></a>
+    </div>
+    <sc-for list="{{nav}}" as="n" hint-placeholder-count="8">
+      <a class="{{n.cls}}" href="#"><span class="om-navitem__icon"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="{{n.d}}"></path></svg></span><span style="flex: 1">{{n.label}}</span><sc-if value="{{n.soon}}" hint-placeholder-val="{{ false }}"><span class="om-badge om-badge--dimmed">Pronto</span></sc-if></a>
+    </sc-for>
+  </aside>
+
+  <main class="nt-wmain">
+    <header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px">
+      <div style="display: flex; align-items: center; gap: 16px; min-width: 0">
+        <span class="om-iconbtn om-iconbtn--light" aria-hidden="true" style="width: 56px; height: 56px; border-radius: var(--radius-lg); cursor: default"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="26" height="26"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"></path><path d="M10 20a2 2 0 0 0 4 0"></path></svg></span>
+        <div class="om-header__titles">
+          <h1 class="om-display om-display-xl">Notificaciones</h1>
+          <span class="om-header__sub">Lo que tenés pendiente</span>
+        </div>
+      </div>
+      <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center">
+        <button type="button" class="om-btn om-btn--outline" disabled="{{noUnread}}" onClick="{{markAll}}"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M3 12.5 7 16.5 15 8M11 16l1 1 9-10"></path></svg>Marcar todo como leído</button>
+        <a class="om-btn om-btn--light om-link" href="Web-ajustes{{sfx}}.dc.html"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"></path><circle cx="15" cy="7" r="2"></circle><circle cx="9" cy="17" r="2"></circle></svg>Ajustes</a>
+      </div>
+    </header>
+
+    <div class="nt-wcol">
+      <sc-if value="{{askPush}}" hint-placeholder-val="{{ false }}">
+        <div class="om-banner om-banner--brand" role="region" aria-label="Notificaciones en este navegador" style="align-items: center; flex-wrap: wrap">
+          <svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" style="flex: none"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"></path><path d="M10 20a2 2 0 0 0 4 0"></path></svg>
+          <p style="margin: 0; flex: 1 1 320px"><strong>Recibí el resumen en este navegador</strong>Te avisamos a las 8:00 aunque Omni esté cerrado. El navegador te va a pedir permiso.</p>
+          <div style="display: flex; gap: 8px">
+            <button type="button" class="om-btn om-btn--sm om-btn--subtle" onClick="{{dismiss}}">Ahora no</button>
+            <button type="button" class="om-btn om-btn--sm om-btn--filled" onClick="{{enable}}">Activar</button>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{blocked}}" hint-placeholder-val="{{ false }}">
+        <div class="om-banner om-banner--warning" role="status" style="align-items: flex-start">
+          <svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" style="flex: none; margin-top: 2px"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16.5v.5"></path></svg>
+          <p style="margin: 0; color: var(--text)"><strong>El navegador bloqueó las notificaciones de Omni</strong>Habilitalas desde el ícono del candado, al lado de la dirección. Mientras tanto, los avisos siguen llegando acá.</p>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{unsupported}}" hint-placeholder-val="{{ false }}">
+        <div class="om-banner om-banner--info" role="status" style="align-items: flex-start">
+          <svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" style="flex: none; margin-top: 2px"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 7.5v.5"></path></svg>
+          <p style="margin: 0; color: var(--text)"><strong>Este navegador no admite notificaciones push</strong>Vas a ver los avisos acá, en la bandeja, y en la app del celular.</p>
+        </div>
+      </sc-if>
+
+      <div class="om-segmented" role="tablist" aria-label="Filtrar avisos" style="max-width: 360px">
+        <button type="button" role="tab" aria-selected="{{allOn}}" onClick="{{showAll}}">Todas</button>
+        <button type="button" role="tab" aria-selected="{{unreadOn}}" onClick="{{showUnread}}">No leídas ({{unread}})</button>
+      </div>
+
+      <sc-if value="{{showList}}" hint-placeholder-val="{{ true }}">
+        <sc-for list="{{groups}}" as="g" hint-placeholder-count="2">
+          <section class="nt-group" aria-label="{{g.label}}">
+            <h2 class="om-overline" style="margin: 8px 0 0">{{g.label}}</h2>
+            <sc-for list="{{g.items}}" as="it" hint-placeholder-count="3">
+              <button type="button" class="{{it.cls}}" onClick="{{it.toggle}}">
+                <span class="{{it.ic}}" aria-hidden="true"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="{{it.d}}"></path></svg></span>
+                <span class="nt-body">
+                  <span class="nt-title">{{it.title}}</span>
+                  <span class="nt-text">{{it.text}}</span>
+                </span>
+                <span class="nt-meta" style="flex: none; padding-top: 2px">{{it.meta}}</span>
+                <span class="{{it.dot}}" aria-hidden="true"></span>
+                <span class="om-sr">{{it.sr}}</span>
+              </button>
+            </sc-for>
+          </section>
+        </sc-for>
+      </sc-if>
+
+      <sc-if value="{{showNoUnread}}" hint-placeholder-val="{{ false }}">
+        <div class="om-state" role="status" style="padding-top: 48px">
+          <span class="om-state__icon"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="28" height="28"><path d="M3 12.5 7 16.5 15 8M11 16l1 1 9-10"></path></svg></span>
+          <h2 class="om-state__title">No tenés avisos sin leer</h2>
+        </div>
+      </sc-if>
+    </div>
+  </main>
+
+  <sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}">
+    <div class="nt-wtoastdock">
+      <div class="om-toast om-toast--success" role="status" style="align-items: center">
+        <span class="om-toast__dot"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M5 12.5 10 17l9-10"></path></svg></span>
+        <div class="om-col" style="gap: 2px">
+          <strong style="font-size: 12px; line-height: 16px">Listo</strong>
+          <span style="font-size: 12px; line-height: 16px; color: var(--text-muted)">Vas a recibir el resumen en este navegador</span>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["light","dark"],"default":"light"},"estado":{"editor":"enum","options":["lista","permiso","bloqueado","sinsoporte"],"default":"lista"},"$preview":{"width":1440,"height":980}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { filter: 'all', read: { lunes: true, efe19: true, luz: true }, ask: (props.estado ?? 'lista') === 'permiso', toast: false };
+  }
+  componentWillUnmount() { clearTimeout(this.t); }
+  renderVals() {
+    var self = this;
+    var tema = this.props.tema ?? 'light';
+    var estado = this.props.estado ?? 'lista';
+    var ICON = {
+      efe: 'M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM4 10h16M9 2v4M15 2v4',
+      gasto: 'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6',
+      juntada: 'M9 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 19c.6-3 3-4.5 6-4.5s5.4 1.5 6 4.5M15 15c2.6-.4 5 .8 5.6 3.5'
+    };
+    var data = [
+      { id: 'expensas', group: 'Hoy', kind: 'vencido', icon: 'gasto', title: 'Expensas venció ayer', text: '$95.000 · Gastos personales', meta: '8:00' },
+      { id: 'internet', group: 'Hoy', kind: 'gasto', icon: 'gasto', title: 'Internet vence hoy', text: '$18.500 · Gastos personales', meta: '8:00' },
+      { id: 'efe20', group: 'Hoy', kind: 'efe', icon: 'efe', title: 'Efeméride de hoy', text: 'En 1973 se inauguró la Ópera de Sídney.', meta: '8:00' },
+      { id: 'lunes', group: 'Esta semana', kind: 'juntada', icon: 'juntada', title: 'Asado del sábado sigue sin saldar', text: 'Le debés $8.750 a Camila', meta: 'Lunes · 8:00' },
+      { id: 'efe19', group: 'Esta semana', kind: 'efe', icon: 'efe', title: 'Efeméride del lunes', text: 'En 1987 se desplomaron las bolsas en el Lunes Negro.', meta: 'Lunes · 8:00' },
+      { id: 'luz', group: 'Esta semana', kind: 'gasto', icon: 'gasto', title: 'Luz vence hoy', text: '$32.400 · Gastos personales', meta: 'Domingo · 8:00' }
+    ];
+    var navDefs = [
+      ['Inicio', 'M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z', false],
+      ['Películas', 'M3 5h18v14H3zM10 9l5 3-5 3z', false],
+      ['Gimnasio', 'M4 9v6M8 7v10M16 7v10M20 9v6M8 12h8', true],
+      ['Gastos', 'M4 6h16v12H4zM4 10h16M8 15h3', true],
+      ['PC Control', 'M3 5h18v11H3zM8 20h8M12 16v4', true],
+      ['Alacena', 'M4 7h16v13H4zM8 7V4h8v3', true],
+      ['Dividir gastos', 'M9 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 19c.6-3 3-4.5 6-4.5s5.4 1.5 6 4.5M15 15c2.6-.4 5 .8 5.6 3.5', false],
+      ['Perfil', 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1-4 4-6 8-6s7 2 8 6', false]
+    ];
+    var nav = navDefs.map(function (n) {
+      return { label: n[0], d: n[1], soon: n[2], cls: 'om-navitem' + (n[2] ? ' om-navitem--soon' : '') };
+    });
+    var read = this.state.read;
+    var unread = data.filter(function (d) { return !read[d.id]; }).length;
+    var onlyUnread = this.state.filter === 'unread';
+    var visible = data.filter(function (d) { return !onlyUnread || !read[d.id]; });
+    var groups = ['Hoy', 'Esta semana'].map(function (label) {
+      return {
+        label: label,
+        items: visible.filter(function (d) { return d.group === label; }).map(function (d) {
+          var isRead = !!read[d.id];
+          return {
+            title: d.title, text: d.text, meta: d.meta, d: ICON[d.icon],
+            ic: 'nt-ic nt-ic--' + d.kind,
+            cls: 'nt-item' + (isRead ? '' : ' nt-item--unread'),
+            dot: isRead ? 'nt-dot nt-dot--off' : 'nt-dot',
+            sr: isRead ? 'Leída' : 'Sin leer',
+            toggle: function () {
+              var next = Object.assign({}, self.state.read);
+              next[d.id] = !next[d.id];
+              self.setState({ read: next });
+            }
+          };
+        })
+      };
+    }).filter(function (g) { return g.items.length > 0; });
+    return {
+      tema: tema,
+      sfx: tema === 'dark' ? '-oscuro' : '',
+      nav: nav,
+      unread: unread,
+      hasUnread: unread > 0,
+      noUnread: unread === 0,
+      markAll: function () {
+        var all = {};
+        data.forEach(function (d) { all[d.id] = true; });
+        self.setState({ read: all });
+      },
+      askPush: this.state.ask,
+      dismiss: function () { self.setState({ ask: false }); },
+      enable: function () {
+        clearTimeout(self.t);
+        self.setState({ ask: false, toast: true });
+        self.t = setTimeout(function () { self.setState({ toast: false }); }, 4000);
+      },
+      hasToast: this.state.toast,
+      blocked: estado === 'bloqueado',
+      unsupported: estado === 'sinsoporte',
+      allOn: onlyUnread ? 'false' : 'true',
+      unreadOn: onlyUnread ? 'true' : 'false',
+      showAll: function () { self.setState({ filter: 'all' }); },
+      showUnread: function () { self.setState({ filter: 'unread' }); },
+      groups: groups,
+      showList: groups.length > 0,
+      showNoUnread: groups.length === 0
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Web · Películas y Series</title>
+<script src="../_shared/support.js"></script>
+<link rel="stylesheet" href="../_shared/omni-theme.css">
+<link rel="stylesheet" href="./media.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{color:inherit}
+a.om-btn--filled.om-link,a.om-btn--filled.om-link:hover{color:var(--on-primary-fill)}a.om-btn--light.om-link,a.om-btn--light.om-link:hover{color:var(--on-primary-surface)}a.om-btn--outline.om-link,a.om-btn--outline.om-link:hover,a.om-btn--subtle.om-link,a.om-btn--subtle.om-link:hover{color:var(--primary)}a.om-btn--destructive.om-btn--filled.om-link,a.om-btn--destructive.om-btn--filled.om-link:hover{color:var(--on-destructive-fill)}a.om-btn--destructive.om-btn--outline.om-link,a.om-btn--destructive.om-btn--outline.om-link:hover{color:var(--destructive)}a.om-btn--success.om-btn--filled.om-link,a.om-btn--success.om-btn--filled.om-link:hover{color:var(--on-success-fill)}a.om-fab.om-link,a.om-fab.om-link:hover{color:var(--on-primary-fill)}a.om-iconbtn--light.om-link,a.om-iconbtn--light.om-link:hover{color:var(--on-primary-surface)}
+
+</style>
+</helmet>
+<div class="om-page" data-theme="{{tema}}" style="position: relative; display: flex; flex-wrap: wrap; gap: 24px; padding: 16px">
+  <aside class="om-navbar" aria-label="Módulos" style="flex: 1 1 240px; max-width: 304px; width: auto; align-self: flex-start">
+    <div style="display: flex; align-items: center; gap: 12px; padding: 0 8px 16px; border-bottom: 1px solid var(--hairline); margin-bottom: 8px">
+      <img src="../_shared/logo.png" alt="" width="44" height="44" style="border-radius: 50%">
+      <div style="display: flex; flex-direction: column">
+        <span class="om-display om-display-md">Omni</span>
+        <span class="om-caption">Hub personal</span>
+      </div>
+    </div>
+    <nav aria-label="Principal" style="display: flex; flex-direction: column; gap: 4px">
+      <sc-for list="{{nav}}" as="n" hint-placeholder-count="8">
+        <a class="{{n.cls}}" href="{{n.href}}" aria-current="{{n.current}}" aria-disabled="{{n.disabled}}"><span class="om-navitem__icon"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="{{n.d}}"></path></svg></span><span style="flex: 1">{{n.label}}</span><sc-if value="{{n.soon}}" hint-placeholder-val="{{ false }}"><span class="om-badge om-badge--dimmed">Pronto</span></sc-if></a>
+      </sc-for>
+      <span class="om-overline" style="padding: 12px 8px 4px">Admin</span>
+      <a class="om-navitem" href="#"><span class="om-navitem__icon"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"></path></svg></span><span style="flex: 1">Administración</span></a>
+    </nav>
+    <div style="margin-top: 12px; padding: 12px; border-radius: var(--radius-lg); background: var(--surface); border: 1px solid var(--hairline); display: flex; align-items: center; gap: 12px">
+      <span class="om-avatar">AG</span>
+      <div style="display: flex; flex-direction: column; flex: 1; min-width: 0">
+        <span style="font-size: 14px; line-height: 20px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Ana Gómez</span>
+        <span class="om-caption" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">ana@ejemplo.com</span>
+      </div>
+      <button type="button" class="om-iconbtn" aria-label="Cambiar tema"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"></path></svg></button>
+      <button type="button" class="om-iconbtn" aria-label="Cerrar sesión"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"></path></svg></button>
+    </div>
+  </aside>
+
+  <main style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 24px; padding: 16px 8px 32px 0">
+    <header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px">
+      <div style="display: flex; align-items: center; gap: 16px; min-width: 0">
+        <span class="om-iconbtn om-iconbtn--light" aria-hidden="true" style="width: 56px; height: 56px; border-radius: var(--radius-lg); cursor: default"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="26" height="26"><path d="M4 10h16v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"></path><path d="m4 10-.6-3.4a1 1 0 0 1 .8-1.2l13.8-2.4a1 1 0 0 1 1.2.8L19.8 7"></path><path d="m8 5.2 2.4 3.3M13 4.3l2.4 3.3"></path></svg></span>
+        <div class="om-header__titles">
+          <h1 class="om-display om-display-xl">Películas y <em>series</em></h1>
+          <span class="om-header__sub">Tu lista de seguimiento</span>
+        </div>
+      </div>
+      <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center">
+        <div class="om-segmented md-viewseg md-segment-radio" role="radiogroup" aria-label="Vista">
+          <button type="button" role="radio" aria-checked="{{gridOn}}" aria-label="Grilla" onClick="{{toGrid}}"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><rect x="4" y="4" width="7" height="7" rx="1"></rect><rect x="13" y="4" width="7" height="7" rx="1"></rect><rect x="4" y="13" width="7" height="7" rx="1"></rect><rect x="13" y="13" width="7" height="7" rx="1"></rect></svg></button>
+          <button type="button" role="radio" aria-checked="{{listOn}}" aria-label="Lista" onClick="{{toList}}"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></button>
+        </div>
+        <a class="om-btn om-btn--filled om-link" href="Web-agregar{{sfx}}.dc.html"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" style="stroke-width: 2.4"><path d="M12 5v14M5 12h14"></path></svg>Agregar</a>
+      </div>
+    </header>
+
+    <div class="om-card md-wtoolbar">
+      <div class="om-input-wrap">
+        <svg class="om-icon om-input-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"></circle><path d="m20 20-4.2-4.2"></path></svg>
+        <label class="om-sr" for="w-buscar">Buscar en tu lista</label>
+        <input class="om-input om-input--icon" id="w-buscar" type="search" placeholder="Buscar..." value="{{q}}" onChange="{{onQ}}">
+      </div>
+      <div class="md-wselect">
+        <label class="om-sr" for="w-tipo">Tipo</label>
+        <select class="om-input" id="w-tipo" value="{{tp}}" onChange="{{onTp}}">
+          <option value="all">Todos</option>
+          <option value="movie">Película</option>
+          <option value="tv">Serie</option>
+        </select>
+        <svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path d="m6 9 6 6 6-6"></path></svg>
+      </div>
+    </div>
+
+    <div class="om-segmented md-wseg" role="tablist" aria-label="Estado">
+      <sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
+        <button type="button" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}">{{t.label}}</button>
+      </sc-for>
+    </div>
+
+    <sc-if value="{{showGrid}}" hint-placeholder-val="{{ true }}">
+      <div class="md-wgrid" style="grid-template-columns: repeat(auto-fill, minmax(232px, 1fr))">
+        <sc-for list="{{items}}" as="it" hint-placeholder-count="4">
+          <article class="om-card om-card--solid md-gcard" aria-label="{{it.title}}">
+            <div class="{{it.gposter}}">
+              <sc-if value="{{it.hasPoster}}" hint-placeholder-val="{{ true }}"><button type="button" aria-label="Ampliar póster de {{it.title}}" style="position: absolute; inset: 0; border: 0; padding: 0; background: transparent; cursor: zoom-in"></button></sc-if>
+              <sc-if value="{{it.noPoster}}" hint-placeholder-val="{{ false }}"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="64" height="64" style="stroke-width: 1.2"><path d="M4 10h16v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"></path><path d="m4 10-.6-3.4a1 1 0 0 1 .8-1.2l13.8-2.4a1 1 0 0 1 1.2.8L19.8 7"></path><path d="m8 5.2 2.4 3.3M13 4.3l2.4 3.3"></path></svg></sc-if>
+              <span class="om-badge om-badge--filled om-badge--accent">{{it.type}}</span>
+              <button type="button" class="om-iconbtn om-iconbtn--glass" aria-label="Eliminar {{it.title}}" onClick="{{it.del}}"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg></button>
+            </div>
+            <div class="md-gbody">
+              <span class="md-title">{{it.title}}</span>
+              <sc-if value="{{it.hasAuthor}}" hint-placeholder-val="{{ false }}"><div role="group" aria-label="{{it.authorAria}}" style="display: flex; align-items: center; gap: 8px"><span class="{{it.authorCls}}">{{it.authorIni}}</span><span class="om-caption">{{it.authorName}}</span></div></sc-if>
+              <div class="{{it.statusCls}}">
+                <select aria-label="Estado de {{it.title}}" value="{{it.status}}" onChange="{{it.change}}">
+                  <option value="to_watch">Pendiente</option>
+                  <option value="watching">Viendo</option>
+                  <option value="watched">Vista</option>
+                </select>
+                <svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg>
+              </div>
+            </div>
+          </article>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{showRows}}" hint-placeholder-val="{{ false }}">
+      <div class="md-wlist">
+        <sc-for list="{{items}}" as="it" hint-placeholder-count="4">
+          <article class="om-card om-card--solid md-wrow" aria-label="{{it.title}}">
+            <div class="{{it.poster}}" aria-hidden="true"><sc-if value="{{it.noPoster}}" hint-placeholder-val="{{ false }}"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M4 10h16v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"></path><path d="m4 10-.6-3.4a1 1 0 0 1 .8-1.2l13.8-2.4a1 1 0 0 1 1.2.8L19.8 7"></path></svg></sc-if></div>
+            <div class="md-row__body">
+              <div class="md-row__top"><span class="md-title">{{it.title}}</span><span class="om-badge om-badge--filled om-badge--accent">{{it.type}}</span></div>
+              <sc-if value="{{it.hasAuthor}}" hint-placeholder-val="{{ false }}"><div role="group" aria-label="{{it.authorAria}}" style="display: flex; align-items: center; gap: 8px"><span class="{{it.authorCls}}">{{it.authorIni}}</span><span class="om-caption">{{it.authorName}}</span></div></sc-if>
+              <div class="md-row__bottom">
+                <div class="{{it.statusCls}}">
+                  <select aria-label="Estado de {{it.title}}" value="{{it.status}}" onChange="{{it.change}}">
+                    <option value="to_watch">Pendiente</option>
+                    <option value="watching">Viendo</option>
+                    <option value="watched">Vista</option>
+                  </select>
+                  <svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg>
+                </div>
+                <button type="button" class="om-iconbtn md-trash" aria-label="Eliminar {{it.title}}" onClick="{{it.del}}"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg></button>
+              </div>
+            </div>
+          </article>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{showNoResults}}" hint-placeholder-val="{{ false }}">
+      <div class="om-state" role="status" style="padding-top: 48px">
+        <span class="om-state__icon"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="28" height="28"><path d="M4 10h16v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"></path><path d="m4 10-.6-3.4a1 1 0 0 1 .8-1.2l13.8-2.4a1 1 0 0 1 1.2.8L19.8 7"></path><path d="m8 5.2 2.4 3.3M13 4.3l2.4 3.3"></path></svg></span>
+        <h2 class="om-state__title">No hay resultados</h2>
+      </div>
+    </sc-if>
+  </main>
+
+  <sc-if value="{{confirming}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; background: var(--overlay); display: flex; align-items: flex-start; justify-content: center; padding: 160px 16px 16px">
+      <section class="md-modal" role="alertdialog" aria-modal="true" aria-labelledby="w-del-title" aria-describedby="w-del-desc" style="max-width: 420px">
+        <h2 class="om-display om-display-md" id="w-del-title">¿Eliminar?</h2>
+        <p id="w-del-desc" style="margin: 0; font-size: 14px; line-height: 20px; color: var(--text-muted)">Esta acción no se puede deshacer.</p>
+        <div class="md-modal__foot">
+          <button type="button" class="om-btn om-btn--outline" onClick="{{cancelDel}}">Cancelar</button>
+          <button type="button" class="om-btn om-btn--filled om-btn--destructive" onClick="{{confirmDel}}">Eliminar</button>
+        </div>
+      </section>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}">
+    <div class="om-toast om-toast--success" role="status" style="position: absolute; right: 24px; bottom: 24px; align-items: center">
+      <span class="om-toast__dot"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M5 12.5 10 17l9-10"></path></svg></span>
+      <strong>{{toast}}</strong>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["light","dark"],"default":"light"},"autoria":{"editor":"enum","options":["no","si"],"default":"no"},"vista":{"editor":"enum","options":["grid","list"],"default":"grid"},"$preview":{"width":1440,"height":980}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      view: props.vista ?? 'grid',
+      st: 'all',
+      tp: 'all',
+      q: '',
+      confirm: null,
+      toast: '',
+      removed: {},
+      status: { bear: 'watching', dune2: 'watched', relatos: 'to_watch', severance: 'watching', eternauta: 'to_watch', succession: 'watched', oppenheimer: 'to_watch' }
+    };
+  }
+  componentWillUnmount() { clearTimeout(this.t); }
+  flash(msg) {
+    var self = this;
+    clearTimeout(this.t);
+    this.setState({ toast: msg });
+    this.t = setTimeout(function () { self.setState({ toast: '' }); }, 3000);
+  }
+  renderVals() {
+    var self = this;
+    var tema = this.props.tema ?? 'light';
+    var sfx = tema === 'dark' ? '-oscuro' : '';
+    var navDefs = [
+      ['Inicio', 'M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z', false],
+      ['Películas', 'M3 5h18v14H3zM10 9l5 3-5 3z', false],
+      ['Gimnasio', 'M4 9v6M8 7v10M16 7v10M20 9v6M8 12h8', false],
+      ['Gastos', 'M4 6h16v12H4zM4 10h16M8 15h3', true],
+      ['PC Control', 'M3 5h18v11H3zM8 20h8M12 16v4', true],
+      ['Alacena', 'M4 7h16v13H4zM8 7V4h8v3', false],
+      ['Dividir gastos', 'M9 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 19c.6-3 3-4.5 6-4.5s5.4 1.5 6 4.5M15 15c2.6-.4 5 .8 5.6 3.5', false],
+      ['Perfil', 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1-4 4-6 8-6s7 2 8 6', false]
+    ];
+    var nav = navDefs.map(function (n) {
+      var on = n[0] === 'Películas';
+      return { label: n[0], d: n[1], soon: n[2], disabled: n[2] ? 'true' : 'false', current: on ? 'page' : 'false', href: on ? 'Web-media' + sfx + '.dc.html' : '#', cls: 'om-navitem' + (n[2] ? ' om-navitem--soon' : '') };
+    });
+    var AUTH = { bear: ['self', 'Vos', 'AG'], dune2: ['member', 'Martín', 'MA'], relatos: ['deleted', 'Cuenta eliminada', '?'], severance: ['member', 'Martín', 'MA'], eternauta: ['self', 'Vos', 'AG'], succession: ['member', 'Martín', 'MA'], oppenheimer: ['self', 'Vos', 'AG'] };
+    var autoria = this.props.autoria === 'si';
+    var TYPE = { movie: 'Película', tv: 'Serie' };
+    var data = [
+      { id: 'bear', title: 'The Bear', type: 'tv', p: 'md-p-sage' },
+      { id: 'dune2', title: 'Dune: Parte dos', type: 'movie', p: 'md-p-ember' },
+      { id: 'relatos', title: 'Relatos salvajes', type: 'movie', p: 'md-p-terra' },
+      { id: 'severance', title: 'Severance', type: 'tv', p: 'md-p-dusk' },
+      { id: 'eternauta', title: 'El Eternauta', type: 'tv', p: 'md-p-none' },
+      { id: 'succession', title: 'Succession', type: 'tv', p: 'md-p-deep' },
+      { id: 'oppenheimer', title: 'Oppenheimer', type: 'movie', p: 'md-p-brand' }
+    ].sort(function (a, b) { return a.title.localeCompare(b.title, 'es', { numeric: true, sensitivity: 'base' }); });
+    var s = this.state;
+    var q = s.q.trim().toLowerCase();
+    var items = data.filter(function (d) {
+      var status = s.status[d.id];
+      return !s.removed[d.id] && (s.st === 'all' || status === s.st) && (s.tp === 'all' || d.type === s.tp) && (!q || d.title.toLowerCase().indexOf(q) !== -1);
+    }).map(function (d) {
+      var status = s.status[d.id];
+      return {
+        title: d.title,
+        type: TYPE[d.type],
+        status: status,
+        statusCls: 'md-status md-status--' + status,
+        poster: 'md-poster ' + d.p,
+        gposter: 'md-gposter ' + d.p,
+        noPoster: d.p === 'md-p-none',
+        hasPoster: d.p !== 'md-p-none',
+        change: function (e) {
+          var next = Object.assign({}, self.state.status);
+          next[d.id] = e.target.value;
+          self.setState({ status: next });
+          self.flash('Estado actualizado');
+        },
+        del: function () { self.setState({ confirm: d.id }); },
+        hasAuthor: autoria, authorIni: AUTH[d.id][2], authorName: AUTH[d.id][1], authorAria: 'Agregado por ' + AUTH[d.id][1], authorCls: 'om-avatar om-avatar--xs' + (AUTH[d.id][0] === 'member' ? ' om-avatar--sage' : AUTH[d.id][0] === 'deleted' ? ' om-avatar--slate' : '')
+      };
+    });
+    var tabs = [['all', 'Todos'], ['to_watch', 'Pendiente'], ['watching', 'Viendo'], ['watched', 'Vista']].map(function (t) {
+      return { label: t[1], on: s.st === t[0] ? 'true' : 'false', pick: function () { self.setState({ st: t[0] }); } };
+    });
+    var grid = s.view === 'grid';
+    return {
+      tema: tema,
+      sfx: sfx,
+      nav: nav,
+      q: s.q,
+      tp: s.tp,
+      onQ: function (e) { self.setState({ q: e.target.value }); },
+      onTp: function (e) { self.setState({ tp: e.target.value }); },
+      tabs: tabs,
+      items: items,
+      gridOn: grid ? 'true' : 'false',
+      listOn: grid ? 'false' : 'true',
+      toGrid: function () { self.setState({ view: 'grid' }); },
+      toList: function () { self.setState({ view: 'list' }); },
+      showGrid: grid && items.length > 0,
+      showRows: !grid && items.length > 0,
+      showNoResults: items.length === 0,
+      confirming: !!s.confirm,
+      cancelDel: function () { self.setState({ confirm: null }); },
+      confirmDel: function () {
+        var r = Object.assign({}, self.state.removed);
+        r[self.state.confirm] = true;
+        self.setState({ removed: r, confirm: null });
+        self.flash('Eliminado de tu lista');
+      },
+      hasToast: !!s.toast,
+      toast: s.toast
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Login · foco en contraseña</title>
+<script src="../_shared/support.js"></script>
+<link rel="stylesheet" href="../_shared/omni-theme.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{color:inherit}
+.lg-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none;filter:blur(60px)}
+.lg-blob{position:absolute;width:300px;height:300px;border-radius:50%;opacity:.65}
+[data-theme="dark"] .lg-blob{opacity:.28}
+.lg-blob--1{background:var(--brand-4);top:-150px;left:-100px}
+.lg-blob--2{background:var(--terracotta-6);top:200px;right:-120px}
+.lg-blob--3{background:var(--brand-3);top:96px;right:60px}
+.lg-hero{position:absolute;left:0;right:0;top:0;height:180px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:12px;padding:40px 24px 0}
+.lg-logo{flex:none;width:48px;height:48px;box-sizing:border-box;padding:2px;border-radius:var(--radius-md);border:1px solid var(--border-subtle);background:var(--surface);box-shadow:var(--shadow-card);overflow:hidden}
+.lg-logo img{display:block;width:100%;height:100%;object-fit:contain}
+.lg-sheet{position:absolute;left:0;right:0;bottom:288px;padding:24px 24px 20px;gap:16px}
+.lg-form{display:flex;flex-direction:column;gap:16px;margin:0}
+.lg-input{height:52px;font-size:16px}
+.lg-pass{padding-right:52px}
+.lg-eye{right:4px;color:var(--text-muted)}
+.lg-focus{outline:2px solid var(--focus-ring);outline-offset:1px;border-color:var(--primary-border)}
+.lg-cta{height:56px;font-size:16px}
+.lg-kb{position:absolute;left:0;right:0;bottom:0;height:288px;box-sizing:border-box;padding:8px 4px 32px;background:var(--track);display:flex;flex-direction:column;gap:8px}
+.lg-kb__bar{display:flex;justify-content:space-around;height:36px;align-items:center;font-size:14px;color:var(--text-muted)}
+.lg-kb__row{display:flex;justify-content:center;gap:4px}
+.lg-key{width:32px;height:44px;border-radius:var(--radius-sm);background:var(--surface);box-shadow:var(--shadow-xs);display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--text)}
+.lg-key--wide{width:48px;font-size:12px}
+.lg-key--space{width:160px}
+.lg-key--go{width:72px;background:var(--primary-fill);color:var(--on-primary-fill);font-size:12px;font-weight:600}
+</style>
+</helmet>
+<div class="om-screen" data-theme="{{tema}}">
+  <div class="lg-bg" aria-hidden="true"><span class="lg-blob lg-blob--1"></span><span class="lg-blob lg-blob--2"></span><span class="lg-blob lg-blob--3"></span></div>
+  <header class="lg-hero">
+    <div class="lg-logo"><img src="../_shared/logo.png" alt=""></div>
+    <h1 class="om-display om-display-md" style="text-align: left">¡Te damos la bienvenida a <em>Omni</em>!</h1>
+  </header>
+  <section class="om-sheet lg-sheet" aria-label="Ingreso">
+    <form class="lg-form" novalidate>
+      <div class="om-field">
+        <label class="om-label" for="fc-user">Usuario</label>
+        <input class="om-input lg-input" id="fc-user" autocomplete="username" value="anagomez">
+      </div>
+      <div class="om-field">
+        <label class="om-label" for="fc-pass">Contraseña</label>
+        <div class="om-input-wrap">
+          <input class="om-input lg-input lg-pass lg-focus" id="fc-pass" type="password" autocomplete="current-password" value="contraseña">
+          <button type="button" class="om-iconbtn om-input-trailing lg-eye" aria-label="Mostrar contraseña" aria-pressed="false"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
+        </div>
+      </div>
+      <button type="submit" class="om-btn om-btn--filled om-btn--lg om-btn--full lg-cta">Ingresar</button>
+    </form>
+  </section>
+  <div class="lg-kb" aria-hidden="true">
+    <div class="lg-kb__bar"><span>Contraseñas guardadas</span></div>
+    <div class="lg-kb__row"><span class="lg-key">q</span><span class="lg-key">w</span><span class="lg-key">e</span><span class="lg-key">r</span><span class="lg-key">t</span><span class="lg-key">y</span><span class="lg-key">u</span><span class="lg-key">i</span><span class="lg-key">o</span><span class="lg-key">p</span></div>
+    <div class="lg-kb__row"><span class="lg-key">a</span><span class="lg-key">s</span><span class="lg-key">d</span><span class="lg-key">f</span><span class="lg-key">g</span><span class="lg-key">h</span><span class="lg-key">j</span><span class="lg-key">k</span><span class="lg-key">l</span><span class="lg-key">ñ</span></div>
+    <div class="lg-kb__row"><span class="lg-key lg-key--wide">⇧</span><span class="lg-key">z</span><span class="lg-key">x</span><span class="lg-key">c</span><span class="lg-key">v</span><span class="lg-key">b</span><span class="lg-key">n</span><span class="lg-key">m</span><span class="lg-key lg-key--wide">⌫</span></div>
+    <div class="lg-kb__row"><span class="lg-key lg-key--wide">?123</span><span class="lg-key lg-key--space"></span><span class="lg-key">.</span><span class="lg-key lg-key--go">Ir</span></div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { tema: this.props.tema ?? 'light' };
+  }
+}
+</script>
+</body>
+</html>

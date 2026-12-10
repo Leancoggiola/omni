@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Web · Crear usuario</title>
+<script src="../_shared/support.js"></script>
+<link rel="stylesheet" href="../_shared/omni-theme.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{color:inherit}
+a.om-btn--filled.om-link,a.om-btn--filled.om-link:hover{color:var(--on-primary-fill)}a.om-btn--light.om-link,a.om-btn--light.om-link:hover{color:var(--on-primary-surface)}a.om-btn--outline.om-link,a.om-btn--outline.om-link:hover,a.om-btn--subtle.om-link,a.om-btn--subtle.om-link:hover{color:var(--primary)}a.om-btn--destructive.om-btn--filled.om-link,a.om-btn--destructive.om-btn--filled.om-link:hover{color:var(--on-destructive-fill)}a.om-btn--destructive.om-btn--outline.om-link,a.om-btn--destructive.om-btn--outline.om-link:hover{color:var(--destructive)}a.om-btn--success.om-btn--filled.om-link,a.om-btn--success.om-btn--filled.om-link:hover{color:var(--on-success-fill)}a.om-fab.om-link,a.om-fab.om-link:hover{color:var(--on-primary-fill)}a.om-iconbtn--light.om-link,a.om-iconbtn--light.om-link:hover{color:var(--on-primary-surface)}
+
+</style>
+</helmet>
+<div data-theme="{{tema}}" style="position: relative; min-height: 980px; background: var(--canvas)">
+  <div aria-hidden="true" inert="">
+    <dc-import name="Main" tema="{{tema}}" hint-size="100%,980px"></dc-import>
+  </div>
+  <div class="om-scrim"></div>
+
+  <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 16px">
+    <section role="dialog" aria-modal="true" aria-labelledby="cu-title" class="om-card om-card--solid" style="width: 100%; max-width: 560px; padding: 32px; gap: 24px; box-shadow: var(--shadow-float); color: var(--text); font-family: var(--font-sans)">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px">
+        <h1 id="cu-title" class="om-display om-display-lg">Crear usuario</h1>
+        <a class="om-iconbtn om-iconbtn--light" href="Main{{sfx}}.dc.html" aria-label="Cerrar"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"></path></svg></a>
+      </div>
+
+      <form novalidate="" style="display: flex; flex-direction: column; gap: 16px">
+        <sc-if value="{{isFail}}" hint-placeholder-val="{{ false }}">
+          <div class="om-banner om-banner--destructive" role="alert" style="align-items: center">
+            <svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" style="width: 20px; height: 20px"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16.5v.5"></path></svg>
+            <p style="color: var(--destructive); font-weight: 600">El nombre de usuario ya está en uso</p>
+          </div>
+        </sc-if>
+
+        <div class="om-field">
+          <label class="om-label" for="cu-usuario">Usuario <span class="om-req">*</span></label>
+          <span class="om-desc" id="cu-usuario-desc">6 a 20 letras o números. Es con lo que inicia sesión.</span>
+          <input class="{{f.usuario.cls}}" id="cu-usuario" value="{{f.usuario.val}}" placeholder="usuario01" autocomplete="off" required="" aria-invalid="{{f.usuario.inv}}" aria-describedby="cu-usuario-desc cu-usuario-err">
+          <sc-if value="{{f.usuario.has}}" hint-placeholder-val="{{ false }}"><span class="om-error" id="cu-usuario-err">{{f.usuario.err}}</span></sc-if>
+        </div>
+
+        <div class="om-field">
+          <label class="om-label" for="cu-nombre">Nombre <span class="om-req">*</span></label>
+          <input class="{{f.nombre.cls}}" id="cu-nombre" value="{{f.nombre.val}}" placeholder="Nombre y apellido" required="" aria-invalid="{{f.nombre.inv}}" aria-describedby="cu-nombre-err">
+          <sc-if value="{{f.nombre.has}}" hint-placeholder-val="{{ false }}"><span class="om-error" id="cu-nombre-err">{{f.nombre.err}}</span></sc-if>
+        </div>
+
+        <div class="om-field">
+          <label class="om-label" for="cu-email">Email</label>
+          <span class="om-desc" id="cu-email-desc">Opcional.</span>
+          <input class="{{f.email.cls}}" id="cu-email" value="{{f.email.val}}" placeholder="usuario@email.com" inputmode="email" autocomplete="off" aria-invalid="{{f.email.inv}}" aria-describedby="cu-email-desc cu-email-err">
+          <sc-if value="{{f.email.has}}" hint-placeholder-val="{{ false }}"><span class="om-error" id="cu-email-err">{{f.email.err}}</span></sc-if>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+          <div class="om-field">
+            <label class="om-label" for="cu-pass">Contraseña inicial <span class="om-req">*</span></label>
+            <div class="om-input-wrap">
+              <input class="{{f.pass.cls}}" id="cu-pass" type="password" value="{{f.pass.val}}" autocomplete="new-password" required="" aria-invalid="{{f.pass.inv}}" aria-describedby="cu-pass-err" style="padding-right: 48px">
+              <span class="om-input-trailing"><button type="button" class="om-iconbtn" aria-label="Mostrar contraseña" style="color: var(--text-muted)"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></span>
+            </div>
+            <sc-if value="{{f.pass.has}}" hint-placeholder-val="{{ false }}"><span class="om-error" id="cu-pass-err">{{f.pass.err}}</span></sc-if>
+          </div>
+          <div class="om-field">
+            <label class="om-label" for="cu-confirm">Confirmar contraseña <span class="om-req">*</span></label>
+            <div class="om-input-wrap">
+              <input class="{{f.confirm.cls}}" id="cu-confirm" type="password" value="{{f.confirm.val}}" autocomplete="new-password" required="" aria-invalid="{{f.confirm.inv}}" aria-describedby="cu-confirm-err" style="padding-right: 48px">
+              <span class="om-input-trailing"><button type="button" class="om-iconbtn" aria-label="Mostrar confirmación de contraseña" style="color: var(--text-muted)"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></span>
+            </div>
+            <sc-if value="{{f.confirm.has}}" hint-placeholder-val="{{ false }}"><span class="om-error" id="cu-confirm-err">{{f.confirm.err}}</span></sc-if>
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; margin-top: 8px">
+          <a class="om-btn om-btn--outline om-link" href="Main{{sfx}}.dc.html">Cancelar</a>
+          <a class="om-btn om-btn--filled om-link" href="{{submitHref}}">Crear usuario</a>
+        </div>
+      </form>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["light","dark"],"default":"light"},"vista":{"editor":null,"default":"normal","tsType":"string"},"$preview":{"width":1440,"height":980}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var tema = this.props.tema ?? 'light';
+    var vista = this.props.vista ?? 'normal';
+    var sfx = tema === 'dark' ? '-oscuro' : '';
+    function field(val, err) {
+      var has = !!err;
+      return { val: val, err: err || '', has: has, inv: has ? 'true' : 'false', cls: 'om-input' + (has ? ' om-input--error' : '') };
+    }
+    var f;
+    if (vista === 'validacion') {
+      f = {
+        usuario: field('nico', 'Debe tener al menos 6 caracteres'),
+        nombre: field('N', 'Debe tener al menos 2 caracteres'),
+        email: field('nico@', 'Email inválido'),
+        pass: field('nico1', 'La contraseña debe tener al menos 8 caracteres'),
+        confirm: field('nico12', 'Las contraseñas no coinciden')
+      };
+    } else if (vista === 'fallo') {
+      f = {
+        usuario: field('martinalvarez', ''),
+        nombre: field('Martín Álvarez', ''),
+        email: field('', ''),
+        pass: field('martin2026', ''),
+        confirm: field('martin2026', '')
+      };
+    } else {
+      f = {
+        usuario: field('nicolaspaz', ''),
+        nombre: field('Nicolás Paz', ''),
+        email: field('nico@ejemplo.com', ''),
+        pass: field('nicolas2026', ''),
+        confirm: field('nicolas2026', '')
+      };
+    }
+    return {
+      tema: tema,
+      sfx: sfx,
+      f: f,
+      isFail: vista === 'fallo',
+      submitHref: vista === 'normal' ? 'Web-creado' + sfx + '.dc.html' : '#'
+    };
+  }
+}
+</script>
+</body>
+</html>

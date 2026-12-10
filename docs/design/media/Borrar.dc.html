@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Eliminar de la lista</title>
+<script src="../_shared/support.js"></script>
+<link rel="stylesheet" href="../_shared/omni-theme.css">
+<link rel="stylesheet" href="./media.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{color:inherit}
+a.om-btn--filled.om-link,a.om-btn--filled.om-link:hover{color:var(--on-primary-fill)}a.om-btn--light.om-link,a.om-btn--light.om-link:hover{color:var(--on-primary-surface)}a.om-btn--outline.om-link,a.om-btn--outline.om-link:hover,a.om-btn--subtle.om-link,a.om-btn--subtle.om-link:hover{color:var(--primary)}a.om-btn--destructive.om-btn--filled.om-link,a.om-btn--destructive.om-btn--filled.om-link:hover{color:var(--on-destructive-fill)}a.om-btn--destructive.om-btn--outline.om-link,a.om-btn--destructive.om-btn--outline.om-link:hover{color:var(--destructive)}a.om-btn--success.om-btn--filled.om-link,a.om-btn--success.om-btn--filled.om-link:hover{color:var(--on-success-fill)}a.om-fab.om-link,a.om-fab.om-link:hover{color:var(--on-primary-fill)}a.om-iconbtn--light.om-link,a.om-iconbtn--light.om-link:hover{color:var(--on-primary-surface)}
+
+</style>
+</helmet>
+<div class="om-screen" data-theme="{{tema}}">
+  <div style="position: absolute; inset: 0" aria-hidden="true">
+    <dc-import name="Main" tema="{{tema}}" hl="relatos" hint-size="390px,844px"></dc-import>
+  </div>
+  <div class="om-scrim"></div>
+  <section class="om-sheet md-sheet" role="alertdialog" aria-modal="true" aria-labelledby="del-title" aria-describedby="del-desc">
+    <span class="om-sheet__grabber" aria-hidden="true"></span>
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <h2 class="om-display om-display-md" id="del-title">¿Eliminar?</h2>
+      <p id="del-desc" style="margin: 0; font-size: 16px; line-height: 24px; color: var(--text-muted)">Esta acción no se puede deshacer.</p>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 12px">
+      <a class="om-btn om-btn--filled om-btn--destructive om-btn--lg om-btn--full om-link" href="Main{{sfx}}.dc.html">Eliminar</a>
+      <a class="om-btn om-btn--outline om-btn--lg om-btn--full om-link" href="Main{{sfx}}.dc.html">Cancelar</a>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var tema = this.props.tema ?? 'light';
+    return { tema: tema, sfx: tema === 'dark' ? '-oscuro' : '' };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Comidas · Historial</title>
+    <script src="../_shared/support.js"></script>
+    <link rel="stylesheet" href="../_shared/omni-theme.css" />
+    <link rel="stylesheet" href="./comidas.css" />
+  </head>
+  <body>
+    <x-dc>
+      <helmet>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap" />
+        <style>
+          body {
+            margin: 0;
+          }
+          a {
+            color: inherit;
+          }
+          a:hover {
+            color: inherit;
+          }
+          a.om-btn--filled.om-link,
+          a.om-btn--filled.om-link:hover {
+            color: var(--on-primary-fill);
+          }
+          a.om-btn--light.om-link,
+          a.om-btn--light.om-link:hover {
+            color: var(--on-primary-surface);
+          }
+          a.om-btn--outline.om-link,
+          a.om-btn--outline.om-link:hover,
+          a.om-btn--subtle.om-link,
+          a.om-btn--subtle.om-link:hover {
+            color: var(--primary);
+          }
+          a.om-btn--destructive.om-btn--filled.om-link,
+          a.om-btn--destructive.om-btn--filled.om-link:hover {
+            color: var(--on-destructive-fill);
+          }
+          a.om-btn--destructive.om-btn--outline.om-link,
+          a.om-btn--destructive.om-btn--outline.om-link:hover {
+            color: var(--destructive);
+          }
+          a.om-fab.om-link,
+          a.om-fab.om-link:hover {
+            color: var(--on-primary-fill);
+          }
+          a.om-iconbtn--light.om-link,
+          a.om-iconbtn--light.om-link:hover {
+            color: var(--on-primary-surface);
+          }
+          a.om-iconbtn--filled.om-link,
+          a.om-iconbtn--filled.om-link:hover {
+            color: var(--on-primary-fill);
+          }
+          a.om-tab.om-link {
+            color: var(--text-muted);
+          }
+          a.om-tab[aria-current="page"].om-link {
+            color: var(--on-primary-surface);
+          }
+          a.co-action--danger,
+          a.co-action--danger:hover {
+            color: var(--destructive);
+          }
+          a.om-navitem--soon.om-link {
+            color: var(--text-muted);
+          }
+          a.om-navitem[aria-current="page"].om-link {
+            color: var(--on-primary-surface);
+          }
+        </style>
+      </helmet>
+      <div class="om-screen" data-theme="{{tema}}">
+<div class="co-stack">
+<header class="om-header" style="align-items: center">
+  <a class="om-iconbtn om-iconbtn--glass om-link" href="Mas{{sfx}}.dc.html" aria-label="Volver"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"></path></svg></a>
+  <div class="om-header__titles"><h1 class="om-display om-display-md">¿Qué <em>comemos?</em></h1><span class="om-header__sub">Lo que comieron, del más nuevo al más viejo</span></div>
+</header>
+<nav class="om-segmented co-tabsbar" aria-label="Secciones de Comidas"><a class="om-link" href="Main{{sfx}}.dc.html" style="flex: 1; display: flex; align-items: center; justify-content: center; height: 40px; border-radius: var(--radius-full); font-size: 14px; font-weight: 600; text-decoration: none; color: var(--text-muted)">Hoy</a><a class="om-link" href="Catalogo{{sfx}}.dc.html" style="flex: 1; display: flex; align-items: center; justify-content: center; height: 40px; border-radius: var(--radius-full); font-size: 14px; font-weight: 600; text-decoration: none; color: var(--text-muted)">Catálogo</a><a class="om-link" href="Historial{{sfx}}.dc.html" style="flex: 1; display: flex; align-items: center; justify-content: center; height: 40px; border-radius: var(--radius-full); font-size: 14px; font-weight: 700; text-decoration: none; background: var(--primary-surface); color: var(--on-primary-surface)" aria-current="page">Historial</a></nav>
+
+<a class="om-btn om-btn--outline om-btn--full om-link" href="Hist-pasada{{sfx}}.dc.html"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path d="M12 5v14M5 12h14"></path></svg>Cargar comida pasada</a>
+<div class="co-list" style="gap: 12px"><section class="om-card" style="padding: 8px 16px" aria-label="Hoy · lunes 30/11"><div class="co-dayhead" style="padding-top: 8px"><span class="om-overline">Hoy · lunes 30/11</span></div><div class="co-today"><a class="co-slot om-link" href="Hist-acciones{{sfx}}.dc.html" aria-label="Opciones de almuerzo: Fideos con tuco"><span class="co-slot__label">Almuerzo</span><span class="co-slot__body"><span class="co-slot__name">Fideos con tuco</span><span class="co-slot__meta">Registró Ana</span></span><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" style="color: var(--text-muted)"><path d="m9 6 6 6-6 6"></path></svg></a><div class="co-slot"><span class="co-slot__label">Cena</span><span class="co-slot__body"><span class="co-slot__name co-slot__name--empty">Sin registrar</span></span><a class="om-btn om-btn--subtle om-btn--sm om-link" href="Hist-pasada{{sfx}}.dc.html">Cargar</a></div></div></section><section class="om-card" style="padding: 8px 16px" aria-label="Domingo 29/11"><div class="co-dayhead" style="padding-top: 8px"><span class="om-overline">Domingo 29/11</span></div><div class="co-today"><a class="co-slot om-link" href="Hist-acciones{{sfx}}.dc.html" aria-label="Opciones de almuerzo: Asado en familia"><span class="co-slot__label">Almuerzo</span><span class="co-slot__body"><span class="co-slot__name">Asado en familia</span><span class="co-slot__meta"><span class="om-badge om-badge--dimmed">Fuera del catálogo</span>Registró Ana</span></span><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" style="color: var(--text-muted)"><path d="m9 6 6 6-6 6"></path></svg></a><a class="co-slot om-link" href="Hist-acciones{{sfx}}.dc.html" aria-label="Opciones de cena: Guiso de lentejas"><span class="co-slot__label">Cena</span><span class="co-slot__body"><span class="co-slot__name">Guiso de lentejas</span><span class="co-slot__meta"><span class="om-badge om-badge--accent">Dejó sobras</span>Registraste vos</span></span><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" style="color: var(--text-muted)"><path d="m9 6 6 6-6 6"></path></svg></a></div></section><section class="om-card" style="padding: 8px 16px" aria-label="Sábado 28/11"><div class="co-dayhead" style="padding-top: 8px"><span class="om-overline">Sábado 28/11</span></div><div class="co-today"><a class="co-slot om-link" href="Hist-acciones{{sfx}}.dc.html" aria-label="Opciones de almuerzo: Salteada"><span class="co-slot__label">Almuerzo</span><span class="co-slot__body"><span class="co-slot__name">Salteada</span><span class="co-slot__meta"><span class="om-badge om-badge--dimmed">Salteada</span>Registró Ana</span></span><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" style="color: var(--text-muted)"><path d="m9 6 6 6-6 6"></path></svg></a><a class="co-slot om-link" href="Hist-acciones{{sfx}}.dc.html" aria-label="Opciones de cena: Hamburguesas"><span class="co-slot__label">Cena</span><span class="co-slot__body"><span class="co-slot__name">Hamburguesas</span><span class="co-slot__meta"><span class="om-badge om-badge--destructive">Cheat meal</span>Registraste vos</span></span><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" style="color: var(--text-muted)"><path d="m9 6 6 6-6 6"></path></svg></a></div></section><section class="om-card" style="padding: 8px 16px" aria-label="Viernes 27/11"><div class="co-dayhead" style="padding-top: 8px"><span class="om-overline">Viernes 27/11</span></div><div class="co-today"><a class="co-slot om-link" href="Hist-acciones{{sfx}}.dc.html" aria-label="Opciones de almuerzo: Ensalada César con pollo"><span class="co-slot__label">Almuerzo</span><span class="co-slot__body"><span class="co-slot__name">Ensalada César con pollo</span><span class="co-slot__meta">Registró Ana</span></span><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" style="color: var(--text-muted)"><path d="m9 6 6 6-6 6"></path></svg></a><a class="co-slot om-link" href="Hist-acciones{{sfx}}.dc.html" aria-label="Opciones de cena: Pollo al horno con papas"><span class="co-slot__label">Cena</span><span class="co-slot__body"><span class="co-slot__name">Pollo al horno con papas</span><span class="co-slot__meta"><span class="om-badge om-badge--brand">De sobras</span>Registraste vos</span></span><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" style="color: var(--text-muted)"><path d="m9 6 6 6-6 6"></path></svg></a></div></section></div>
+<button type="button" class="om-btn om-btn--subtle om-btn--full">Ver más</button>
+</div>
+      </div>
+    </x-dc>
+    <script
+      type="text/x-dc"
+      data-dc-script
+      data-props='{"tema":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":844}}'
+    >
+      class Component extends DCLogic {
+        renderVals() {
+          var tema = this.props.tema ?? 'light';
+          return { tema: tema, sfx: tema === 'dark' ? '-oscuro' : '' };
+        }
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Inicio · sin efemérides</title>
+<script src="../_shared/support.js"></script>
+<link rel="stylesheet" href="../_shared/omni-theme.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{color:inherit}
+.om-hl-src{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin:-4px -8px -4px 0;border-radius:var(--radius-full);flex:none}
+.om-hl-src:focus-visible{outline:2px solid var(--brand-9);outline-offset:2px}
+.om-greet{display:flex;flex-direction:column;gap:4px;margin:0;font-weight:inherit}
+.hm-w{display:flex;flex-direction:column;gap:12px}
+.hm-w__row{display:flex;align-items:center;gap:12px}
+.hm-w__chip{width:44px;height:44px;border-radius:var(--radius-full);display:flex;align-items:center;justify-content:center;flex:none;background:var(--primary-surface);color:var(--primary)}
+.hm-w__chip--web{background:var(--surface)}
+.hm-w__chip--error{background:var(--destructive-surface);color:var(--destructive)}
+.hm-w__col{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.hm-w__small{font-size:12px;line-height:16px;font-weight:500;color:var(--text-muted)}
+.hm-w__strong{font-size:14px;line-height:20px;font-weight:600}
+.hm-w__temp{font-family:var(--font-display);font-size:28px;line-height:32px;font-weight:700;color:var(--primary)}
+.hm-w__attr{margin:0;font-size:12px;line-height:16px;color:var(--text-muted)}
+.hm-w__attr a{text-decoration:underline}
+.hm-web{box-sizing:border-box;padding:16px;border-radius:var(--radius-lg);border:1px solid var(--border-subtle);background:var(--primary-surface);display:flex;flex-direction:column;justify-content:center}
+</style>
+</helmet>
+<div class="om-screen" data-theme="{{tema}}">
+  <div style="position: absolute; inset: 0; overflow-y: auto; padding: 56px 20px 128px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px">
+    <section class="om-card" aria-label="Inicio">
+      <h1 class="om-greet">
+        <span style="font-size: 16px; line-height: 24px; font-weight: 500; color: var(--text-muted)">Buenas tardes</span>
+        <span class="om-display om-display-lg" style="color: var(--primary)">Ana</span>
+      </h1>
+
+      <div class="om-highlight">
+        <div class="om-highlight__body" style="min-height: 60px">
+          <span class="om-highlight__chip"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M4 20 9 7l8 8z"></path><path d="M14 4v2M19 9h2M17 6l1.5-1.5"></path></svg></span>
+          <div style="display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0">
+            <span style="font-size: 16px; line-height: 24px; font-weight: 700">Efemérides de hoy</span>
+            <span style="font-size: 14px; line-height: 20px; font-weight: 600">Hoy no hay efemérides registradas</span>
+          </div>
+          <a class="om-hl-src" href="https://es.wikipedia.org/wiki/18_de_octubre#Celebraciones" target="_blank" rel="noopener noreferrer" aria-label="Ver efemérides de hoy en Wikipedia"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M14 4h6v6M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a>
+        </div>
+      </div>
+    </section>
+    <section class="om-card hm-w" aria-label="Clima"><div class="hm-w__row"><span class="hm-w__chip"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" style="width: 24px; height: 24px"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></span><span class="hm-w__col"><span class="hm-w__small">Córdoba · Ahora</span><span class="hm-w__strong">Despejado</span></span><span style="display: flex; flex-direction: column; align-items: flex-end; gap: 2px; flex: none"><span class="hm-w__temp">22°</span><span class="hm-w__small">Máx 26° · Mín 14°</span></span></div><p class="hm-w__attr">Datos: <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a></p></section>
+    <section class="om-card" aria-labelledby="xw-media" style="gap: 4px">
+        <div style="display: flex; align-items: center; gap: 8px">
+          <h3 class="om-card__title" id="xw-media" style="flex: 1">Seguís viendo</h3>
+          <a class="om-btn om-btn--subtle om-link" href="#" style="padding: 0 8px">Ver todo</a>
+        </div>
+        <a class="om-listrow om-link" href="#">
+          <span class="om-poster" aria-hidden="true" style="width: 40px; height: 60px"></span>
+          <span class="om-listrow__titles"><span class="om-listrow__title">[Serie que estás viendo]</span><span class="om-listrow__sub">Serie</span></span>
+          <span class="om-pill om-pill--watching" style="cursor: inherit">Viendo</span>
+        </a>
+        <a class="om-listrow om-link" href="#">
+          <span class="om-poster" aria-hidden="true" style="width: 40px; height: 60px"></span>
+          <span class="om-listrow__titles"><span class="om-listrow__title">[Película que estás viendo]</span><span class="om-listrow__sub">Película</span></span>
+          <span class="om-pill om-pill--watching" style="cursor: inherit">Viendo</span>
+        </a>
+      </section>
+  </div>
+
+  <div class="om-tabdock">
+    <nav class="om-tabbar" aria-label="Principal">
+      <a class="om-tab" href="Main{{sfx}}.dc.html" aria-current="page"><span class="om-tab__pill"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"></path></svg></span>Inicio</a>
+      <a class="om-tab" href="#"><span class="om-tab__pill"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m10 9 5 3-5 3z"></path></svg></span>Media</a>
+      <a class="om-tab" href="#"><span class="om-tab__pill"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16v13H4zM8 7V4h8v3"></path></svg></span>Alacena</a>
+      <a class="om-tab" href="#"><span class="om-tab__pill"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.2"></circle><circle cx="12" cy="12" r="1.2"></circle><circle cx="19" cy="12" r="1.2"></circle></svg></span>Más</a>
+    </nav>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var tema = this.props.tema ?? 'light';
+    return { tema: tema, sfx: tema === 'dark' ? '-oscuro' : '' };
+  }
+}
+</script>
+</body>
+</html>

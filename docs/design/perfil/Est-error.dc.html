@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Mi Perfil · error</title>
+<script src="../_shared/support.js"></script>
+<link rel="stylesheet" href="../_shared/omni-theme.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{color:inherit}
+</style>
+</helmet>
+<div class="om-screen" data-theme="{{tema}}">
+  <div style="padding: 56px 20px 0; display: flex; flex-direction: column; gap: 16px">
+    <header class="om-header">
+      <a class="om-iconbtn om-iconbtn--glass" href="Main{{sfx}}.dc.html" aria-label="Volver a Más"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M15 6l-6 6 6 6"></path></svg></a>
+      <div class="om-header__titles">
+        <h1 class="om-display om-display-lg">Mi <em>Perfil</em></h1>
+        <span class="om-header__sub">Gestioná tu información personal y preferencias</span>
+      </div>
+    </header>
+    <div class="om-card" role="alert" style="margin-top: 48px">
+      <div class="om-state" style="padding: 16px 8px">
+        <span class="om-state__icon om-state__icon--error"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="28" height="28" style="width: 28px; height: 28px"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16.5v.5"></path></svg></span>
+        <h2 class="om-state__title">No se pudo cargar tu perfil</h2>
+        <button type="button" class="om-btn om-btn--outline om-btn--destructive om-btn--full" style="margin-top: 8px" aria-busy="{{busy}}" onClick="{{retry}}">
+          <sc-if value="{{retrying}}" hint-placeholder-val="{{ false }}"><span class="om-spinner" aria-hidden="true"></span><span class="om-sr">Reintentando</span></sc-if>
+          <sc-if value="{{idle}}" hint-placeholder-val="{{ true }}">Reintentar</sc-if>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { retrying: false };
+  }
+  componentWillUnmount() {
+    clearTimeout(this.timer);
+  }
+  renderVals() {
+    var self = this;
+    var tema = this.props.tema ?? 'light';
+    return {
+      tema: tema,
+      sfx: tema === 'dark' ? '-oscuro' : '',
+      retrying: this.state.retrying,
+      idle: !this.state.retrying,
+      busy: this.state.retrying ? 'true' : 'false',
+      retry: function () {
+        self.setState({ retrying: true });
+        self.timer = setTimeout(function () { self.setState({ retrying: false }); }, 1200);
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

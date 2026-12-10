@@ -17,7 +17,7 @@ Cada app tiene su propio `CLAUDE.md` con sus convenciones; se carga al trabajar 
 | `packages/shared/`      | Zod + tipos (`@omni/shared`)                            |
 | `docs/`                 | Índice en `docs/README.md`                              |
 | `.claude/agents/`       | Subagents: `review` (read-only), `qa` (E2E)             |
-| `.claude/commands/`     | `/verify`, `/review`, `/new-feature`                    |
+| `.claude/commands/`     | `/verify`, `/review`, `/new-feature`, `/design-export`  |
 | `.claude/skills/`       | `swr-hooks` (propia) + Mantine/Supabase (terceros, CLI) |
 | `.claude/settings.json` | Permisos y hook de Prettier                             |
 | `.mcp.json`             | MCP: `supabase`, `codegraph`, `mantine`, `playwright`   |
@@ -80,16 +80,17 @@ Las de Mantine/Supabase son de terceros: se actualizan con `npx skills add … -
 
 ## Documentación
 
-| Doc                                                                                                      | Uso                     |
-| -------------------------------------------------------------------------------------------------------- | ----------------------- |
-| [docs/README.md](docs/README.md)                                                                         | Índice por carpetas     |
-| [docs/architecture.md](docs/architecture.md)                                                             | Estructura + auth dual  |
-| [docs/design-system.md](docs/design-system.md)                                                           | Paleta, tokens, paridad |
-| [docs/web/tooling.md](docs/web/tooling.md) / [mobile/tooling.md](docs/mobile/tooling.md)                 | Scripts                 |
-| [docs/web/new-feature.md](docs/web/new-feature.md) / [mobile/new-feature.md](docs/mobile/new-feature.md) | Checklists              |
-| [docs/product/project-management.md](docs/product/project-management.md)                                 | Omni Roadmap / issues   |
-| [docs/api/route-testing.md](docs/api/route-testing.md)                                                   | Integración de API      |
-| [docs/tooling/e2e.md](docs/tooling/e2e.md)                                                               | Suite E2E de la web     |
+| Doc                                                                                                      | Uso                                              |
+| -------------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
+| [docs/README.md](docs/README.md)                                                                         | Índice por carpetas                              |
+| [docs/architecture.md](docs/architecture.md)                                                             | Estructura + auth dual                           |
+| [docs/design-system.md](docs/design-system.md)                                                           | Paleta, tokens, paridad                          |
+| [docs/design/README.md](docs/design/README.md)                                                           | Canvas por módulo (boards, capturas, decisiones) |
+| [docs/web/tooling.md](docs/web/tooling.md) / [mobile/tooling.md](docs/mobile/tooling.md)                 | Scripts                                          |
+| [docs/web/new-feature.md](docs/web/new-feature.md) / [mobile/new-feature.md](docs/mobile/new-feature.md) | Checklists                                       |
+| [docs/product/project-management.md](docs/product/project-management.md)                                 | Omni Roadmap / issues                            |
+| [docs/api/route-testing.md](docs/api/route-testing.md)                                                   | Integración de API                               |
+| [docs/tooling/e2e.md](docs/tooling/e2e.md)                                                               | Suite E2E de la web                              |
 
 ---
 

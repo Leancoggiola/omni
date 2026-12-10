@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Web · Login</title>
+<script src="../_shared/support.js"></script>
+<link rel="stylesheet" href="../_shared/omni-theme.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{color:inherit}
+.wl-page{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:16px}
+.wl-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none;filter:blur(60px)}
+.wl-blob{position:absolute;border-radius:50%;opacity:.65;animation:wl-drift 10s infinite alternate ease-in-out}
+[data-theme="dark"] .wl-blob{opacity:.28}
+.wl-blob--1{width:600px;height:600px;background:var(--brand-4);top:-150px;left:-100px}
+.wl-blob--2{width:500px;height:500px;background:var(--terracotta-6);bottom:-100px;right:-48px;animation-duration:8s;animation-delay:-2s}
+.wl-blob--3{width:400px;height:400px;background:var(--brand-3);top:15%;right:15%;animation-duration:6s}
+@media (max-width:480px){.wl-blob{width:300px;height:300px}}
+@keyframes wl-drift{0%{transform:translate(0,0) scale(1) rotate(0deg)}50%{transform:translate(60px,100px) scale(1.1) rotate(45deg)}100%{transform:translate(-150px,50px) scale(1) rotate(90deg)}}
+.wl-main{position:relative;width:100%;display:flex;justify-content:center}
+.wl-card{position:relative;width:100%;max-width:400px;gap:24px}
+.wl-logo{align-self:center;width:84px;height:84px;box-sizing:border-box;padding:4px;border-radius:var(--radius-lg);border:1px solid var(--border-subtle);background:var(--surface);box-shadow:var(--shadow-card);overflow:hidden}
+.wl-logo img{display:block;width:100%;height:100%;object-fit:contain}
+.wl-title{font-size:28px;line-height:32px;text-align:center}
+.wl-form{display:flex;flex-direction:column;gap:16px;margin:0}
+.wl-pass{padding-right:48px;letter-spacing:2px}
+.wl-eye{right:0;color:var(--text-muted)}
+@media (prefers-reduced-motion:reduce){.wl-blob{animation:none}}
+.om-spinner{animation:lg-spin .8s linear infinite}
+@keyframes lg-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.om-spinner{animation:none}}
+</style>
+</helmet>
+<div class="om-page wl-page" data-theme="{{tema}}">
+  <div class="wl-bg" aria-hidden="true"><span class="wl-blob wl-blob--1"></span><span class="wl-blob wl-blob--2"></span><span class="wl-blob wl-blob--3"></span></div>
+  <main class="wl-main">
+    <section class="om-card wl-card" aria-label="Ingreso">
+      <div class="wl-logo"><img src="../_shared/logo.png" alt=""></div>
+      <h1 class="om-display wl-title">¡Te damos la bienvenida a <em>Omni</em>!</h1>
+
+      <sc-if value="{{hasServer}}" hint-placeholder-val="{{ false }}">
+        <div class="om-banner om-banner--destructive" role="alert" style="align-items: center">
+          <svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16.5v.5"></path></svg>
+          <p>{{server}}</p>
+        </div>
+      </sc-if>
+
+      <form class="wl-form" novalidate onSubmit="{{submit}}">
+        <div class="om-field">
+          <label class="om-label" for="wl-user">Usuario</label>
+          <input class="{{userCls}}" id="wl-user" autocomplete="username" autocapitalize="none" spellcheck="false" aria-invalid="{{userInvalid}}" aria-describedby="wl-user-err" value="{{user}}" onChange="{{onUser}}">
+          <sc-if value="{{hasUserErr}}" hint-placeholder-val="{{ false }}">
+            <span class="om-error" id="wl-user-err">{{userErr}}</span>
+          </sc-if>
+        </div>
+        <div class="om-field">
+          <label class="om-label" for="wl-pass">Contraseña</label>
+          <div class="om-input-wrap">
+            <input class="{{passCls}}" id="wl-pass" type="{{passType}}" autocomplete="current-password" aria-invalid="{{passInvalid}}" aria-describedby="wl-pass-err" value="{{pass}}" onChange="{{onPass}}">
+            <button type="button" class="om-iconbtn om-input-trailing wl-eye" aria-label="Mostrar contraseña" aria-pressed="{{showStr}}" onClick="{{toggleEye}}">
+              <sc-if value="{{hidden}}" hint-placeholder-val="{{ true }}"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></sc-if>
+              <sc-if value="{{shown}}" hint-placeholder-val="{{ false }}"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4M6.6 6.6A17 17 0 0 0 2 12s3.6 7 10 7a9.6 9.6 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"></path></svg></sc-if>
+            </button>
+          </div>
+          <sc-if value="{{hasPassErr}}" hint-placeholder-val="{{ false }}">
+            <span class="om-error" id="wl-pass-err">{{passErr}}</span>
+          </sc-if>
+        </div>
+        <sc-if value="{{loading}}" hint-placeholder-val="{{ false }}">
+          <button type="button" class="om-btn om-btn--filled om-btn--lg om-btn--full" aria-disabled="true" aria-busy="true"><span class="om-spinner" aria-hidden="true"></span><span class="om-sr">Ingresando</span></button>
+        </sc-if>
+        <sc-if value="{{idle}}" hint-placeholder-val="{{ true }}">
+          <button type="submit" class="om-btn om-btn--filled om-btn--lg om-btn--full">Ingresar</button>
+        </sc-if>
+      </form>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":980}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { user: '', pass: '', show: false, errors: {}, loading: false, server: null };
+    this.timer = null;
+  }
+  componentWillUnmount() {
+    if (this.timer) clearTimeout(this.timer);
+  }
+  renderVals() {
+    var self = this;
+    var s = this.state;
+    var tema = this.props.tema ?? 'light';
+    function validate(user, pass) {
+      var e = {};
+      if (user.length < 6) e.user = 'Debe tener al menos 6 caracteres';
+      else if (user.length > 20) e.user = 'No puede tener más de 20 caracteres';
+      else if (!/^[a-zA-Z0-9]+$/.test(user)) e.user = 'Solo se permiten letras y números';
+      if (pass.length < 1) e.pass = 'La contraseña es requerida';
+      return e;
+    }
+    var submit = function (ev) {
+      if (ev && ev.preventDefault) ev.preventDefault();
+      if (self.state.loading) return;
+      var e = validate(self.state.user, self.state.pass);
+      if (e.user || e.pass) {
+        self.setState({ errors: e });
+        return;
+      }
+      self.setState({ errors: {}, loading: true, server: null });
+      self.timer = setTimeout(function () {
+        self.timer = null;
+        self.setState({ loading: false, server: 'Credenciales inválidas' });
+      }, 1400);
+    };
+    var hasUserErr = !!s.errors.user;
+    var hasPassErr = !!s.errors.pass;
+    return {
+      tema: tema,
+      sfx: tema === 'dark' ? '-oscuro' : '',
+      user: s.user,
+      pass: s.pass,
+      onUser: function (ev) {
+        var er = Object.assign({}, self.state.errors);
+        delete er.user;
+        self.setState({ user: ev.target.value, errors: er });
+      },
+      onPass: function (ev) {
+        var er = Object.assign({}, self.state.errors);
+        delete er.pass;
+        self.setState({ pass: ev.target.value, errors: er });
+      },
+      toggleEye: function () { self.setState({ show: !self.state.show }); },
+      passType: s.show ? 'text' : 'password',
+      showStr: s.show ? 'true' : 'false',
+      shown: s.show,
+      hidden: !s.show,
+      hasUserErr: hasUserErr,
+      hasPassErr: hasPassErr,
+      userErr: s.errors.user || '',
+      passErr: s.errors.pass || '',
+      userInvalid: hasUserErr ? 'true' : 'false',
+      passInvalid: hasPassErr ? 'true' : 'false',
+      userCls: 'om-input' + (hasUserErr ? ' om-input--error' : ''),
+      passCls: 'om-input wl-pass' + (hasPassErr ? ' om-input--error' : ''),
+      hasServer: !!s.server,
+      server: s.server || '',
+      loading: s.loading,
+      idle: !s.loading,
+      submit: submit
+    };
+  }
+}
+</script>
+</body>
+</html>

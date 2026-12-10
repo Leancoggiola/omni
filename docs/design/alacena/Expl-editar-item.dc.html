@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Propuesta · Editar o destildar ítem</title>
+    <script src="../_shared/support.js"></script>
+    <link rel="stylesheet" href="../_shared/omni-theme.css" />
+    <link rel="stylesheet" href="./alacena.css" />
+  </head>
+  <body>
+    <x-dc>
+      <helmet>
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap"
+        />
+        <style>
+          body {
+            margin: 0;
+          }
+          a {
+            color: inherit;
+          }
+          a:hover {
+            color: inherit;
+          }
+a.om-btn--filled.om-link,a.om-btn--filled.om-link:hover{color:var(--on-primary-fill)}a.om-btn--light.om-link,a.om-btn--light.om-link:hover{color:var(--on-primary-surface)}a.om-btn--outline.om-link,a.om-btn--outline.om-link:hover,a.om-btn--subtle.om-link,a.om-btn--subtle.om-link:hover{color:var(--primary)}a.om-btn--destructive.om-btn--filled.om-link,a.om-btn--destructive.om-btn--filled.om-link:hover{color:var(--on-destructive-fill)}a.om-btn--destructive.om-btn--outline.om-link,a.om-btn--destructive.om-btn--outline.om-link:hover{color:var(--destructive)}a.om-btn--success.om-btn--filled.om-link,a.om-btn--success.om-btn--filled.om-link:hover{color:var(--on-success-fill)}a.om-fab.om-link,a.om-fab.om-link:hover{color:var(--on-primary-fill)}a.om-iconbtn--light.om-link,a.om-iconbtn--light.om-link:hover{color:var(--on-primary-surface)}
+
+        </style>
+      </helmet>
+      <div class="om-screen" data-theme="{{tema}}">
+        <div style="position: absolute; inset: 0" aria-hidden="true">
+          <dc-import
+            name="Lista"
+            tema="{{tema}}"
+            hint-size="390px,844px"
+          ></dc-import>
+        </div>
+        <div class="om-scrim"></div>
+        <section
+          class="om-sheet al-sheet"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="ei-title"
+          style="gap: 16px"
+        >
+          <span class="om-sheet__grabber" aria-hidden="true"></span>
+          <div class="al-sheethead">
+            <div style="min-width: 0">
+              <h2 class="om-display om-display-md" id="ei-title">
+                Editar ítem
+              </h2>
+              <span
+                class="om-caption"
+                style="font-size: 14px; line-height: 20px"
+                >Café molido</span
+              >
+            </div>
+            <span class="om-badge om-badge--accent om-badge--md"
+              >Propuesta</span
+            >
+          </div>
+
+          <div class="al-stepper" role="group" aria-label="Cantidad a comprar">
+            <button
+              type="button"
+              class="om-iconbtn om-iconbtn--filled"
+              aria-label="Restar uno"
+            >
+              <svg
+                class="om-icon"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                style="stroke-width: 2.4"
+              >
+                <path d="M5 12h14"></path>
+              </svg>
+            </button>
+            <div class="al-stepper__n" role="status" aria-live="polite">
+              2<small>paquetes a comprar</small>
+            </div>
+            <button
+              type="button"
+              class="om-iconbtn om-iconbtn--filled"
+              aria-label="Sumar uno"
+            >
+              <svg
+                class="om-icon"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                style="stroke-width: 2.4"
+              >
+                <path d="M12 5v14M5 12h14"></path>
+              </svg>
+            </button>
+          </div>
+
+          <a
+            class="om-btn om-btn--filled om-btn--lg om-btn--full om-link"
+            href="Lista{{sfx}}.dc.html"
+            >Guardar cambios</a
+          >
+
+          <hr class="om-divider" />
+          <div class="al-banner-row">
+            <span class="al-body"
+              ><span class="al-name">Detergente</span
+              ><span class="al-meta">Comprado · 1 unidad</span></span
+            >
+            <button type="button" class="om-btn om-btn--outline">
+              Volver a la lista
+            </button>
+          </div>
+          <p class="al-note">
+            Destildar no resta lo que ya se sumó a la alacena: hay que decidir
+            si debe revertir el stock.
+          </p>
+        </section>
+      </div>
+    </x-dc>
+    <script
+      type="text/x-dc"
+      data-dc-script
+      data-props='{"tema":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":844}}'
+    >
+      class Component extends DCLogic {
+        renderVals() {
+          var tema = this.props.tema ?? 'light';
+          return { tema: tema, sfx: tema === 'dark' ? '-oscuro' : '' };
+        }
+      }
+    </script>
+  </body>
+</html>

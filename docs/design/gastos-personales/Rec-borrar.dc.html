@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Gastos · Borrar recordatorio</title>
+    <script src="../_shared/support.js"></script>
+    <link rel="stylesheet" href="../_shared/omni-theme.css" />
+    <link rel="stylesheet" href="./gastos.css" />
+  </head>
+  <body>
+    <x-dc>
+      <helmet>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap" />
+        <style>
+          body {
+            margin: 0;
+          }
+          a {
+            color: inherit;
+          }
+          a:hover {
+            color: inherit;
+          }
+          a.om-btn--filled.om-link,
+          a.om-btn--filled.om-link:hover {
+            color: var(--on-primary-fill);
+          }
+          a.om-btn--light.om-link,
+          a.om-btn--light.om-link:hover {
+            color: var(--on-primary-surface);
+          }
+          a.om-btn--outline.om-link,
+          a.om-btn--outline.om-link:hover,
+          a.om-btn--subtle.om-link,
+          a.om-btn--subtle.om-link:hover {
+            color: var(--primary);
+          }
+          a.om-btn--destructive.om-btn--filled.om-link,
+          a.om-btn--destructive.om-btn--filled.om-link:hover {
+            color: var(--on-destructive-fill);
+          }
+          a.om-btn--destructive.om-btn--outline.om-link,
+          a.om-btn--destructive.om-btn--outline.om-link:hover {
+            color: var(--destructive);
+          }
+          a.om-fab.om-link,
+          a.om-fab.om-link:hover {
+            color: var(--on-primary-fill);
+          }
+          a.om-iconbtn--light.om-link,
+          a.om-iconbtn--light.om-link:hover {
+            color: var(--on-primary-surface);
+          }
+          a.om-iconbtn--filled.om-link,
+          a.om-iconbtn--filled.om-link:hover {
+            color: var(--on-primary-fill);
+          }
+          a.om-tab.om-link {
+            color: var(--text-muted);
+          }
+          a.om-tab[aria-current="page"].om-link {
+            color: var(--on-primary-surface);
+          }
+          a.gp-action--danger,
+          a.gp-action--danger:hover {
+            color: var(--destructive);
+          }
+          a.om-navitem--soon.om-link {
+            color: var(--text-muted);
+          }
+          a.om-navitem[aria-current="page"].om-link {
+            color: var(--on-primary-surface);
+          }
+        </style>
+      </helmet>
+      <div class="om-screen" data-theme="{{tema}}">
+<div class="gp-stack">
+<header class="om-header" style="align-items: center">
+  <a class="om-iconbtn om-iconbtn--glass om-link" href="Mas{{sfx}}.dc.html" aria-label="Volver"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"></path></svg></a>
+  <div class="om-header__titles"><h1 class="om-display om-display-md">Tus <em>gastos</em></h1><span class="om-header__sub">Jueves 10/12</span></div>
+</header>
+<nav class="om-segmented gp-tabsbar" aria-label="Secciones de Gastos"><a class="om-link" href="Main{{sfx}}.dc.html" style="flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; height: 40px; border-radius: var(--radius-full); font-size: 14px; font-weight: 600; text-decoration: none; color: var(--text-muted)">Gastos</a><a class="om-link" href="Recordatorios{{sfx}}.dc.html" style="flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; height: 40px; border-radius: var(--radius-full); font-size: 14px; font-weight: 700; text-decoration: none; background: var(--primary-surface); color: var(--on-primary-surface)" aria-current="page">Recordatorios <span class="om-badge om-badge--destructive" aria-label="1 vencido">1</span></a></nav>
+
+<div class="om-segmented" role="tablist" aria-label="Estado de los recordatorios"><a class="om-link" href="Recordatorios{{sfx}}.dc.html" role="tab" aria-selected="true" style="flex: 1; display: flex; align-items: center; justify-content: center; height: 36px; border-radius: var(--radius-full); font-size: 14px; font-weight: 700; text-decoration: none; background: var(--surface); color: var(--text); box-shadow: var(--shadow-card)">Pendientes · 4</a><a class="om-link" href="Rec-completados{{sfx}}.dc.html" role="tab" aria-selected="false" style="flex: 1; display: flex; align-items: center; justify-content: center; height: 36px; border-radius: var(--radius-full); font-size: 14px; font-weight: 600; text-decoration: none; color: var(--text-muted)">Completados</a></div><div class="gp-list" style="gap: 8px"><div class="om-card om-card--solid gp-row"><span class="gp-tile" aria-hidden="true" style="background: var(--destructive-surface); color: var(--destructive)"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"></path></svg></span><a class="gp-body om-link" href="Rec-acciones{{sfx}}.dc.html" aria-label="Opciones de Internet"><span class="gp-name">Internet</span><span class="gp-meta">08/12 · Mensual · Alta</span></a><span class="gp-due gp-due--over">Venció hace 2 días</span></div><div class="om-card om-card--solid gp-row"><span class="gp-tile" aria-hidden="true"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"></path></svg></span><a class="gp-body om-link" href="Rec-acciones{{sfx}}.dc.html" aria-label="Opciones de Tarjeta de crédito"><span class="gp-name">Tarjeta de crédito</span><span class="gp-meta">10/12 · Mensual · Alta</span></a><span class="gp-due gp-due--today">Vence hoy</span></div><div class="om-card om-card--solid gp-row"><span class="gp-tile" aria-hidden="true"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"></path></svg></span><a class="gp-body om-link" href="Rec-acciones{{sfx}}.dc.html" aria-label="Opciones de Seguro del auto"><span class="gp-name">Seguro del auto</span><span class="gp-meta">15/12 · Mensual · Media</span></a><span class="gp-due">En 5 días</span></div><div class="om-card om-card--solid gp-row"><span class="gp-tile" aria-hidden="true"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"></path></svg></span><a class="gp-body om-link" href="Rec-acciones{{sfx}}.dc.html" aria-label="Opciones de Matrícula del curso"><span class="gp-name">Matrícula del curso</span><span class="gp-meta">20/01/2027 · Una vez · Baja</span></a><span class="gp-due">En 41 días</span></div></div>
+</div>
+<div class="om-scrim" aria-hidden="true"></div><section class="om-sheet gp-sheet" role="alertdialog" aria-modal="true" aria-labelledby="rb-t" aria-describedby="rb-t-d" style="gap: 12px"><span class="om-sheet__grabber" aria-hidden="true"></span><h2 class="om-display om-display-md" id="rb-t">¿Borrar Tarjeta de crédito?</h2><p class="gp-confirm__text" id="rb-t-d" style="text-align: left">Deja de figurar en tus recordatorios. Los pagos que ya registraste siguen en tus gastos.</p><div style="display: flex; flex-direction: column; gap: 12px; margin-top: 8px"><a class="om-btn om-btn--filled om-btn--lg om-btn--full om-btn--destructive om-link" href="Recordatorios{{sfx}}.dc.html">Borrar recordatorio</a><a class="om-btn om-btn--outline om-btn--lg om-btn--full om-link" href="Recordatorios{{sfx}}.dc.html">Cancelar</a></div></section>
+      </div>
+    </x-dc>
+    <script
+      type="text/x-dc"
+      data-dc-script
+      data-props='{"tema":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":844}}'
+    >
+      class Component extends DCLogic {
+        renderVals() {
+          var tema = this.props.tema ?? 'light';
+          return { tema: tema, sfx: tema === 'dark' ? '-oscuro' : '' };
+        }
+      }
+    </script>
+  </body>
+</html>

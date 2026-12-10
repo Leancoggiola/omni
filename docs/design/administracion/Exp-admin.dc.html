@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Administración mobile</title>
+<script src="../_shared/support.js"></script>
+<link rel="stylesheet" href="../_shared/omni-theme.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{color:inherit}
+a.om-btn--filled.om-link,a.om-btn--filled.om-link:hover{color:var(--on-primary-fill)}a.om-btn--light.om-link,a.om-btn--light.om-link:hover{color:var(--on-primary-surface)}a.om-btn--outline.om-link,a.om-btn--outline.om-link:hover,a.om-btn--subtle.om-link,a.om-btn--subtle.om-link:hover{color:var(--primary)}a.om-btn--destructive.om-btn--filled.om-link,a.om-btn--destructive.om-btn--filled.om-link:hover{color:var(--on-destructive-fill)}a.om-btn--destructive.om-btn--outline.om-link,a.om-btn--destructive.om-btn--outline.om-link:hover{color:var(--destructive)}a.om-btn--success.om-btn--filled.om-link,a.om-btn--success.om-btn--filled.om-link:hover{color:var(--on-success-fill)}a.om-fab.om-link,a.om-fab.om-link:hover{color:var(--on-primary-fill)}a.om-iconbtn--light.om-link,a.om-iconbtn--light.om-link:hover{color:var(--on-primary-surface)}
+</style>
+</helmet>
+<div class="om-screen" data-theme="{{tema}}">
+  <div style="padding: 56px 20px 0; display: flex; flex-direction: column; gap: 16px">
+    <header class="om-header" style="align-items: center">
+      <a class="om-iconbtn om-iconbtn--glass om-link" href="Mas-admin{{sfx}}.dc.html" aria-label="Volver a Más"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M15 6l-6 6 6 6"></path></svg></a>
+      <div class="om-header__titles">
+        <h1 class="om-display om-display-lg">Administración</h1>
+        <span class="om-header__sub">Gestión de usuarios</span>
+      </div>
+    </header>
+
+    <section class="om-card" aria-labelledby="xa-usuarios" style="padding: 16px 16px 4px; gap: 4px">
+      <div style="display: flex; align-items: baseline; gap: 8px">
+        <h2 class="om-card__title" id="xa-usuarios">Usuarios registrados</h2>
+        <span class="om-caption">5 usuarios</span>
+      </div>
+      <ul style="list-style: none; margin: 0; padding: 0">
+        <sc-for list="{{users}}" as="u" hint-placeholder-count="5">
+          <li class="om-listrow" style="gap: 12px; padding: 8px 0">
+            <span class="{{u.avatar}}">{{u.ini}}</span>
+            <div class="om-listrow__titles" style="gap: 2px">
+              <span style="font-size: 16px; line-height: 24px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{u.name}}</span>
+              <span style="display: flex; align-items: center; gap: 8px; min-width: 0">
+                <span class="{{u.badge}}">{{u.role}}</span>
+                <span class="om-caption" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">@{{u.user}} · Alta {{u.alta}}</span>
+              </span>
+            </div>
+            <sc-if value="{{u.canDelete}}" hint-placeholder-val="{{ true }}">
+              <button type="button" class="om-iconbtn" aria-label="{{u.delAria}}" style="color: var(--destructive)"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"></path></svg></button>
+            </sc-if>
+            <sc-if value="{{u.isAdmin}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="width: 44px; height: 44px; flex: none"></span></sc-if>
+          </li>
+        </sc-for>
+      </ul>
+    </section>
+  </div>
+
+  <div class="om-fabdock">
+    <a class="om-fab om-link" href="Exp-crear{{sfx}}.dc.html"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><circle cx="10" cy="8" r="4"></circle><path d="M3 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5M19 8v6M16 11h6"></path></svg>Crear usuario</a>
+  </div>
+
+  <div class="om-tabdock">
+    <nav class="om-tabbar" aria-label="Principal">
+      <a class="om-tab" href="#"><span class="om-tab__pill"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"></path></svg></span>Inicio</a>
+      <a class="om-tab" href="#"><span class="om-tab__pill"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m10 9 5 3-5 3z"></path></svg></span>Media</a>
+      <a class="om-tab" href="#"><span class="om-tab__pill"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16v13H4zM8 7V4h8v3"></path></svg></span>Alacena</a>
+      <a class="om-tab" href="Mas-admin{{sfx}}.dc.html" aria-current="page"><span class="om-tab__pill"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.2"></circle><circle cx="12" cy="12" r="1.2"></circle><circle cx="19" cy="12" r="1.2"></circle></svg></span>Más</a>
+    </nav>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var tema = this.props.tema ?? 'light';
+    var base = [
+      { ini: 'CA', name: 'Camila Acosta', user: 'camilaacosta', role: 'USER', alta: '12/10/2026', tone: ' om-avatar--terra' },
+      { ini: 'JP', name: 'Juan Pablo Ferrari', user: 'juanpablo', role: 'USER', alta: '05/10/2026', tone: ' om-avatar--plum' },
+      { ini: 'SR', name: 'Sofía Ríos', user: 'sofiarios', role: 'USER', alta: '30/09/2026', tone: ' om-avatar--slate' },
+      { ini: 'MA', name: 'Martín Álvarez', user: 'martinalvarez', role: 'USER', alta: '14/08/2026', tone: ' om-avatar--sage' },
+      { ini: 'AG', name: 'Ana Gómez', user: 'anagomez', role: 'ADMIN', alta: '02/03/2025', tone: '' }
+    ];
+    return {
+      tema: tema,
+      sfx: tema === 'dark' ? '-oscuro' : '',
+      users: base.map(function (u) {
+        var admin = u.role === 'ADMIN';
+        return {
+          ini: u.ini, name: u.name, user: u.user, alta: u.alta,
+          avatar: 'om-avatar' + u.tone,
+          role: admin ? 'Administrador' : 'Usuario',
+          badge: 'om-badge ' + (admin ? 'om-badge--accent' : 'om-badge--brand'),
+          canDelete: !admin, isAdmin: admin,
+          delAria: 'Eliminar ' + u.user
+        };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

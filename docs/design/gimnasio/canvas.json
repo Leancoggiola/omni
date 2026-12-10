@@ -1,0 +1,2502 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-11-18T12:00:00Z"
+  },
+  "title": "Omni · Gimnasio",
+  "launch": {
+    "page": "mobile",
+    "view": "canvas"
+  },
+  "pages": [
+    {
+      "id": "mobile",
+      "name": "Mobile"
+    },
+    {
+      "id": "web",
+      "name": "Web"
+    },
+    {
+      "id": "estados",
+      "name": "Estados"
+    },
+    {
+      "id": "planes",
+      "name": "Planes"
+    },
+    {
+      "id": "ejercicios",
+      "name": "Ejercicios y días"
+    },
+    {
+      "id": "peso",
+      "name": "Peso e historial"
+    },
+    {
+      "id": "catalogo",
+      "name": "Catálogo al agregar"
+    },
+    {
+      "id": "errores",
+      "name": "Errores y avisos"
+    },
+    {
+      "id": "nav",
+      "name": "Navegación"
+    }
+  ],
+  "boards": {
+    "Main.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "page": "mobile",
+      "title": "Plan por días",
+      "is_interactive": true
+    },
+    "Agregar.dc.html": {
+      "x": 470,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "page": "mobile",
+      "title": "Agregar ejercicio",
+      "is_interactive": true
+    },
+    "Peso.dc.html": {
+      "x": 940,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "page": "mobile",
+      "title": "Peso e historial",
+      "is_interactive": true
+    },
+    "Planes.dc.html": {
+      "x": 1410,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "page": "mobile",
+      "title": "Mis planes",
+      "is_interactive": true
+    },
+    "Archivado.dc.html": {
+      "x": 1880,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "page": "mobile",
+      "title": "Plan archivado",
+      "is_interactive": true
+    },
+    "Ordenar.dc.html": {
+      "x": 2350,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "page": "mobile",
+      "title": "Reordenar un día",
+      "is_interactive": true
+    },
+    "Main-oscuro.dc.html": {
+      "x": 0,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "page": "mobile",
+      "title": "Plan por días",
+      "is_interactive": true
+    },
+    "Agregar-oscuro.dc.html": {
+      "x": 470,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "page": "mobile",
+      "title": "Agregar ejercicio",
+      "is_interactive": true
+    },
+    "Peso-oscuro.dc.html": {
+      "x": 940,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "page": "mobile",
+      "title": "Peso e historial",
+      "is_interactive": true
+    },
+    "Planes-oscuro.dc.html": {
+      "x": 1410,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "page": "mobile",
+      "title": "Mis planes",
+      "is_interactive": true
+    },
+    "Archivado-oscuro.dc.html": {
+      "x": 1880,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "page": "mobile",
+      "title": "Plan archivado",
+      "is_interactive": true
+    },
+    "Ordenar-oscuro.dc.html": {
+      "x": 2350,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "page": "mobile",
+      "title": "Reordenar un día",
+      "is_interactive": true
+    },
+    "Web-plan.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 980,
+      "page": "web",
+      "title": "Plan por días",
+      "is_interactive": true
+    },
+    "Web-peso.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 980,
+      "page": "web",
+      "title": "Peso e historial",
+      "is_interactive": true
+    },
+    "Web-plan-oscuro.dc.html": {
+      "x": 0,
+      "y": 1340,
+      "w": 1440,
+      "h": 980,
+      "page": "web",
+      "title": "Plan por días",
+      "is_interactive": true
+    },
+    "Web-peso-oscuro.dc.html": {
+      "x": 1520,
+      "y": 1340,
+      "w": 1440,
+      "h": 980,
+      "page": "web",
+      "title": "Peso e historial",
+      "is_interactive": true
+    },
+    "Est-carga.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "page": "estados",
+      "title": "Cargando"
+    },
+    "Est-vacio.dc.html": {
+      "x": 470,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "page": "estados",
+      "title": "Sin planes"
+    },
+    "Est-sindias.dc.html": {
+      "x": 940,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "page": "estados",
+      "title": "Plan sin días",
+      "is_interactive": true
+    },
+    "Est-error.dc.html": {
+      "x": 1410,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "page": "estados",
+      "title": "Error al cargar"
+    },
+    "Est-conflicto.dc.html": {
+      "x": 1880,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "page": "estados",
+      "title": "Ya está en ese día (409)",
+      "is_interactive": true
+    },
+    "Est-nuevo.dc.html": {
+      "x": 2350,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "page": "estados",
+      "title": "Ejercicio nuevo",
+      "is_interactive": true
+    },
+    "Est-carga-oscuro.dc.html": {
+      "x": 0,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "page": "estados",
+      "title": "Cargando"
+    },
+    "Est-vacio-oscuro.dc.html": {
+      "x": 470,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "page": "estados",
+      "title": "Sin planes"
+    },
+    "Est-sindias-oscuro.dc.html": {
+      "x": 940,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "page": "estados",
+      "title": "Plan sin días",
+      "is_interactive": true
+    },
+    "Est-error-oscuro.dc.html": {
+      "x": 1410,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "page": "estados",
+      "title": "Error al cargar"
+    },
+    "Est-conflicto-oscuro.dc.html": {
+      "x": 1880,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "page": "estados",
+      "title": "Ya está en ese día (409)",
+      "is_interactive": true
+    },
+    "Est-nuevo-oscuro.dc.html": {
+      "x": 2350,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "page": "estados",
+      "title": "Ejercicio nuevo",
+      "is_interactive": true
+    },
+    "Web-est-carga.dc.html": {
+      "x": 0,
+      "y": 2420,
+      "w": 1440,
+      "h": 980,
+      "page": "estados",
+      "title": "Web · cargando"
+    },
+    "Web-est-error.dc.html": {
+      "x": 1520,
+      "y": 2420,
+      "w": 1440,
+      "h": 980,
+      "page": "estados",
+      "title": "Web · error"
+    },
+    "Web-est-carga-oscuro.dc.html": {
+      "x": 0,
+      "y": 3760,
+      "w": 1440,
+      "h": 980,
+      "page": "estados",
+      "title": "Web · cargando"
+    },
+    "Web-est-error-oscuro.dc.html": {
+      "x": 1520,
+      "y": 3760,
+      "w": 1440,
+      "h": 980,
+      "page": "estados",
+      "title": "Web · error"
+    },
+    "Web-agregar.dc.html": {
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 980,
+      "page": "web",
+      "title": "Agregar ejercicio",
+      "is_interactive": true
+    },
+    "Web-agregar-oscuro.dc.html": {
+      "x": 3040,
+      "y": 1340,
+      "w": 1440,
+      "h": 980,
+      "page": "web",
+      "title": "Agregar ejercicio",
+      "is_interactive": true
+    },
+    "Pl-m-nuevo.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "page": "planes",
+      "title": "Nuevo plan",
+      "is_interactive": true
+    },
+    "Pl-m-nuevo-oscuro.dc.html": {
+      "x": 0,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "page": "planes",
+      "title": "Nuevo plan",
+      "is_interactive": true
+    },
+    "Pl-m-nuevo-error.dc.html": {
+      "x": 470,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "page": "planes",
+      "title": "Nuevo plan · nombre vacío",
+      "is_interactive": true
+    },
+    "Pl-m-nuevo-error-oscuro.dc.html": {
+      "x": 470,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "page": "planes",
+      "title": "Nuevo plan · nombre vacío",
+      "is_interactive": true
+    },
+    "Pl-m-menu.dc.html": {
+      "x": 940,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "page": "planes",
+      "title": "Acciones del plan",
+      "is_interactive": true
+    },
+    "Pl-m-menu-oscuro.dc.html": {
+      "x": 940,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "page": "planes",
+      "title": "Acciones del plan",
+      "is_interactive": true
+    },
+    "Pl-m-renombrar.dc.html": {
+      "x": 1410,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "page": "planes",
+      "title": "Renombrar plan",
+      "is_interactive": true
+    },
+    "Pl-m-renombrar-oscuro.dc.html": {
+      "x": 1410,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "page": "planes",
+      "title": "Renombrar plan",
+      "is_interactive": true
+    },
+    "Pl-m-eliminar.dc.html": {
+      "x": 1880,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "page": "planes",
+      "title": "Eliminar plan",
+      "is_interactive": true
+    },
+    "Pl-m-eliminar-oscuro.dc.html": {
+      "x": 1880,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "page": "planes",
+      "title": "Eliminar plan",
+      "is_interactive": true
+    },
+    "Pl-w-menu.dc.html": {
+      "x": 0,
+      "y": 2408,
+      "w": 1440,
+      "h": 980,
+      "page": "planes",
+      "title": "Acciones del plan",
+      "is_interactive": true
+    },
+    "Pl-w-menu-oscuro.dc.html": {
+      "x": 0,
+      "y": 3748,
+      "w": 1440,
+      "h": 980,
+      "page": "planes",
+      "title": "Acciones del plan",
+      "is_interactive": true
+    },
+    "Pl-w-nuevo.dc.html": {
+      "x": 1520,
+      "y": 2408,
+      "w": 1440,
+      "h": 980,
+      "page": "planes",
+      "title": "Nuevo plan",
+      "is_interactive": true
+    },
+    "Pl-w-nuevo-oscuro.dc.html": {
+      "x": 1520,
+      "y": 3748,
+      "w": 1440,
+      "h": 980,
+      "page": "planes",
+      "title": "Nuevo plan",
+      "is_interactive": true
+    },
+    "Pl-w-nuevo-error.dc.html": {
+      "x": 3040,
+      "y": 2408,
+      "w": 1440,
+      "h": 980,
+      "page": "planes",
+      "title": "Nuevo plan · nombre vacío",
+      "is_interactive": true
+    },
+    "Pl-w-nuevo-error-oscuro.dc.html": {
+      "x": 3040,
+      "y": 3748,
+      "w": 1440,
+      "h": 980,
+      "page": "planes",
+      "title": "Nuevo plan · nombre vacío",
+      "is_interactive": true
+    },
+    "Pl-w-renombrar.dc.html": {
+      "x": 0,
+      "y": 5088,
+      "w": 1440,
+      "h": 980,
+      "page": "planes",
+      "title": "Renombrar plan",
+      "is_interactive": true
+    },
+    "Pl-w-renombrar-oscuro.dc.html": {
+      "x": 0,
+      "y": 6568,
+      "w": 1440,
+      "h": 980,
+      "page": "planes",
+      "title": "Renombrar plan",
+      "is_interactive": true
+    },
+    "Pl-w-eliminar.dc.html": {
+      "x": 1520,
+      "y": 5088,
+      "w": 1440,
+      "h": 980,
+      "page": "planes",
+      "title": "Eliminar plan",
+      "is_interactive": true
+    },
+    "Pl-w-eliminar-oscuro.dc.html": {
+      "x": 1520,
+      "y": 6568,
+      "w": 1440,
+      "h": 980,
+      "page": "planes",
+      "title": "Eliminar plan",
+      "is_interactive": true
+    },
+    "Pl-w-archivado.dc.html": {
+      "x": 3040,
+      "y": 5088,
+      "w": 1440,
+      "h": 1120,
+      "page": "planes",
+      "title": "Plan archivado",
+      "is_interactive": true
+    },
+    "Pl-w-archivado-oscuro.dc.html": {
+      "x": 3040,
+      "y": 6568,
+      "w": 1440,
+      "h": 1120,
+      "page": "planes",
+      "title": "Plan archivado",
+      "is_interactive": true
+    },
+    "Ej-m-menu.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "page": "ejercicios",
+      "title": "Opciones del ejercicio",
+      "is_interactive": true
+    },
+    "Ej-m-menu-oscuro.dc.html": {
+      "x": 0,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "page": "ejercicios",
+      "title": "Opciones del ejercicio",
+      "is_interactive": true
+    },
+    "Ej-m-editar.dc.html": {
+      "x": 470,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "page": "ejercicios",
+      "title": "Editar ejercicio",
+      "is_interactive": true
+    },
+    "Ej-m-editar-oscuro.dc.html": {
+      "x": 470,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "page": "ejercicios",
+      "title": "Editar ejercicio",
+      "is_interactive": true
+    },
+    "Ej-m-editar-409.dc.html": {
+      "x": 940,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "page": "ejercicios",
+      "title": "Editar · ya existe (409)",
+      "is_interactive": true
+    },
+    "Ej-m-editar-409-oscuro.dc.html": {
+      "x": 940,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "page": "ejercicios",
+      "title": "Editar · ya existe (409)",
+      "is_interactive": true
+    },
+    "Ej-m-mover.dc.html": {
+      "x": 1410,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "page": "ejercicios",
+      "title": "Mover de día",
+      "is_interactive": true
+    },
+    "Ej-m-mover-oscuro.dc.html": {
+      "x": 1410,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "page": "ejercicios",
+      "title": "Mover de día",
+      "is_interactive": true
+    },
+    "Ej-m-mover-409.dc.html": {
+      "x": 1880,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "page": "ejercicios",
+      "title": "Mover · ya está en ese día (409)",
+      "is_interactive": true
+    },
+    "Ej-m-mover-409-oscuro.dc.html": {
+      "x": 1880,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "page": "ejercicios",
+      "title": "Mover · ya está en ese día (409)",
+      "is_interactive": true
+    },
+    "Ej-m-quitar.dc.html": {
+      "x": 2350,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "page": "ejercicios",
+      "title": "Quitar ejercicio",
+      "is_interactive": true
+    },
+    "Ej-m-quitar-oscuro.dc.html": {
+      "x": 2350,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "page": "ejercicios",
+      "title": "Quitar ejercicio",
+      "is_interactive": true
+    },
+    "Di-m-menu.dc.html": {
+      "x": 0,
+      "y": 2408,
+      "w": 390,
+      "h": 844,
+      "page": "ejercicios",
+      "title": "Opciones del día",
+      "is_interactive": true
+    },
+    "Di-m-menu-oscuro.dc.html": {
+      "x": 0,
+      "y": 3612,
+      "w": 390,
+      "h": 844,
+      "page": "ejercicios",
+      "title": "Opciones del día",
+      "is_interactive": true
+    },
+    "Di-m-cambiar.dc.html": {
+      "x": 470,
+      "y": 2408,
+      "w": 390,
+      "h": 844,
+      "page": "ejercicios",
+      "title": "Cambiar de día",
+      "is_interactive": true
+    },
+    "Di-m-cambiar-oscuro.dc.html": {
+      "x": 470,
+      "y": 3612,
+      "w": 390,
+      "h": 844,
+      "page": "ejercicios",
+      "title": "Cambiar de día",
+      "is_interactive": true
+    },
+    "Di-m-cambiar-409.dc.html": {
+      "x": 940,
+      "y": 2408,
+      "w": 390,
+      "h": 844,
+      "page": "ejercicios",
+      "title": "Cambiar de día · ya existe (409)",
+      "is_interactive": true
+    },
+    "Di-m-cambiar-409-oscuro.dc.html": {
+      "x": 940,
+      "y": 3612,
+      "w": 390,
+      "h": 844,
+      "page": "ejercicios",
+      "title": "Cambiar de día · ya existe (409)",
+      "is_interactive": true
+    },
+    "Di-m-borrar.dc.html": {
+      "x": 1410,
+      "y": 2408,
+      "w": 390,
+      "h": 844,
+      "page": "ejercicios",
+      "title": "Borrar día",
+      "is_interactive": true
+    },
+    "Di-m-borrar-oscuro.dc.html": {
+      "x": 1410,
+      "y": 3612,
+      "w": 390,
+      "h": 844,
+      "page": "ejercicios",
+      "title": "Borrar día",
+      "is_interactive": true
+    },
+    "Di-m-ordenar-409.dc.html": {
+      "x": 1880,
+      "y": 2408,
+      "w": 390,
+      "h": 844,
+      "page": "ejercicios",
+      "title": "Reordenar · lista desactualizada (409)",
+      "is_interactive": true
+    },
+    "Di-m-ordenar-409-oscuro.dc.html": {
+      "x": 1880,
+      "y": 3612,
+      "w": 390,
+      "h": 844,
+      "page": "ejercicios",
+      "title": "Reordenar · lista desactualizada (409)",
+      "is_interactive": true
+    },
+    "Ej-w-menu.dc.html": {
+      "x": 0,
+      "y": 4816,
+      "w": 1440,
+      "h": 980,
+      "page": "ejercicios",
+      "title": "Opciones del ejercicio",
+      "is_interactive": true
+    },
+    "Ej-w-menu-oscuro.dc.html": {
+      "x": 0,
+      "y": 6156,
+      "w": 1440,
+      "h": 980,
+      "page": "ejercicios",
+      "title": "Opciones del ejercicio",
+      "is_interactive": true
+    },
+    "Ej-w-editar.dc.html": {
+      "x": 1520,
+      "y": 4816,
+      "w": 1440,
+      "h": 980,
+      "page": "ejercicios",
+      "title": "Editar ejercicio",
+      "is_interactive": true
+    },
+    "Ej-w-editar-oscuro.dc.html": {
+      "x": 1520,
+      "y": 6156,
+      "w": 1440,
+      "h": 980,
+      "page": "ejercicios",
+      "title": "Editar ejercicio",
+      "is_interactive": true
+    },
+    "Ej-w-editar-409.dc.html": {
+      "x": 3040,
+      "y": 4816,
+      "w": 1440,
+      "h": 980,
+      "page": "ejercicios",
+      "title": "Editar · ya existe (409)",
+      "is_interactive": true
+    },
+    "Ej-w-editar-409-oscuro.dc.html": {
+      "x": 3040,
+      "y": 6156,
+      "w": 1440,
+      "h": 980,
+      "page": "ejercicios",
+      "title": "Editar · ya existe (409)",
+      "is_interactive": true
+    },
+    "Ej-w-mover.dc.html": {
+      "x": 4560,
+      "y": 4816,
+      "w": 1440,
+      "h": 980,
+      "page": "ejercicios",
+      "title": "Mover de día",
+      "is_interactive": true
+    },
+    "Ej-w-mover-oscuro.dc.html": {
+      "x": 4560,
+      "y": 6156,
+      "w": 1440,
+      "h": 980,
+      "page": "ejercicios",
+      "title": "Mover de día",
+      "is_interactive": true
+    },
+    "Ej-w-mover-409.dc.html": {
+      "x": 0,
+      "y": 7496,
+      "w": 1440,
+      "h": 980,
+      "page": "ejercicios",
+      "title": "Mover · ya está en ese día (409)",
+      "is_interactive": true
+    },
+    "Ej-w-mover-409-oscuro.dc.html": {
+      "x": 0,
+      "y": 8836,
+      "w": 1440,
+      "h": 980,
+      "page": "ejercicios",
+      "title": "Mover · ya está en ese día (409)",
+      "is_interactive": true
+    },
+    "Ej-w-quitar.dc.html": {
+      "x": 1520,
+      "y": 7496,
+      "w": 1440,
+      "h": 980,
+      "page": "ejercicios",
+      "title": "Quitar ejercicio",
+      "is_interactive": true
+    },
+    "Ej-w-quitar-oscuro.dc.html": {
+      "x": 1520,
+      "y": 8836,
+      "w": 1440,
+      "h": 980,
+      "page": "ejercicios",
+      "title": "Quitar ejercicio",
+      "is_interactive": true
+    },
+    "Di-w-menu.dc.html": {
+      "x": 3040,
+      "y": 7496,
+      "w": 1440,
+      "h": 980,
+      "page": "ejercicios",
+      "title": "Opciones del día",
+      "is_interactive": true
+    },
+    "Di-w-menu-oscuro.dc.html": {
+      "x": 3040,
+      "y": 8836,
+      "w": 1440,
+      "h": 980,
+      "page": "ejercicios",
+      "title": "Opciones del día",
+      "is_interactive": true
+    },
+    "Di-w-cambiar.dc.html": {
+      "x": 4560,
+      "y": 7496,
+      "w": 1440,
+      "h": 980,
+      "page": "ejercicios",
+      "title": "Cambiar de día",
+      "is_interactive": true
+    },
+    "Di-w-cambiar-oscuro.dc.html": {
+      "x": 4560,
+      "y": 8836,
+      "w": 1440,
+      "h": 980,
+      "page": "ejercicios",
+      "title": "Cambiar de día",
+      "is_interactive": true
+    },
+    "Di-w-cambiar-409.dc.html": {
+      "x": 0,
+      "y": 10176,
+      "w": 1440,
+      "h": 980,
+      "page": "ejercicios",
+      "title": "Cambiar de día · ya existe (409)",
+      "is_interactive": true
+    },
+    "Di-w-cambiar-409-oscuro.dc.html": {
+      "x": 0,
+      "y": 11656,
+      "w": 1440,
+      "h": 980,
+      "page": "ejercicios",
+      "title": "Cambiar de día · ya existe (409)",
+      "is_interactive": true
+    },
+    "Di-w-borrar.dc.html": {
+      "x": 1520,
+      "y": 10176,
+      "w": 1440,
+      "h": 980,
+      "page": "ejercicios",
+      "title": "Borrar día",
+      "is_interactive": true
+    },
+    "Di-w-borrar-oscuro.dc.html": {
+      "x": 1520,
+      "y": 11656,
+      "w": 1440,
+      "h": 980,
+      "page": "ejercicios",
+      "title": "Borrar día",
+      "is_interactive": true
+    },
+    "Di-w-ordenar.dc.html": {
+      "x": 3040,
+      "y": 10176,
+      "w": 1440,
+      "h": 980,
+      "page": "ejercicios",
+      "title": "Ordenar ejercicios",
+      "is_interactive": true
+    },
+    "Di-w-ordenar-oscuro.dc.html": {
+      "x": 3040,
+      "y": 11656,
+      "w": 1440,
+      "h": 980,
+      "page": "ejercicios",
+      "title": "Ordenar ejercicios",
+      "is_interactive": true
+    },
+    "Di-w-ordenar-409.dc.html": {
+      "x": 4560,
+      "y": 10176,
+      "w": 1440,
+      "h": 1120,
+      "page": "ejercicios",
+      "title": "Ordenar · lista desactualizada (409)",
+      "is_interactive": true
+    },
+    "Di-w-ordenar-409-oscuro.dc.html": {
+      "x": 4560,
+      "y": 11656,
+      "w": 1440,
+      "h": 1120,
+      "page": "ejercicios",
+      "title": "Ordenar · lista desactualizada (409)",
+      "is_interactive": true
+    },
+    "Pe-m-primero.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "page": "peso",
+      "title": "Primer peso",
+      "is_interactive": true
+    },
+    "Pe-m-primero-oscuro.dc.html": {
+      "x": 0,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "page": "peso",
+      "title": "Primer peso",
+      "is_interactive": true
+    },
+    "Pe-m-error.dc.html": {
+      "x": 470,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "page": "peso",
+      "title": "Peso inválido",
+      "is_interactive": true
+    },
+    "Pe-m-error-oscuro.dc.html": {
+      "x": 470,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "page": "peso",
+      "title": "Peso inválido",
+      "is_interactive": true
+    },
+    "Pe-m-quitar.dc.html": {
+      "x": 940,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "page": "peso",
+      "title": "Quitar peso",
+      "is_interactive": true
+    },
+    "Pe-m-quitar-oscuro.dc.html": {
+      "x": 940,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "page": "peso",
+      "title": "Quitar peso",
+      "is_interactive": true
+    },
+    "Pe-m-historial.dc.html": {
+      "x": 1410,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "page": "peso",
+      "title": "Historial · ver más",
+      "is_interactive": true
+    },
+    "Pe-m-historial-oscuro.dc.html": {
+      "x": 1410,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "page": "peso",
+      "title": "Historial · ver más",
+      "is_interactive": true
+    },
+    "Pe-m-historial-cargando.dc.html": {
+      "x": 1880,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "page": "peso",
+      "title": "Historial · cargando más",
+      "is_interactive": true
+    },
+    "Pe-m-historial-cargando-oscuro.dc.html": {
+      "x": 1880,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "page": "peso",
+      "title": "Historial · cargando más",
+      "is_interactive": true
+    },
+    "Pe-m-historial-error.dc.html": {
+      "x": 2350,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "page": "peso",
+      "title": "Historial · error al cargar",
+      "is_interactive": true
+    },
+    "Pe-m-historial-error-oscuro.dc.html": {
+      "x": 2350,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "page": "peso",
+      "title": "Historial · error al cargar",
+      "is_interactive": true
+    },
+    "Pe-m-solo-lectura.dc.html": {
+      "x": 2820,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "page": "peso",
+      "title": "Peso · plan archivado",
+      "is_interactive": true
+    },
+    "Pe-m-solo-lectura-oscuro.dc.html": {
+      "x": 2820,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "page": "peso",
+      "title": "Peso · plan archivado",
+      "is_interactive": true
+    },
+    "Pe-w-primero.dc.html": {
+      "x": 0,
+      "y": 2408,
+      "w": 1440,
+      "h": 980,
+      "page": "peso",
+      "title": "Primer peso",
+      "is_interactive": true
+    },
+    "Pe-w-primero-oscuro.dc.html": {
+      "x": 0,
+      "y": 3748,
+      "w": 1440,
+      "h": 980,
+      "page": "peso",
+      "title": "Primer peso",
+      "is_interactive": true
+    },
+    "Pe-w-error.dc.html": {
+      "x": 1520,
+      "y": 2408,
+      "w": 1440,
+      "h": 980,
+      "page": "peso",
+      "title": "Peso inválido",
+      "is_interactive": true
+    },
+    "Pe-w-error-oscuro.dc.html": {
+      "x": 1520,
+      "y": 3748,
+      "w": 1440,
+      "h": 980,
+      "page": "peso",
+      "title": "Peso inválido",
+      "is_interactive": true
+    },
+    "Pe-w-quitar.dc.html": {
+      "x": 3040,
+      "y": 2408,
+      "w": 1440,
+      "h": 980,
+      "page": "peso",
+      "title": "Quitar peso",
+      "is_interactive": true
+    },
+    "Pe-w-quitar-oscuro.dc.html": {
+      "x": 3040,
+      "y": 3748,
+      "w": 1440,
+      "h": 980,
+      "page": "peso",
+      "title": "Quitar peso",
+      "is_interactive": true
+    },
+    "Pe-w-historial.dc.html": {
+      "x": 4560,
+      "y": 2408,
+      "w": 1440,
+      "h": 980,
+      "page": "peso",
+      "title": "Historial · ver más",
+      "is_interactive": true
+    },
+    "Pe-w-historial-oscuro.dc.html": {
+      "x": 4560,
+      "y": 3748,
+      "w": 1440,
+      "h": 980,
+      "page": "peso",
+      "title": "Historial · ver más",
+      "is_interactive": true
+    },
+    "Pe-w-historial-cargando.dc.html": {
+      "x": 0,
+      "y": 5088,
+      "w": 1440,
+      "h": 980,
+      "page": "peso",
+      "title": "Historial · cargando más",
+      "is_interactive": true
+    },
+    "Pe-w-historial-cargando-oscuro.dc.html": {
+      "x": 0,
+      "y": 6568,
+      "w": 1440,
+      "h": 980,
+      "page": "peso",
+      "title": "Historial · cargando más",
+      "is_interactive": true
+    },
+    "Pe-w-historial-error.dc.html": {
+      "x": 1520,
+      "y": 5088,
+      "w": 1440,
+      "h": 980,
+      "page": "peso",
+      "title": "Historial · error al cargar",
+      "is_interactive": true
+    },
+    "Pe-w-historial-error-oscuro.dc.html": {
+      "x": 1520,
+      "y": 6568,
+      "w": 1440,
+      "h": 980,
+      "page": "peso",
+      "title": "Historial · error al cargar",
+      "is_interactive": true
+    },
+    "Peso-w-solo-lectura.dc.html": {
+      "x": 3040,
+      "y": 5088,
+      "w": 1440,
+      "h": 1120,
+      "page": "peso",
+      "title": "Peso · plan archivado",
+      "is_interactive": true
+    },
+    "Peso-w-solo-lectura-oscuro.dc.html": {
+      "x": 3040,
+      "y": 6568,
+      "w": 1440,
+      "h": 1120,
+      "page": "peso",
+      "title": "Peso · plan archivado",
+      "is_interactive": true
+    },
+    "Ca-m-vacio.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "page": "catalogo",
+      "title": "Catálogo · campo vacío",
+      "is_interactive": true
+    },
+    "Ca-m-vacio-oscuro.dc.html": {
+      "x": 0,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "page": "catalogo",
+      "title": "Catálogo · campo vacío",
+      "is_interactive": true
+    },
+    "Ca-m-cargando.dc.html": {
+      "x": 470,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "page": "catalogo",
+      "title": "Catálogo · buscando",
+      "is_interactive": true
+    },
+    "Ca-m-cargando-oscuro.dc.html": {
+      "x": 470,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "page": "catalogo",
+      "title": "Catálogo · buscando",
+      "is_interactive": true
+    },
+    "Ca-m-error.dc.html": {
+      "x": 940,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "page": "catalogo",
+      "title": "Catálogo · error de búsqueda",
+      "is_interactive": true
+    },
+    "Ca-m-error-oscuro.dc.html": {
+      "x": 940,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "page": "catalogo",
+      "title": "Catálogo · error de búsqueda",
+      "is_interactive": true
+    },
+    "Ca-m-sin.dc.html": {
+      "x": 1410,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "page": "catalogo",
+      "title": "Catálogo · sin coincidencias",
+      "is_interactive": true
+    },
+    "Ca-m-sin-oscuro.dc.html": {
+      "x": 1410,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "page": "catalogo",
+      "title": "Catálogo · sin coincidencias",
+      "is_interactive": true
+    },
+    "Ca-m-muchos.dc.html": {
+      "x": 1880,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "page": "catalogo",
+      "title": "Catálogo · muchas coincidencias",
+      "is_interactive": true
+    },
+    "Ca-m-muchos-oscuro.dc.html": {
+      "x": 1880,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "page": "catalogo",
+      "title": "Catálogo · muchas coincidencias",
+      "is_interactive": true
+    },
+    "Ca-w-vacio.dc.html": {
+      "x": 0,
+      "y": 2408,
+      "w": 1440,
+      "h": 980,
+      "page": "catalogo",
+      "title": "Catálogo · campo vacío",
+      "is_interactive": true
+    },
+    "Ca-w-vacio-oscuro.dc.html": {
+      "x": 0,
+      "y": 3748,
+      "w": 1440,
+      "h": 980,
+      "page": "catalogo",
+      "title": "Catálogo · campo vacío",
+      "is_interactive": true
+    },
+    "Ca-w-cargando.dc.html": {
+      "x": 1520,
+      "y": 2408,
+      "w": 1440,
+      "h": 980,
+      "page": "catalogo",
+      "title": "Catálogo · buscando",
+      "is_interactive": true
+    },
+    "Ca-w-cargando-oscuro.dc.html": {
+      "x": 1520,
+      "y": 3748,
+      "w": 1440,
+      "h": 980,
+      "page": "catalogo",
+      "title": "Catálogo · buscando",
+      "is_interactive": true
+    },
+    "Ca-w-error.dc.html": {
+      "x": 3040,
+      "y": 2408,
+      "w": 1440,
+      "h": 980,
+      "page": "catalogo",
+      "title": "Catálogo · error de búsqueda",
+      "is_interactive": true
+    },
+    "Ca-w-error-oscuro.dc.html": {
+      "x": 3040,
+      "y": 3748,
+      "w": 1440,
+      "h": 980,
+      "page": "catalogo",
+      "title": "Catálogo · error de búsqueda",
+      "is_interactive": true
+    },
+    "Ca-w-sin.dc.html": {
+      "x": 4560,
+      "y": 2408,
+      "w": 1440,
+      "h": 980,
+      "page": "catalogo",
+      "title": "Catálogo · sin coincidencias",
+      "is_interactive": true
+    },
+    "Ca-w-sin-oscuro.dc.html": {
+      "x": 4560,
+      "y": 3748,
+      "w": 1440,
+      "h": 980,
+      "page": "catalogo",
+      "title": "Catálogo · sin coincidencias",
+      "is_interactive": true
+    },
+    "Ca-w-muchos.dc.html": {
+      "x": 0,
+      "y": 5088,
+      "w": 1440,
+      "h": 980,
+      "page": "catalogo",
+      "title": "Catálogo · muchas coincidencias",
+      "is_interactive": true
+    },
+    "Ca-w-muchos-oscuro.dc.html": {
+      "x": 0,
+      "y": 6428,
+      "w": 1440,
+      "h": 980,
+      "page": "catalogo",
+      "title": "Catálogo · muchas coincidencias",
+      "is_interactive": true
+    },
+    "Er-m-404.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "page": "errores",
+      "title": "Plan no encontrado (404)",
+      "is_interactive": true
+    },
+    "Er-m-404-oscuro.dc.html": {
+      "x": 0,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "page": "errores",
+      "title": "Plan no encontrado (404)",
+      "is_interactive": true
+    },
+    "Er-m-toasts.dc.html": {
+      "x": 470,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "page": "errores",
+      "title": "Avisos: éxito y error",
+      "is_interactive": true
+    },
+    "Er-m-toasts-oscuro.dc.html": {
+      "x": 470,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "page": "errores",
+      "title": "Avisos: éxito y error",
+      "is_interactive": true
+    },
+    "Er-m-red-form.dc.html": {
+      "x": 940,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "page": "errores",
+      "title": "Sin conexión al guardar",
+      "is_interactive": true
+    },
+    "Er-m-red-form-oscuro.dc.html": {
+      "x": 940,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "page": "errores",
+      "title": "Sin conexión al guardar",
+      "is_interactive": true
+    },
+    "Er-m-archivado-409.dc.html": {
+      "x": 1410,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "page": "errores",
+      "title": "Plan archivado desde otro dispositivo",
+      "is_interactive": true
+    },
+    "Er-m-archivado-409-oscuro.dc.html": {
+      "x": 1410,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "page": "errores",
+      "title": "Plan archivado desde otro dispositivo",
+      "is_interactive": true
+    },
+    "Er-w-404.dc.html": {
+      "x": 0,
+      "y": 2408,
+      "w": 1440,
+      "h": 980,
+      "page": "errores",
+      "title": "Plan no encontrado (404)",
+      "is_interactive": true
+    },
+    "Er-w-404-oscuro.dc.html": {
+      "x": 0,
+      "y": 3888,
+      "w": 1440,
+      "h": 980,
+      "page": "errores",
+      "title": "Plan no encontrado (404)",
+      "is_interactive": true
+    },
+    "Er-w-toasts.dc.html": {
+      "x": 1520,
+      "y": 2408,
+      "w": 1440,
+      "h": 980,
+      "page": "errores",
+      "title": "Avisos: éxito y error",
+      "is_interactive": true
+    },
+    "Er-w-toasts-oscuro.dc.html": {
+      "x": 1520,
+      "y": 3888,
+      "w": 1440,
+      "h": 980,
+      "page": "errores",
+      "title": "Avisos: éxito y error",
+      "is_interactive": true
+    },
+    "Er-w-red-form.dc.html": {
+      "x": 3040,
+      "y": 2408,
+      "w": 1440,
+      "h": 980,
+      "page": "errores",
+      "title": "Sin conexión al guardar",
+      "is_interactive": true
+    },
+    "Er-w-red-form-oscuro.dc.html": {
+      "x": 3040,
+      "y": 3888,
+      "w": 1440,
+      "h": 980,
+      "page": "errores",
+      "title": "Sin conexión al guardar",
+      "is_interactive": true
+    },
+    "Er-w-archivado-409.dc.html": {
+      "x": 4560,
+      "y": 2408,
+      "w": 1440,
+      "h": 1120,
+      "page": "errores",
+      "title": "Plan archivado desde otro dispositivo",
+      "is_interactive": true
+    },
+    "Er-w-archivado-409-oscuro.dc.html": {
+      "x": 4560,
+      "y": 3888,
+      "w": 1440,
+      "h": 1120,
+      "page": "errores",
+      "title": "Plan archivado desde otro dispositivo",
+      "is_interactive": true
+    },
+    "Na-m-mas.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "page": "nav",
+      "title": "Más → Gimnasio",
+      "is_interactive": true
+    },
+    "Na-m-mas-oscuro.dc.html": {
+      "x": 0,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "page": "nav",
+      "title": "Más → Gimnasio",
+      "is_interactive": true
+    },
+    "Est-m-planes-error.dc.html": {
+      "x": 0,
+      "y": 5100,
+      "w": 390,
+      "h": 844,
+      "page": "estados",
+      "title": "Mis planes · error al cargar",
+      "is_interactive": true
+    },
+    "Est-m-planes-error-oscuro.dc.html": {
+      "x": 0,
+      "y": 6304,
+      "w": 390,
+      "h": 844,
+      "page": "estados",
+      "title": "Mis planes · error al cargar",
+      "is_interactive": true
+    },
+    "Est-m-sin-activos.dc.html": {
+      "x": 470,
+      "y": 5100,
+      "w": 390,
+      "h": 844,
+      "page": "estados",
+      "title": "Sin planes activos",
+      "is_interactive": true
+    },
+    "Est-m-sin-activos-oscuro.dc.html": {
+      "x": 470,
+      "y": 6304,
+      "w": 390,
+      "h": 844,
+      "page": "estados",
+      "title": "Sin planes activos",
+      "is_interactive": true
+    },
+    "Est-m-archivados.dc.html": {
+      "x": 940,
+      "y": 5100,
+      "w": 390,
+      "h": 844,
+      "page": "estados",
+      "title": "Archivados · lista",
+      "is_interactive": true
+    },
+    "Est-m-archivados-oscuro.dc.html": {
+      "x": 940,
+      "y": 6304,
+      "w": 390,
+      "h": 844,
+      "page": "estados",
+      "title": "Archivados · lista",
+      "is_interactive": true
+    },
+    "Est-m-archivados-vacio.dc.html": {
+      "x": 1410,
+      "y": 5100,
+      "w": 390,
+      "h": 844,
+      "page": "estados",
+      "title": "Archivados vacío",
+      "is_interactive": true
+    },
+    "Est-m-archivados-vacio-oscuro.dc.html": {
+      "x": 1410,
+      "y": 6304,
+      "w": 390,
+      "h": 844,
+      "page": "estados",
+      "title": "Archivados vacío",
+      "is_interactive": true
+    },
+    "Est-w-sin-planes.dc.html": {
+      "x": 0,
+      "y": 7508,
+      "w": 1440,
+      "h": 980,
+      "page": "estados",
+      "title": "Web · sin planes",
+      "is_interactive": true
+    },
+    "Est-w-sin-planes-oscuro.dc.html": {
+      "x": 0,
+      "y": 8848,
+      "w": 1440,
+      "h": 980,
+      "page": "estados",
+      "title": "Web · sin planes",
+      "is_interactive": true
+    },
+    "Est-w-sin-activos.dc.html": {
+      "x": 1520,
+      "y": 7508,
+      "w": 1440,
+      "h": 980,
+      "page": "estados",
+      "title": "Web · sin planes activos",
+      "is_interactive": true
+    },
+    "Est-w-sin-activos-oscuro.dc.html": {
+      "x": 1520,
+      "y": 8848,
+      "w": 1440,
+      "h": 980,
+      "page": "estados",
+      "title": "Web · sin planes activos",
+      "is_interactive": true
+    },
+    "Est-w-sin-dias.dc.html": {
+      "x": 3040,
+      "y": 7508,
+      "w": 1440,
+      "h": 980,
+      "page": "estados",
+      "title": "Web · plan sin días",
+      "is_interactive": true
+    },
+    "Est-w-sin-dias-oscuro.dc.html": {
+      "x": 3040,
+      "y": 8848,
+      "w": 1440,
+      "h": 980,
+      "page": "estados",
+      "title": "Web · plan sin días",
+      "is_interactive": true
+    },
+    "Est-w-archivados-vacio.dc.html": {
+      "x": 4560,
+      "y": 7508,
+      "w": 1440,
+      "h": 980,
+      "page": "estados",
+      "title": "Web · archivados vacío",
+      "is_interactive": true
+    },
+    "Est-w-archivados-vacio-oscuro.dc.html": {
+      "x": 4560,
+      "y": 8848,
+      "w": 1440,
+      "h": 980,
+      "page": "estados",
+      "title": "Web · archivados vacío",
+      "is_interactive": true
+    },
+    "Est-w-planes-error.dc.html": {
+      "x": 0,
+      "y": 10188,
+      "w": 1440,
+      "h": 980,
+      "page": "estados",
+      "title": "Web · error al cargar los planes",
+      "is_interactive": true
+    },
+    "Est-w-planes-error-oscuro.dc.html": {
+      "x": 0,
+      "y": 11528,
+      "w": 1440,
+      "h": 980,
+      "page": "estados",
+      "title": "Web · error al cargar los planes",
+      "is_interactive": true
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Agregar.dc.html",
+    "Peso.dc.html",
+    "Planes.dc.html",
+    "Archivado.dc.html",
+    "Ordenar.dc.html",
+    "Main-oscuro.dc.html",
+    "Agregar-oscuro.dc.html",
+    "Peso-oscuro.dc.html",
+    "Planes-oscuro.dc.html",
+    "Archivado-oscuro.dc.html",
+    "Ordenar-oscuro.dc.html",
+    "Web-plan.dc.html",
+    "Web-peso.dc.html",
+    "Web-plan-oscuro.dc.html",
+    "Web-peso-oscuro.dc.html",
+    "Est-carga.dc.html",
+    "Est-vacio.dc.html",
+    "Est-sindias.dc.html",
+    "Est-error.dc.html",
+    "Est-conflicto.dc.html",
+    "Est-nuevo.dc.html",
+    "Est-carga-oscuro.dc.html",
+    "Est-vacio-oscuro.dc.html",
+    "Est-sindias-oscuro.dc.html",
+    "Est-error-oscuro.dc.html",
+    "Est-conflicto-oscuro.dc.html",
+    "Est-nuevo-oscuro.dc.html",
+    "Web-est-carga.dc.html",
+    "Web-est-error.dc.html",
+    "Web-est-carga-oscuro.dc.html",
+    "Web-est-error-oscuro.dc.html",
+    "Web-agregar.dc.html",
+    "Web-agregar-oscuro.dc.html",
+    "Pl-m-nuevo.dc.html",
+    "Pl-m-nuevo-oscuro.dc.html",
+    "Pl-m-nuevo-error.dc.html",
+    "Pl-m-nuevo-error-oscuro.dc.html",
+    "Pl-m-menu.dc.html",
+    "Pl-m-menu-oscuro.dc.html",
+    "Pl-m-renombrar.dc.html",
+    "Pl-m-renombrar-oscuro.dc.html",
+    "Pl-m-eliminar.dc.html",
+    "Pl-m-eliminar-oscuro.dc.html",
+    "Pl-w-menu.dc.html",
+    "Pl-w-menu-oscuro.dc.html",
+    "Pl-w-nuevo.dc.html",
+    "Pl-w-nuevo-oscuro.dc.html",
+    "Pl-w-nuevo-error.dc.html",
+    "Pl-w-nuevo-error-oscuro.dc.html",
+    "Pl-w-renombrar.dc.html",
+    "Pl-w-renombrar-oscuro.dc.html",
+    "Pl-w-eliminar.dc.html",
+    "Pl-w-eliminar-oscuro.dc.html",
+    "Pl-w-archivado.dc.html",
+    "Pl-w-archivado-oscuro.dc.html",
+    "Ej-m-menu.dc.html",
+    "Ej-m-menu-oscuro.dc.html",
+    "Ej-m-editar.dc.html",
+    "Ej-m-editar-oscuro.dc.html",
+    "Ej-m-editar-409.dc.html",
+    "Ej-m-editar-409-oscuro.dc.html",
+    "Ej-m-mover.dc.html",
+    "Ej-m-mover-oscuro.dc.html",
+    "Ej-m-mover-409.dc.html",
+    "Ej-m-mover-409-oscuro.dc.html",
+    "Ej-m-quitar.dc.html",
+    "Ej-m-quitar-oscuro.dc.html",
+    "Di-m-menu.dc.html",
+    "Di-m-menu-oscuro.dc.html",
+    "Di-m-cambiar.dc.html",
+    "Di-m-cambiar-oscuro.dc.html",
+    "Di-m-cambiar-409.dc.html",
+    "Di-m-cambiar-409-oscuro.dc.html",
+    "Di-m-borrar.dc.html",
+    "Di-m-borrar-oscuro.dc.html",
+    "Di-m-ordenar-409.dc.html",
+    "Di-m-ordenar-409-oscuro.dc.html",
+    "Ej-w-menu.dc.html",
+    "Ej-w-menu-oscuro.dc.html",
+    "Ej-w-editar.dc.html",
+    "Ej-w-editar-oscuro.dc.html",
+    "Ej-w-editar-409.dc.html",
+    "Ej-w-editar-409-oscuro.dc.html",
+    "Ej-w-mover.dc.html",
+    "Ej-w-mover-oscuro.dc.html",
+    "Ej-w-mover-409.dc.html",
+    "Ej-w-mover-409-oscuro.dc.html",
+    "Ej-w-quitar.dc.html",
+    "Ej-w-quitar-oscuro.dc.html",
+    "Di-w-menu.dc.html",
+    "Di-w-menu-oscuro.dc.html",
+    "Di-w-cambiar.dc.html",
+    "Di-w-cambiar-oscuro.dc.html",
+    "Di-w-cambiar-409.dc.html",
+    "Di-w-cambiar-409-oscuro.dc.html",
+    "Di-w-borrar.dc.html",
+    "Di-w-borrar-oscuro.dc.html",
+    "Di-w-ordenar.dc.html",
+    "Di-w-ordenar-oscuro.dc.html",
+    "Di-w-ordenar-409.dc.html",
+    "Di-w-ordenar-409-oscuro.dc.html",
+    "Pe-m-primero.dc.html",
+    "Pe-m-primero-oscuro.dc.html",
+    "Pe-m-error.dc.html",
+    "Pe-m-error-oscuro.dc.html",
+    "Pe-m-quitar.dc.html",
+    "Pe-m-quitar-oscuro.dc.html",
+    "Pe-m-historial.dc.html",
+    "Pe-m-historial-oscuro.dc.html",
+    "Pe-m-historial-cargando.dc.html",
+    "Pe-m-historial-cargando-oscuro.dc.html",
+    "Pe-m-historial-error.dc.html",
+    "Pe-m-historial-error-oscuro.dc.html",
+    "Pe-m-solo-lectura.dc.html",
+    "Pe-m-solo-lectura-oscuro.dc.html",
+    "Pe-w-primero.dc.html",
+    "Pe-w-primero-oscuro.dc.html",
+    "Pe-w-error.dc.html",
+    "Pe-w-error-oscuro.dc.html",
+    "Pe-w-quitar.dc.html",
+    "Pe-w-quitar-oscuro.dc.html",
+    "Pe-w-historial.dc.html",
+    "Pe-w-historial-oscuro.dc.html",
+    "Pe-w-historial-cargando.dc.html",
+    "Pe-w-historial-cargando-oscuro.dc.html",
+    "Pe-w-historial-error.dc.html",
+    "Pe-w-historial-error-oscuro.dc.html",
+    "Peso-w-solo-lectura.dc.html",
+    "Peso-w-solo-lectura-oscuro.dc.html",
+    "Ca-m-vacio.dc.html",
+    "Ca-m-vacio-oscuro.dc.html",
+    "Ca-m-cargando.dc.html",
+    "Ca-m-cargando-oscuro.dc.html",
+    "Ca-m-error.dc.html",
+    "Ca-m-error-oscuro.dc.html",
+    "Ca-m-sin.dc.html",
+    "Ca-m-sin-oscuro.dc.html",
+    "Ca-m-muchos.dc.html",
+    "Ca-m-muchos-oscuro.dc.html",
+    "Ca-w-vacio.dc.html",
+    "Ca-w-vacio-oscuro.dc.html",
+    "Ca-w-cargando.dc.html",
+    "Ca-w-cargando-oscuro.dc.html",
+    "Ca-w-error.dc.html",
+    "Ca-w-error-oscuro.dc.html",
+    "Ca-w-sin.dc.html",
+    "Ca-w-sin-oscuro.dc.html",
+    "Ca-w-muchos.dc.html",
+    "Ca-w-muchos-oscuro.dc.html",
+    "Er-m-404.dc.html",
+    "Er-m-404-oscuro.dc.html",
+    "Er-m-toasts.dc.html",
+    "Er-m-toasts-oscuro.dc.html",
+    "Er-m-red-form.dc.html",
+    "Er-m-red-form-oscuro.dc.html",
+    "Er-m-archivado-409.dc.html",
+    "Er-m-archivado-409-oscuro.dc.html",
+    "Er-w-404.dc.html",
+    "Er-w-404-oscuro.dc.html",
+    "Er-w-toasts.dc.html",
+    "Er-w-toasts-oscuro.dc.html",
+    "Er-w-red-form.dc.html",
+    "Er-w-red-form-oscuro.dc.html",
+    "Er-w-archivado-409.dc.html",
+    "Er-w-archivado-409-oscuro.dc.html",
+    "Na-m-mas.dc.html",
+    "Na-m-mas-oscuro.dc.html",
+    "Est-m-planes-error.dc.html",
+    "Est-m-planes-error-oscuro.dc.html",
+    "Est-m-sin-activos.dc.html",
+    "Est-m-sin-activos-oscuro.dc.html",
+    "Est-m-archivados.dc.html",
+    "Est-m-archivados-oscuro.dc.html",
+    "Est-m-archivados-vacio.dc.html",
+    "Est-m-archivados-vacio-oscuro.dc.html",
+    "Est-w-sin-planes.dc.html",
+    "Est-w-sin-planes-oscuro.dc.html",
+    "Est-w-sin-activos.dc.html",
+    "Est-w-sin-activos-oscuro.dc.html",
+    "Est-w-sin-dias.dc.html",
+    "Est-w-sin-dias-oscuro.dc.html",
+    "Est-w-archivados-vacio.dc.html",
+    "Est-w-archivados-vacio-oscuro.dc.html",
+    "Est-w-planes-error.dc.html",
+    "Est-w-planes-error-oscuro.dc.html"
+  ],
+  "notes": {
+    "m-claro": {
+      "x": 0,
+      "y": -240,
+      "text": "Gimnasio · mobile · claro",
+      "kind": "title1",
+      "maxW": 2740,
+      "page": "mobile"
+    },
+    "m-oscuro": {
+      "x": 0,
+      "y": 964,
+      "text": "Gimnasio · mobile · oscuro",
+      "kind": "title1",
+      "maxW": 2740,
+      "page": "mobile"
+    },
+    "m-nota": {
+      "x": 2820,
+      "y": 0,
+      "w": 380,
+      "page": "mobile",
+      "text": "El plan se organiza por día de la semana (GymWeekday). Un día existe mientras tenga ejercicios: se crea al agregar el primero y se borra al quedar vacío, así que no hay 'crear día' ni días vacíos. Lunes a domingo salen en orden fijo; los nombres en español salen de GYM_WEEKDAY_LABELS."
+    },
+    "m-nota2": {
+      "x": 2820,
+      "y": 520,
+      "w": 380,
+      "page": "mobile",
+      "text": "Cada ejercicio es una variante del catálogo del usuario (nombre + series + repeticiones) con un solo peso actual. El mismo ejercicio en otro día o en otro plan comparte peso e historial, y editarlo cambia todos los planes, también los archivados. El peso y el historial salen de PATCH /exercises/:id/weight y GET /exercises/:id/weight-history."
+    },
+    "w-claro": {
+      "x": 0,
+      "y": -240,
+      "text": "Gimnasio · web · claro",
+      "kind": "title1",
+      "maxW": 4480,
+      "page": "web"
+    },
+    "w-oscuro": {
+      "x": 0,
+      "y": 1100,
+      "text": "Gimnasio · web · oscuro",
+      "kind": "title1",
+      "maxW": 4480,
+      "page": "web"
+    },
+    "w-nota": {
+      "x": 4560,
+      "y": 0,
+      "w": 380,
+      "page": "web",
+      "text": "La web sigue el patrón de Alacena y Dividir gastos: barra lateral de módulos a la izquierda, cabecera con título y acciones, tarjetas de resumen y contenido en columnas. Los días van en columnas; cargar peso y agregar ejercicio abren un modal centrado, el equivalente de la hoja inferior de mobile. En el código Gimnasio todavía figura como \"Pronto\" en la barra lateral (disponible solo en la API): acá se muestra habilitado porque es el diseño a implementar (issue #48)."
+    },
+    "e-claro": {
+      "x": 0,
+      "y": -240,
+      "text": "Estados y casos borde · mobile · claro",
+      "kind": "title1",
+      "maxW": 2740,
+      "page": "estados"
+    },
+    "e-oscuro": {
+      "x": 0,
+      "y": 964,
+      "text": "Estados y casos borde · mobile · oscuro",
+      "kind": "title1",
+      "maxW": 2740,
+      "page": "estados"
+    },
+    "e-nota": {
+      "x": 2820,
+      "y": 0,
+      "w": 380,
+      "page": "estados",
+      "text": "Errores de la API que la UI tiene que mostrar: 409 'El ejercicio ya está en ese día' al agregar la misma variante dos veces en un día; 409 'Ya existe un ejercicio con ese nombre, series y repeticiones' al editar una variante hasta que coincide con otra; 409 'El plan ya tiene ese día' al mover un día; 409 'El plan está archivado' al intentar editar un plan archivado."
+    },
+    "ew-claro": {
+      "x": 0,
+      "y": 2180,
+      "text": "Estados · web · claro",
+      "kind": "title1",
+      "maxW": 2960,
+      "page": "estados"
+    },
+    "ew-oscuro": {
+      "x": 0,
+      "y": 3520,
+      "text": "Estados · web · oscuro",
+      "kind": "title1",
+      "maxW": 2960,
+      "page": "estados"
+    },
+    "t-planes-r1-c": {
+      "x": 0,
+      "y": -240,
+      "text": "Planes · mobile · claro",
+      "kind": "title1",
+      "maxW": 2270,
+      "page": "planes"
+    },
+    "t-planes-r1-o": {
+      "x": 0,
+      "y": 964,
+      "text": "Planes · mobile · oscuro",
+      "kind": "title1",
+      "maxW": 2270,
+      "page": "planes"
+    },
+    "n-planes-r1-0": {
+      "x": 2350,
+      "y": 0,
+      "w": 380,
+      "text": "CREAR Y RENOMBRAR UN PLAN\nCrear: botón «Nuevo plan» (FAB en Mis planes, «Crear plan» en el vacío; en web, botón de la cabecera). Hoja o modal con un solo campo: Nombre, obligatorio, máx. 120 (GYM_PLAN_NAME_MAX), con contador N/120. Vacío o solo espacios: «Ponele un nombre al plan» bajo el campo, sin llamar a la API. POST /plans responde 201: se abre el plan nuevo (sin días) y avisa «Plan creado».\nRenombrar: PATCH /plans/:id con la misma hoja y el nombre cargado. «Guardar nombre» queda deshabilitado mientras no cambie.\nNo hay nombres únicos: dos planes pueden llamarse igual. Si el POST da timeout no se reintenta solo: se recarga la lista para ver si se creó.",
+      "page": "planes"
+    },
+    "n-planes-r1-1": {
+      "x": 2350,
+      "y": 620,
+      "w": 380,
+      "text": "DÓNDE VIVE CADA ACCIÓN DE UN PLAN\nPlan activo: botón «⋯» de la cabecera (mobile: hoja de acciones; web: menú) con Renombrar, Archivar y Eliminar.\nMobile: el menú es actionSheet() (título, opciones con ícono y Cancelar; sin subtítulos). Pedir una opción «destructive» para pintar Eliminar y Quitar en rojo. Plan archivado: botones visibles y sin «⋯»: «Desarchivar plan» y «Eliminar plan» (mobile al pie, web en la cabecera). Renombrar no existe (409 si se intenta).\nArchivar y desarchivar no piden confirmación porque se revierten, y avisan «Plan archivado» / «Plan desarchivado». Tras archivar, el plan queda abierto en solo lectura (en web el selector pasa a Archivados). Tras desarchivar vuelve a editable.\nCAMBIO en web: el botón suelto «Archivar plan» pasó al menú «⋯» para igualar a mobile.\nConfirmado por Leandro.",
+      "page": "planes"
+    },
+    "n-planes-r1-2": {
+      "x": 2350,
+      "y": 1240,
+      "w": 380,
+      "text": "ELIMINAR UN PLAN\nSiempre confirma, activo o archivado. Texto: «Se borran {plan}, sus {N} días y {M} ejercicios. Los ejercicios que no uses en otro plan se borran con su peso y su historial. No se puede deshacer.» N y M salen de dayCount y exerciseCount del resumen. DELETE /plans/:id borra días, ejercicios y variantes sin uso (archivadas incluidas).\nPlan vacío: «Se borra {plan}, que no tiene ejercicios.» Después: mobile vuelve a Mis planes (misma pestaña); web abre el primer plan activo, o en Archivados el siguiente archivado, o el estado vacío. Avisa «Plan eliminado».\nConfirmación: web usa alertdialog (patrón al-modal de Alacena: foco en Cancelar, Esc cancela, botones a la derecha); mobile usa confirm(), que es una hoja inferior con título, texto y botones apilados (confirmar arriba, Cancelar abajo), como el Borrar de Alacena. La hoja que lo origina se cierra antes de abrirlo.",
+      "page": "planes"
+    },
+    "t-planes-r2-c": {
+      "x": 0,
+      "y": 2168,
+      "text": "Planes · web (1 de 2) · claro",
+      "kind": "title1",
+      "maxW": 4480,
+      "page": "planes"
+    },
+    "t-planes-r2-o": {
+      "x": 0,
+      "y": 3508,
+      "text": "Planes · web (1 de 2) · oscuro",
+      "kind": "title1",
+      "maxW": 4480,
+      "page": "planes"
+    },
+    "t-planes-r3-c": {
+      "x": 0,
+      "y": 4848,
+      "text": "Planes · web (2 de 2) · claro",
+      "kind": "title1",
+      "maxW": 4480,
+      "page": "planes"
+    },
+    "t-planes-r3-o": {
+      "x": 0,
+      "y": 6328,
+      "text": "Planes · web (2 de 2) · oscuro",
+      "kind": "title1",
+      "maxW": 4480,
+      "page": "planes"
+    },
+    "n-planes-r3-0": {
+      "x": 4560,
+      "y": 5088,
+      "w": 380,
+      "text": "PLAN ARCHIVADO EN WEB\nSolo lectura: banner «Plan archivado» arriba, tarjetas de día sin menús, el peso como etiqueta que abre el historial en solo lectura, y en la cabecera «Desarchivar plan» y «Eliminar plan». No hay «Agregar ejercicio» ni «Nuevo plan» dentro de un plan archivado. Toda escritura responde 409 «El plan está archivado». El selector queda en la pestaña Archivados.",
+      "page": "planes"
+    },
+    "t-ejercicios-r4-c": {
+      "x": 0,
+      "y": -240,
+      "text": "Ejercicios · mobile · claro",
+      "kind": "title1",
+      "maxW": 2740,
+      "page": "ejercicios"
+    },
+    "t-ejercicios-r4-o": {
+      "x": 0,
+      "y": 964,
+      "text": "Ejercicios · mobile · oscuro",
+      "kind": "title1",
+      "maxW": 2740,
+      "page": "ejercicios"
+    },
+    "n-ejercicios-r4-0": {
+      "x": 2820,
+      "y": 0,
+      "w": 380,
+      "text": "MENÚ DEL EJERCICIO Y EDITAR\nMobile: tocar el nombre del ejercicio abre sus opciones. Web: «⋯» de la fila. Opciones: Editar, Mover de día, Quitar del día. El chip de peso es otra zona táctil y abre el peso.\nEditar cambia nombre, series y repeticiones de la variante y se ve en TODOS los planes que la usan, también los archivados: por eso el aviso. Si tiene peso y cambian series o repeticiones se suma un registro al historial; cambiar solo el nombre no. Series vacías = sin series (opcional).\n409 «Ya existe un ejercicio con ese nombre, series y repeticiones»: banner dentro del formulario, que no se cierra. Las variantes no se fusionan.\nConfirmado por Leandro.",
+      "page": "ejercicios"
+    },
+    "n-ejercicios-r4-1": {
+      "x": 2820,
+      "y": 620,
+      "w": 380,
+      "text": "MOVER UN EJERCICIO DE DÍA\nPATCH /exercises/:id con weekday. Mueve solo esa fila, la deja al final del día elegido y crea el día si no existía. Si el día de origen queda vacío, se borra. 409 «El ejercicio ya está en ese día» cuando el destino ya tiene la misma variante (ej: Sentadilla 4 × 12 del lunes al viernes).\nFormato de series y repeticiones en toda la UI: «4 series · 12 repeticiones» (se agrega «repeticiones» solo si reps es solo dígitos; «1 serie»); con repeticiones no numéricas «3 series · AMRAP» o «3 series · 60 s»; sin series solo las repeticiones. En el historial: «4 × 12».",
+      "page": "ejercicios"
+    },
+    "n-ejercicios-r4-2": {
+      "x": 2820,
+      "y": 1240,
+      "w": 380,
+      "text": "QUITAR UN EJERCICIO\nSiempre confirma. El cliente no sabe si la variante está en otro plan, por eso el texto dice «si no lo usás…». Si la misma variante sigue en otro día del plan (mismo catalogId) el texto cambia: «Se quita solo de este día. Sentadilla 4 × 12 también está en el viernes: su peso y su historial se conservan.»\nSi es el último ejercicio del día se suma «Es el último del lunes: el día también se borra.»\nÉxito: «Ejercicio quitado».",
+      "page": "ejercicios"
+    },
+    "n-ejercicios-r4-3": {
+      "x": 2820,
+      "y": 1860,
+      "w": 380,
+      "text": "FORMULARIO DE EJERCICIO Y TEXTOS\nEditar y Mover son dos formularios separados: Editar manda solo name, sets y reps; Mover manda solo weekday. Así cada 409 es inequívoco: Editar → archivado o variante duplicada; Mover → archivado o «ya está en ese día». El cliente arma el texto por acción y no compara strings.\nRegla de los banners de error: título en negrita = mensaje de la API tal cual; debajo, una línea fija de ayuda del cliente.\nValidación (cliente, antes de llamar): nombre obligatorio ≤ 120 «Ponele un nombre al ejercicio»; repeticiones obligatorias ≤ 40 «Ingresá las repeticiones»; series entero 1–1000 o vacío «Ingresá un número entero entre 1 y 1000». Un 400 inesperado muestra el fallback de la acción.\nSingulares: «1 día», «1 ejercicio». Borrar un plan vacío: «Se borra {plan}, que no tiene ejercicios.» Sin peso, el texto omite «(35 kg)». Una variante sin peso al elegirla: «Ya la tenés en tu catálogo, sin peso cargado.»",
+      "page": "ejercicios"
+    },
+    "t-ejercicios-r5-c": {
+      "x": 0,
+      "y": 2168,
+      "text": "Días · mobile · claro",
+      "kind": "title1",
+      "maxW": 2270,
+      "page": "ejercicios"
+    },
+    "t-ejercicios-r5-o": {
+      "x": 0,
+      "y": 3372,
+      "text": "Días · mobile · oscuro",
+      "kind": "title1",
+      "maxW": 2270,
+      "page": "ejercicios"
+    },
+    "n-ejercicios-r5-0": {
+      "x": 2350,
+      "y": 2408,
+      "w": 380,
+      "text": "MENÚ DEL DÍA Y CAMBIAR DE DÍA\n«⋯» junto al nombre del día: Agregar ejercicio a este día (abre Agregar con ese día elegido), Ordenar ejercicios, Cambiar de día, Borrar día. Un día no se crea a mano: existe mientras tenga ejercicios.\nCambiar de día: PATCH /days/:id con weekday; mueve todos los ejercicios juntos. Los días que el plan ya tiene salen deshabilitados («ya tiene ejercicios»). Si igual llega el 409 «El plan ya tiene ese día» (otro dispositivo) se muestra como banner sin cerrar. Los días nunca se fusionan.\nBorrar día confirma y avisa «Día borrado».\nConfirmado por Leandro.",
+      "page": "ejercicios"
+    },
+    "n-ejercicios-r5-1": {
+      "x": 2350,
+      "y": 3028,
+      "w": 380,
+      "text": "REORDENAR (WEB Y MOBILE IGUAL)\nSolo flechas subir/bajar, sin arrastrar. Se guarda el día completo con PUT /days/:id/exercises/order. Web: «⋯» del día → «Ordenar ejercicios» pone esa tarjeta en modo orden con Cancelar y Guardar orden; el ícono de ordenar suelto desaparece (un solo camino). Foco: tras mover una fila el foco queda en su botón y se anuncia «Sentadilla, posición 2 de 3».\n409 «La lista no coincide con los ejercicios del día»: banner con ese texto exacto y botón «Recargar el día», que vuelve a pedir el plan y deja el modo orden abierto con la lista nueva. Guardar orden queda deshabilitado hasta recargar.\nCancelar o cerrar una hoja con datos sin guardar descarta sin preguntar. Éxito: «Orden guardado».\nConfirmado por Leandro.",
+      "page": "ejercicios"
+    },
+    "n-ejercicios-r5-2": {
+      "x": 2350,
+      "y": 3648,
+      "w": 380,
+      "text": "VISTA DEL PLAN: CUENTAS Y ATAJOS\nTarjetas web: «Días» cuenta los días del plan; «Ejercicios» las filas (el mismo ejercicio en dos días cuenta dos); «Sin peso cargado» las filas sin peso.\nTira L–D (mobile): tocar un día con ejercicios hace scroll hasta él; un día vacío abre Agregar con ese día elegido.\nChip de plan (mobile): abre Mis planes. La flecha Volver de Mis planes regresa al plan; la del plan regresa a Más.\nOrdenar con 1 ejercicio: la opción no aparece en el menú del día. Modo orden en web: el resto de los controles de la página queda deshabilitado; cambiar de plan o de pestaña descarta sin preguntar.\nConfirmado por Leandro.",
+      "page": "ejercicios"
+    },
+    "t-ejercicios-r6-c": {
+      "x": 0,
+      "y": 4576,
+      "text": "Ejercicios · web (1 de 3) · claro",
+      "kind": "title1",
+      "maxW": 6000,
+      "page": "ejercicios"
+    },
+    "t-ejercicios-r6-o": {
+      "x": 0,
+      "y": 5916,
+      "text": "Ejercicios · web (1 de 3) · oscuro",
+      "kind": "title1",
+      "maxW": 6000,
+      "page": "ejercicios"
+    },
+    "t-ejercicios-r7-c": {
+      "x": 0,
+      "y": 7256,
+      "text": "Ejercicios y días · web (2 de 3) · claro",
+      "kind": "title1",
+      "maxW": 6000,
+      "page": "ejercicios"
+    },
+    "t-ejercicios-r7-o": {
+      "x": 0,
+      "y": 8596,
+      "text": "Ejercicios y días · web (2 de 3) · oscuro",
+      "kind": "title1",
+      "maxW": 6000,
+      "page": "ejercicios"
+    },
+    "t-ejercicios-r8-c": {
+      "x": 0,
+      "y": 9936,
+      "text": "Días · web (3 de 3) · claro",
+      "kind": "title1",
+      "maxW": 6000,
+      "page": "ejercicios"
+    },
+    "t-ejercicios-r8-o": {
+      "x": 0,
+      "y": 11416,
+      "text": "Días · web (3 de 3) · oscuro",
+      "kind": "title1",
+      "maxW": 6000,
+      "page": "ejercicios"
+    },
+    "t-peso-r9-c": {
+      "x": 0,
+      "y": -240,
+      "text": "Peso · mobile · claro",
+      "kind": "title1",
+      "maxW": 3210,
+      "page": "peso"
+    },
+    "t-peso-r9-o": {
+      "x": 0,
+      "y": 964,
+      "text": "Peso · mobile · oscuro",
+      "kind": "title1",
+      "maxW": 3210,
+      "page": "peso"
+    },
+    "n-peso-r9-0": {
+      "x": 3290,
+      "y": 0,
+      "w": 380,
+      "text": "PRIMER PESO Y ESCRITURA EXACTA\nEl chip punteado «Cargar peso» abre la hoja con «—» y sin historial («Todavía no hay registros…»). El «+» arranca en 2,5 kg y Guardar queda deshabilitado hasta que haya un número. El número central se puede tocar para escribir el peso exacto (teclado decimal, coma, hasta 2 decimales). 0 es válido (la API acepta ≥ 0). Guardar también queda deshabilitado si el valor no cambió.",
+      "page": "peso"
+    },
+    "n-peso-r9-1": {
+      "x": 3290,
+      "y": 620,
+      "w": 380,
+      "text": "VALIDACIÓN Y QUITAR PESO\nNegativo: «El peso no puede ser negativo». Sobre 999.999,99: «El peso máximo es 999.999,99 kg». Texto no numérico: «Ingresá un número». El error va bajo el contador y bloquea Guardar.\nQuitar peso: botón rojo visible solo si hay peso. PATCH con weightKg: null. Borra el peso en todos los planes que usan la variante y NO borra el historial (la API no registra nada). Sin confirmación; avisa «Peso quitado».\nConfirmado por Leandro.",
+      "page": "peso"
+    },
+    "n-peso-r9-2": {
+      "x": 3290,
+      "y": 1240,
+      "w": 380,
+      "text": "HISTORIAL PAGINADO Y SOLO LECTURA\nGET /exercises/:id/weight-history, más nuevo primero, de a 5; «Ver más registros» suma la página siguiente. Fila: peso, series × repeticiones de ese momento y fecha dd/mm (con año si no es el actual). Si el peso no cambió pero sí el esquema: «Cambiaron las series o repeticiones (antes 3 × 12)». La carga y el error del historial son propios («No se pudo cargar el historial» + Reintentar) y no bloquean guardar.\nPlan archivado: la hoja es solo lectura (banner, peso actual e historial, sin stepper): el historial se puede leer aunque el plan esté archivado.\nTras guardar o quitar un peso se vuelve a pedir la primera página y el plan completo: PATCH devuelve solo el ejercicio y el mismo peso aparece en todos los días y planes de esa variante.",
+      "page": "peso"
+    },
+    "n-peso-r9-3": {
+      "x": 3290,
+      "y": 1860,
+      "w": 380,
+      "text": "REVALIDAR Y ALGORITMOS\nLa aclaración «Cambiaron las series o repeticiones (antes A × B)» la deduce el cliente: aparece cuando una entrada tiene el mismo peso que la siguiente más vieja ya cargada y distinto esquema. Si la más vieja está en otra página no se muestra; si se quitó el peso y se volvió a cargar el mismo, puede verse como cambio de esquema y se acepta. Confirmado por Leandro.\nDespués de guardar o quitar un peso, o de editar un ejercicio: revalidar el plan, el historial de ese ejercicio y el catálogo.\nDecimales: el máximo de 2 lo pone el cliente (la API acepta más y la base redondea sin avisar). Confirmado por Leandro.",
+      "page": "peso"
+    },
+    "t-peso-r10-c": {
+      "x": 0,
+      "y": 2168,
+      "text": "Peso · web (1 de 2) · claro",
+      "kind": "title1",
+      "maxW": 6000,
+      "page": "peso"
+    },
+    "t-peso-r10-o": {
+      "x": 0,
+      "y": 3508,
+      "text": "Peso · web (1 de 2) · oscuro",
+      "kind": "title1",
+      "maxW": 6000,
+      "page": "peso"
+    },
+    "t-peso-r11-c": {
+      "x": 0,
+      "y": 4848,
+      "text": "Peso · web (2 de 2) · claro",
+      "kind": "title1",
+      "maxW": 4480,
+      "page": "peso"
+    },
+    "t-peso-r11-o": {
+      "x": 0,
+      "y": 6328,
+      "text": "Peso · web (2 de 2) · oscuro",
+      "kind": "title1",
+      "maxW": 4480,
+      "page": "peso"
+    },
+    "t-catalogo-r12-c": {
+      "x": 0,
+      "y": -240,
+      "text": "Catálogo · mobile · claro",
+      "kind": "title1",
+      "maxW": 2270,
+      "page": "catalogo"
+    },
+    "t-catalogo-r12-o": {
+      "x": 0,
+      "y": 964,
+      "text": "Catálogo · mobile · oscuro",
+      "kind": "title1",
+      "maxW": 2270,
+      "page": "catalogo"
+    },
+    "n-catalogo-r12-0": {
+      "x": 2350,
+      "y": 0,
+      "w": 380,
+      "text": "BÚSQUEDA EN EL CATÁLOGO\nGET /exercises/catalog?q&limit. Se busca desde 2 letras, con 300 ms de espera, pidiendo limit=20 (el máximo; el default es 10). Con el campo vacío o 1 letra no hay lista, solo la ayuda. Buscando: 2 filas de carga y el formulario sigue usable. Error: una línea con Reintentar que no bloquea agregar. Sin coincidencias: «Sin resultados para «Hip» en tu catálogo». Si vuelven 20, la lista (con scroll interno) cierra con «Mostramos 20 coincidencias. Escribí más para afinar la búsqueda.» La API busca por «contiene» y ordena por nombre, no por uso. Las variantes sin peso muestran «Sin peso».",
+      "page": "catalogo"
+    },
+    "n-catalogo-r12-1": {
+      "x": 2350,
+      "y": 620,
+      "w": 380,
+      "text": "VARIANTE EXISTENTE O EJERCICIO NUEVO\nElegir una sugerencia rellena nombre, series y repeticiones y muestra «Ya la hiciste: se reutiliza su peso (60 kg) y su historial.». Si después se edita y ya no coincide, pasa al aviso general. La API decide: es la misma variante si coinciden nombre (sin mayúsculas ni espacios en los bordes), series (incluido «sin series») y repeticiones (sin espacios ni mayúsculas). El cliente compara igual; si la coincidencia no vino en los 20 resultados, el aviso es el suave: «Si ya lo tenés con las mismas series y repeticiones, se reutiliza su peso y su historial.»\nMisma variante dos veces en un día: 409 «El ejercicio ya está en ese día» (board «Ya está en ese día»).\nDía preseleccionado: el del «⋯» desde el que se abrió; con el botón principal, el de hoy en hora local (getDay() empieza en domingo: mapear a MONDAY…SUNDAY). Confirmado por Leandro.",
+      "page": "catalogo"
+    },
+    "t-catalogo-r13-c": {
+      "x": 0,
+      "y": 2168,
+      "text": "Catálogo · web (1 de 2) · claro",
+      "kind": "title1",
+      "maxW": 6000,
+      "page": "catalogo"
+    },
+    "t-catalogo-r13-o": {
+      "x": 0,
+      "y": 3508,
+      "text": "Catálogo · web (1 de 2) · oscuro",
+      "kind": "title1",
+      "maxW": 6000,
+      "page": "catalogo"
+    },
+    "t-catalogo-r14-c": {
+      "x": 0,
+      "y": 4848,
+      "text": "Catálogo · web (2 de 2) · claro",
+      "kind": "title1",
+      "maxW": 1440,
+      "page": "catalogo"
+    },
+    "t-catalogo-r14-o": {
+      "x": 0,
+      "y": 6188,
+      "text": "Catálogo · web (2 de 2) · oscuro",
+      "kind": "title1",
+      "maxW": 1440,
+      "page": "catalogo"
+    },
+    "t-errores-r15-c": {
+      "x": 0,
+      "y": -240,
+      "text": "Errores · mobile · claro",
+      "kind": "title1",
+      "maxW": 1800,
+      "page": "errores"
+    },
+    "t-errores-r15-o": {
+      "x": 0,
+      "y": 964,
+      "text": "Errores · mobile · oscuro",
+      "kind": "title1",
+      "maxW": 1800,
+      "page": "errores"
+    },
+    "n-errores-r15-0": {
+      "x": 1880,
+      "y": 0,
+      "w": 380,
+      "text": "MENSAJES EXACTOS\nLa API devuelve estos textos en español y el cliente los muestra tal cual (getErrorMessage). 404: «Plan no encontrado», «Día no encontrado», «Ejercicio no encontrado». 409: «El plan está archivado», «El ejercicio ya está en ese día», «Ya existe un ejercicio con ese nombre, series y repeticiones», «El plan ya tiene ese día», «La lista no coincide con los ejercicios del día».\nRed o error inesperado: el fallback propio de cada acción (tabla de al lado). Timeout: «El servidor tardó demasiado en responder. Revisá tu conexión e intentá de nuevo.» 504 en una escritura: «El servidor tardó demasiado en procesar el pedido. Revisá si se aplicó antes de intentar de nuevo.» Servidor dormido: «Despertando el servidor, puede tardar hasta un minuto y medio…» (patrón global, no se rediseña).",
+      "page": "errores"
+    },
+    "n-errores-r15-1": {
+      "x": 1880,
+      "y": 620,
+      "w": 380,
+      "text": "QUÉ HACE LA UI\nCarga (GET) que falla: estado de error con Reintentar; los 4xx no se reintentan solos. 404 al abrir un plan: pantalla «Plan no encontrado» con «Ver mis planes», sin Reintentar. Escritura con 404: aviso con el texto de la API y se vuelve a pedir el plan.\nEscritura con 409 «El plan está archivado» (se archivó desde otro dispositivo): se cierra la hoja o el modal, aviso con el texto, y se revalida: el plan pasa a solo lectura.\nOtros 409 de formulario: banner dentro del formulario, que no se cierra.\nRed en una escritura: aviso de error y el formulario queda abierto con lo que se cargó.",
+      "page": "errores"
+    },
+    "n-errores-r15-2": {
+      "x": 1880,
+      "y": 1240,
+      "w": 380,
+      "text": "TEXTOS DE LOS AVISOS\nÉxito: Plan creado · Plan renombrado · Plan archivado · Plan desarchivado · Plan eliminado · Ejercicio agregado · Ejercicio actualizado · Ejercicio movido · Ejercicio quitado · Día cambiado · Día borrado · Orden guardado · Peso guardado · Peso quitado.\nFallback de error: No se pudo crear el plan · No se pudo renombrar el plan · No se pudo archivar el plan · No se pudo desarchivar el plan · No se pudo eliminar el plan · No se pudo agregar el ejercicio · No se pudo guardar el ejercicio · No se pudo mover el ejercicio · No se pudo quitar el ejercicio · No se pudo cambiar el día · No se pudo borrar el día · No se pudo guardar el orden · No se pudo guardar el peso · No se pudo quitar el peso. Un 400 de validación no debería llegar (el cliente valida antes): si llega, el fallback de la acción. En listas: No se pudieron cargar tus planes · No se pudo cargar tu plan.",
+      "page": "errores"
+    },
+    "t-errores-r16-c": {
+      "x": 0,
+      "y": 2168,
+      "text": "Errores · web · claro",
+      "kind": "title1",
+      "maxW": 6000,
+      "page": "errores"
+    },
+    "t-errores-r16-o": {
+      "x": 0,
+      "y": 3648,
+      "text": "Errores · web · oscuro",
+      "kind": "title1",
+      "maxW": 6000,
+      "page": "errores"
+    },
+    "t-nav-r17-c": {
+      "x": 0,
+      "y": -240,
+      "text": "Navegación · mobile · claro",
+      "kind": "title1",
+      "maxW": 390,
+      "page": "nav"
+    },
+    "t-nav-r17-o": {
+      "x": 0,
+      "y": 964,
+      "text": "Navegación · mobile · oscuro",
+      "kind": "title1",
+      "maxW": 390,
+      "page": "nav"
+    },
+    "n-nav-r17-0": {
+      "x": 470,
+      "y": 0,
+      "w": 380,
+      "text": "NAVEGACIÓN\nMobile: Gimnasio NO es una tab. Las tabs son Inicio, Media y Alacena; Gimnasio se abre desde «Más» → fila «Gimnasio», como pantalla de stack encima de las tabs: sin barra de tabs y con flecha Volver que regresa a Más. «Mis planes» es otra pantalla del stack (/gym/plans). Web: ítem «Gimnasio» de la barra lateral.\nPlan por defecto: /gym abre el último plan visto en ese dispositivo; si no hay o ya no existe, el primero de GET /plans (activos primero, el más nuevo primero); sin planes activos, «No tenés planes activos». Mis planes pagina de a 50 con «Ver más»; el selector de la web pide hasta 100.\nConfirmado por Leandro.",
+      "page": "nav"
+    },
+    "n-nav-r17-1": {
+      "x": 470,
+      "y": 620,
+      "w": 380,
+      "text": "ESTADO EN EL CÓDIGO\npackages/shared/src/navigation/registry.ts tiene gym: { availableOn: [] }. Por eso hoy Gimnasio figura «Pronto» en la barra de web y «Próximamente» en «Más». El diseño lo muestra habilitado porque es lo que se implementa: los PR de web y mobile tienen que pasarlo a ['web', 'mobile'] (hasta entonces el ítem no navega). Gastos, PC Control y, en mobile, Dividir gastos siguen en «Próximamente».",
+      "page": "nav"
+    },
+    "t-estados-r18-c": {
+      "x": 0,
+      "y": 4860,
+      "text": "Estados de planes · mobile · claro",
+      "kind": "title1",
+      "maxW": 1800,
+      "page": "estados"
+    },
+    "t-estados-r18-o": {
+      "x": 0,
+      "y": 6064,
+      "text": "Estados de planes · mobile · oscuro",
+      "kind": "title1",
+      "maxW": 1800,
+      "page": "estados"
+    },
+    "n-estados-r18-0": {
+      "x": 1880,
+      "y": 5100,
+      "w": 380,
+      "text": "ESTADOS DE PLANES\nSin planes: «Todavía no tenés planes» + Crear plan. Sin planes activos (hay archivados): «No tenés planes activos» con Crear plan y Ver archivados. Archivados vacío: «No tenés planes archivados». Plan sin días: «Este plan está vacío». Error de lista: «No se pudieron cargar tus planes» + Reintentar. Cada estado existe en web y en mobile, en claro y oscuro.\n«Sin resultados»: Gimnasio no tiene búsqueda de planes, así que ese estado vive en el catálogo al agregar (página Catálogo al agregar).\nConfirmado por Leandro.",
+      "page": "estados"
+    },
+    "t-estados-r19-c": {
+      "x": 0,
+      "y": 7268,
+      "text": "Estados de planes · web (1 de 2) · claro",
+      "kind": "title1",
+      "maxW": 6000,
+      "page": "estados"
+    },
+    "t-estados-r19-o": {
+      "x": 0,
+      "y": 8608,
+      "text": "Estados de planes · web (1 de 2) · oscuro",
+      "kind": "title1",
+      "maxW": 6000,
+      "page": "estados"
+    },
+    "t-estados-r20-c": {
+      "x": 0,
+      "y": 9948,
+      "text": "Estados de planes · web (2 de 2) · claro",
+      "kind": "title1",
+      "maxW": 1440,
+      "page": "estados"
+    },
+    "t-estados-r20-o": {
+      "x": 0,
+      "y": 11288,
+      "text": "Estados de planes · web (2 de 2) · oscuro",
+      "kind": "title1",
+      "maxW": 1440,
+      "page": "estados"
+    },
+    "m-cambios": {
+      "x": 2820,
+      "y": 1040,
+      "w": 380,
+      "page": "mobile",
+      "text": "CAMBIOS EN ESTA PÁGINA\nPlan por días: ahora hay «⋯» en la cabecera del plan (Renombrar, Archivar, Eliminar), «⋯» junto al nombre de cada día, y el nombre del ejercicio es tocable (Editar, Mover de día, Quitar). El viernes repite Sentadilla 4 × 12 con el mismo peso para mostrar que la variante se comparte. Plan archivado: «Desarchivar plan» y «Eliminar plan» ahora navegan. Los flujos nuevos están en las páginas Planes, Ejercicios y días, Peso e historial, Catálogo al agregar, Errores y avisos y Navegación."
+    },
+    "w-cambios": {
+      "x": 4560,
+      "y": 520,
+      "w": 380,
+      "page": "web",
+      "text": "CAMBIOS EN ESTA PÁGINA\nCabecera: «Nuevo plan», «Agregar ejercicio» y «⋯» (Renombrar, Archivar, Eliminar). El botón suelto «Archivar plan» pasó al menú. En cada día, el ícono de ordenar se reemplazó por «⋯» (Agregar ejercicio a este día, Ordenar, Cambiar de día, Borrar día) y la papelera de cada fila por «⋯» (Editar, Mover de día, Quitar del día). Un solo camino para cada acción."
+    }
+  },
+  "designSystems": [
+    {
+      "title": "Omni · Design System",
+      "namespace": "omni",
+      "artifact": "https://claude.ai/artifact/LVyYp2tYiGaebDzsMpagj4",
+      "version": null,
+      "copiedAt": "2026-11-18T12:00:00Z"
+    }
+  ]
+}

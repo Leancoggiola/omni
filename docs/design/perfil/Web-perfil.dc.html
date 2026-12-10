@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Web · Mi Perfil</title>
+<script src="../_shared/support.js"></script>
+<link rel="stylesheet" href="../_shared/omni-theme.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{color:inherit}
+.wp-nested{border:1px solid var(--hairline);border-radius:var(--radius-lg);padding:20px;display:flex;flex-direction:column;gap:16px}
+.wp-head{display:flex;flex-direction:column;gap:4px}
+.wp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.wp-switchrow{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:48px}
+.om-switch::before{content:"";position:absolute;inset:-10px -4px}
+.wp-seg button{height:44px}
+.om-segmented button[aria-checked="true"]{background:var(--primary-surface);color:var(--on-primary-surface);font-weight:700}
+.om-input.wp-ro[disabled]{color:var(--text-muted);background:var(--disabled-surface);border-color:transparent;cursor:not-allowed}
+.wp-date{display:flex;align-items:center;gap:8px;width:100%;height:44px;padding:0 16px 0 12px;border-radius:var(--radius-md);border:1px solid var(--border-subtle);background:var(--surface);color:var(--text);font:inherit;font-size:14px;cursor:pointer;text-align:left}
+.wp-date .om-icon{color:var(--text-muted)}
+.wp-eye{position:absolute;right:0;top:0}
+.wp-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);width:min(360px,calc(100% - 32px));z-index:20}
+.wp-toast .om-toast{max-width:none;align-items:center}
+.wp-modal{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:16px;background:var(--overlay)}
+.wp-actions{display:flex;justify-content:flex-end;gap:12px;flex-wrap:wrap}
+</style>
+</helmet>
+<div class="om-page" data-theme="{{theme}}" style="display: flex; flex-wrap: wrap; gap: 24px; padding: 16px">
+  <aside class="om-navbar" aria-label="Módulos" style="flex: 1 1 240px; max-width: 304px; width: auto; align-self: flex-start">
+    <div style="display: flex; align-items: center; gap: 12px; padding: 0 8px 16px; border-bottom: 1px solid var(--hairline); margin-bottom: 8px">
+      <img src="../_shared/logo.png" alt="" width="44" height="44" style="border-radius: 50%">
+      <div style="display: flex; flex-direction: column">
+        <span class="om-display om-display-md">Omni</span>
+        <span class="om-caption">Hub personal</span>
+      </div>
+    </div>
+    <nav aria-label="Principal" style="display: flex; flex-direction: column; gap: 4px">
+      <sc-for list="{{nav}}" as="n" hint-placeholder-count="8">
+        <a class="{{n.cls}}" href="{{n.href}}" aria-current="{{n.current}}" aria-disabled="{{n.disabled}}"><span class="om-navitem__icon"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="{{n.d}}"></path></svg></span><span style="flex: 1">{{n.label}}</span><sc-if value="{{n.soon}}" hint-placeholder-val="{{ false }}"><span class="om-badge om-badge--dimmed">Pronto</span></sc-if></a>
+      </sc-for>
+      <span class="om-overline" style="padding: 12px 8px 4px">Admin</span>
+      <a class="om-navitem" href="#"><span class="om-navitem__icon"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"></path></svg></span><span style="flex: 1">Administración</span></a>
+    </nav>
+    <div style="margin-top: 12px; padding: 12px; border-radius: var(--radius-lg); background: var(--surface); border: 1px solid var(--hairline); display: flex; align-items: center; gap: 12px">
+      <span class="om-avatar">AG</span>
+      <div style="display: flex; flex-direction: column; flex: 1; min-width: 0">
+        <span style="font-size: 14px; line-height: 20px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Ana Gómez</span>
+        <span class="om-caption" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">ana@ejemplo.com</span>
+      </div>
+      <button type="button" class="om-iconbtn" aria-label="{{toggleLabel}}" onClick="{{toggleScheme}}"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="{{toggleIcon}}"></path></svg></button>
+      <button type="button" class="om-iconbtn" aria-label="Cerrar sesión"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"></path></svg></button>
+    </div>
+  </aside>
+
+  <main style="flex: 999 1 560px; min-width: 0; padding: 24px 8px 48px">
+    <div style="max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
+      <header class="om-header" style="align-items: center; gap: 16px">
+        <span class="om-iconbtn om-iconbtn--light" aria-hidden="true" style="width: 56px; height: 56px; border-radius: var(--radius-lg)"><svg class="om-icon" viewBox="0 0 24 24" style="width: 24px; height: 24px"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1-4 4-6 8-6s7 2 8 6"></path></svg></span>
+        <div class="om-header__titles">
+          <h1 class="om-display om-display-xl">Mi <em>Perfil</em></h1>
+          <span class="om-header__sub">Gestioná tu información personal y preferencias</span>
+        </div>
+      </header>
+
+      <section class="om-card" aria-label="Datos y preferencias" style="padding: 24px; gap: 24px">
+        <section class="wp-nested" aria-labelledby="w-foto">
+          <div class="wp-head">
+            <h2 class="om-card__title" id="w-foto">Foto de perfil</h2>
+            <span class="om-caption">Actualizá tu foto de perfil</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 20px">
+            <span class="om-avatar" style="width: 80px; height: 80px; font-size: 28px">AG</span>
+            <div style="display: flex; flex-direction: column; gap: 4px; align-items: flex-start">
+              <button type="button" class="om-btn om-btn--light"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M4 8h3l2-3h6l2 3h3v11H4zM12 17a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"></path></svg>Cambiar foto</button>
+              <span class="om-caption">JPG, PNG o GIF (máx. 5MB)</span>
+            </div>
+          </div>
+        </section>
+        <section class="wp-nested" aria-labelledby="w-info">
+          <div class="wp-head">
+            <h2 class="om-card__title" id="w-info">Información Personal</h2>
+            <span class="om-caption">Actualizá tus datos personales</span>
+          </div>
+          <div class="wp-grid">
+            <div class="om-field">
+              <label class="om-label" for="w-nombre">Nombre Completo</label>
+              <span class="om-desc" id="w-nombre-d">No se puede editar</span>
+              <div class="om-input-wrap">
+                <svg class="om-icon om-input-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1-4 4-6 8-6s7 2 8 6"></path></svg>
+                <input class="om-input om-input--icon wp-ro" id="w-nombre" value="Ana Gómez" disabled aria-describedby="w-nombre-d">
+              </div>
+            </div>
+            <div class="om-field">
+              <label class="om-label" for="w-email">Email</label>
+              <span class="om-desc" id="w-email-d">No se puede editar</span>
+              <div class="om-input-wrap">
+                <svg class="om-icon om-input-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>
+                <input class="om-input om-input--icon wp-ro" id="w-email" type="email" value="ana@ejemplo.com" disabled aria-describedby="w-email-d">
+              </div>
+            </div>
+            <div class="om-field">
+              <label class="om-label" for="w-tel">Teléfono</label>
+              <div class="om-input-wrap">
+                <svg class="om-icon om-input-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"></path></svg>
+                <input class="om-input om-input--icon" id="w-tel" type="tel" autocomplete="tel" maxlength="30" placeholder="+34 123 456 789" value="{{phone}}" onChange="{{onPhone}}">
+              </div>
+            </div>
+            <div class="om-field">
+              <label class="om-label" for="w-nac">Fecha de Nacimiento</label>
+              <button type="button" class="wp-date" id="w-nac"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>14/03/1990</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="wp-nested" aria-labelledby="w-pref">
+          <div class="wp-head">
+            <h2 class="om-card__title" id="w-pref">Preferencias</h2>
+            <span class="om-caption">Personalizá tu experiencia</span>
+          </div>
+          <div class="wp-switchrow">
+            <span style="display: flex; flex-direction: column; gap: 2px">
+              <span id="w-notif" style="font-size: 14px; line-height: 20px; font-weight: 600">Notificaciones</span>
+              <span class="om-caption" id="w-notif-d" style="font-size: 14px; line-height: 20px">Recibir notificaciones de la app</span>
+            </span>
+            <button type="button" class="om-switch" role="switch" aria-checked="{{notifChecked}}" aria-labelledby="w-notif" aria-describedby="w-notif-d" onClick="{{toggleNotif}}"></button>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <span id="w-tema" style="font-size: 14px; line-height: 20px; font-weight: 600">Tema</span>
+            <div class="om-segmented wp-seg" role="radiogroup" aria-labelledby="w-tema">
+              <sc-for list="{{themes}}" as="t" hint-placeholder-count="3">
+                <button type="button" role="radio" aria-checked="{{t.on}}" onClick="{{t.pick}}">{{t.label}}</button>
+              </sc-for>
+            </div>
+          </div>
+        </section>
+
+        <sc-if value="{{hasFormError}}" hint-placeholder-val="{{ false }}">
+          <div class="om-banner om-banner--destructive" role="alert" style="align-items: center"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16.5v.5"></path></svg><p>{{formError}}</p></div>
+        </sc-if>
+
+        <hr class="om-divider">
+
+        <div class="wp-actions">
+          <button type="button" class="om-btn om-btn--filled" disabled="{{saveDisabled}}" aria-busy="{{savingAria}}" onClick="{{submitForm}}">
+            <sc-if value="{{saving}}" hint-placeholder-val="{{ false }}"><span class="om-spinner" aria-hidden="true"></span><span class="om-sr">Guardando</span></sc-if>
+            <sc-if value="{{notSaving}}" hint-placeholder-val="{{ true }}"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"></path><path d="M7 3v5h8V3M7 21v-7h10v7"></path></svg>Guardar Cambios</sc-if>
+          </button>
+        </div>
+      </section>
+
+      <section class="om-card" aria-labelledby="w-hogar" style="padding: 24px">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+          <h2 class="om-card__title" id="w-hogar">Hogar compartido</h2>
+          <span class="om-badge om-badge--dimmed">Solo vos</span>
+        </div>
+        <div class="wp-head">
+          <span style="font-size: 16px; line-height: 24px; font-weight: 700">Todavía estás solo</span>
+          <span class="om-caption">Vinculá tu cuenta con tu pareja y compartan películas, series, alacena y lista de compras. Gimnasio y gastos siguen siendo solo tuyos.</span>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px">
+          <button type="button" class="om-btn om-btn--filled">Invitar a mi pareja</button>
+          <button type="button" class="om-btn om-btn--outline">Tengo un código</button>
+        </div>
+      </section>
+
+      <section class="om-card" aria-labelledby="w-pass" style="padding: 24px">
+        <div class="wp-head">
+          <h2 class="om-card__title" id="w-pass">Cambiar contraseña</h2>
+          <span class="om-caption">Actualizá la contraseña de tu cuenta</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <sc-if value="{{hasPwAlert}}" hint-placeholder-val="{{ false }}">
+            <div class="om-banner om-banner--destructive" role="alert" style="align-items: center"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16.5v.5"></path></svg><p>{{pwAlert}}</p></div>
+          </sc-if>
+          <div class="wp-grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr))">
+            <sc-for list="{{pwFields}}" as="f" hint-placeholder-count="3">
+              <div class="om-field" style="grid-column: {{f.span}}">
+                <label class="om-label" for="{{f.id}}">{{f.label}}</label>
+                <div class="om-input-wrap">
+                  <input class="{{f.cls}}" id="{{f.id}}" type="{{f.type}}" autocomplete="{{f.ac}}" value="{{f.value}}" onChange="{{f.change}}" aria-invalid="{{f.invalid}}" aria-describedby="{{f.errId}}" style="padding-right: 48px">
+                  <button type="button" class="om-iconbtn wp-eye" aria-label="{{f.eyeLabel}}" aria-pressed="{{f.shown}}" onClick="{{f.toggle}}"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="{{f.eye}}"></path></svg></button>
+                </div>
+                <sc-if value="{{f.hasError}}" hint-placeholder-val="{{ false }}"><span class="om-error" id="{{f.errId}}">{{f.error}}</span></sc-if>
+              </div>
+            </sc-for>
+          </div>
+          <div class="wp-actions">
+            <button type="button" class="om-btn om-btn--filled" disabled="{{pwDisabled}}" aria-busy="{{pwBusy}}" onClick="{{submitPw}}">
+              <sc-if value="{{pwSaving}}" hint-placeholder-val="{{ false }}"><span class="om-spinner" aria-hidden="true"></span><span class="om-sr">Cambiando contraseña</span></sc-if>
+              <sc-if value="{{pwIdle}}" hint-placeholder-val="{{ true }}">Cambiar contraseña</sc-if>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="om-card" aria-labelledby="w-del" style="padding: 24px; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between">
+        <div class="wp-head" style="flex: 1 1 320px">
+          <h2 class="om-card__title" id="w-del">¿Eliminar tu cuenta?</h2>
+          <span class="om-caption" style="font-size: 14px; line-height: 20px">Se borran todos tus datos de forma permanente. Esta acción no se puede deshacer.</span>
+        </div>
+        <button type="button" class="om-btn om-btn--filled om-btn--destructive" onClick="{{openConfirm}}">Eliminar cuenta</button>
+      </section>
+    </div>
+  </main>
+
+  <sc-if value="{{toastOn}}" hint-placeholder-val="{{ false }}">
+    <div class="wp-toast">
+      <div class="om-toast om-toast--success" role="status">
+        <span class="om-toast__dot"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="m8 12.5 3 3 5-6"></path></svg></span>
+        <div style="display: flex; flex-direction: column; flex: 1; min-width: 0"><strong>Listo</strong><span>{{toastMsg}}</span></div>
+        <button type="button" class="om-iconbtn" aria-label="Cerrar notificación" onClick="{{closeToast}}" style="margin: -8px -8px -8px 0"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{confirmOpen}}" hint-placeholder-val="{{ false }}">
+    <div class="wp-modal">
+      <section class="om-card om-card--solid" role="dialog" aria-modal="true" aria-labelledby="w-conf-t" aria-describedby="w-conf-d" style="width: 100%; max-width: 440px; padding: 24px; gap: 20px">
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <h2 class="om-display om-display-md" id="w-conf-t">Eliminar cuenta</h2>
+          <p id="w-conf-d" style="margin: 0; color: var(--text-muted)">¿Seguro que querés eliminar tu cuenta? Esta acción no se puede deshacer. Se borrarán todos tus datos de forma permanente.</p>
+        </div>
+        <div class="wp-actions">
+          <button type="button" class="om-btn om-btn--outline" onClick="{{closeConfirm}}">Cancelar</button>
+          <button type="button" class="om-btn om-btn--filled om-btn--destructive" aria-busy="{{deletingAria}}" onClick="{{confirmDelete}}">
+            <sc-if value="{{deleting}}" hint-placeholder-val="{{ false }}"><span class="om-spinner" aria-hidden="true"></span><span class="om-sr">Eliminando cuenta</span></sc-if>
+            <sc-if value="{{notDeleting}}" hint-placeholder-val="{{ true }}">Sí, eliminar mi cuenta</sc-if>
+          </button>
+        </div>
+      </section>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["light","dark"],"default":"light"},"estado":{"editor":"enum","options":["normal","error"],"default":"normal"},"$preview":{"width":1440,"height":1900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    var tema = props.tema ?? 'light';
+    var err = (props.estado ?? 'normal') === 'error';
+    var saved = { phone: '+54 9 351 555 0142', notif: true, pref: tema };
+    this.state = {
+      override: null,
+      saved: saved,
+      form: { phone: err ? '+54 9 351 555 0199' : saved.phone, notif: saved.notif, pref: saved.pref },
+      saving: false,
+      formError: err ? 'No se pudieron guardar los cambios' : null,
+      pw: err ? { cur: 'invierno2023', nw: 'primavera2026', cf: 'primavera2026' } : { cur: '', nw: '', cf: '' },
+      pwErr: {}, show: {}, pwSaving: false,
+      pwAlert: err ? 'La contraseña actual es incorrecta' : null,
+      toast: null, confirmOpen: false, deleting: false
+    };
+  }
+  componentWillUnmount() {
+    clearTimeout(this.saveTimer);
+    clearTimeout(this.pwTimer);
+    clearTimeout(this.toastTimer);
+  }
+  notify(msg) {
+    var self = this;
+    clearTimeout(this.toastTimer);
+    this.setState({ toast: msg });
+    this.toastTimer = setTimeout(function () { self.setState({ toast: null }); }, 4000);
+  }
+  renderVals() {
+    var self = this;
+    var s = this.state;
+    var tema = this.props.tema ?? 'light';
+    var failing = (this.props.estado ?? 'normal') === 'error';
+    var base = s.saved.pref === 'auto' ? tema : s.saved.pref;
+    var theme = s.override ?? base;
+    var f = s.form;
+    var dirty = f.phone.trim() !== s.saved.phone || f.notif !== s.saved.notif || f.pref !== s.saved.pref;
+    var pwDirty = s.pw.cur !== '' || s.pw.nw !== '' || s.pw.cf !== '';
+    var setForm = function (patch) { self.setState({ form: Object.assign({}, self.state.form, patch) }); };
+    var navDefs = [
+      ['Inicio', 'M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z', false],
+      ['Películas', 'M3 5h18v14H3zM10 9l5 3-5 3z', false],
+      ['Gimnasio', 'M4 9v6M8 7v10M16 7v10M20 9v6M8 12h8', false],
+      ['Gastos', 'M4 6h16v12H4zM4 10h16M8 15h3', true],
+      ['PC Control', 'M3 5h18v11H3zM8 20h8M12 16v4', true],
+      ['Alacena', 'M4 7h16v13H4zM8 7V4h8v3', false],
+      ['Dividir gastos', 'M9 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 19c.6-3 3-4.5 6-4.5s5.4 1.5 6 4.5M15 15c2.6-.4 5 .8 5.6 3.5', false],
+      ['Perfil', 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1-4 4-6 8-6s7 2 8 6', false]
+    ];
+    var eyeOpen = 'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z';
+    var eyeOff = 'M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.6C3.8 8.4 2 12 2 12s3.5 7 10 7a9.6 9.6 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2';
+    var defs = [
+      ['cur', 'Contraseña actual', 'current-password', '1 / -1'],
+      ['nw', 'Nueva contraseña', 'new-password', 'auto'],
+      ['cf', 'Confirmar contraseña', 'new-password', 'auto']
+    ];
+    var pwFields = defs.map(function (d) {
+      var key = d[0];
+      var err = s.pwErr[key];
+      var shown = !!s.show[key];
+      return {
+        id: 'w-pw-' + key, label: d[1], ac: d[2], span: d[3], value: s.pw[key],
+        type: shown ? 'text' : 'password',
+        cls: err ? 'om-input om-input--error' : 'om-input',
+        invalid: err ? 'true' : 'false', hasError: !!err, error: err || '', errId: 'w-pw-' + key + '-e',
+        shown: shown ? 'true' : 'false',
+        eyeLabel: shown ? 'Ocultar contraseña' : 'Mostrar contraseña',
+        eye: shown ? eyeOff : eyeOpen,
+        toggle: function () { var n = Object.assign({}, s.show); n[key] = !shown; self.setState({ show: n }); },
+        change: function (e) {
+          var pw = Object.assign({}, self.state.pw); pw[key] = e.target.value;
+          var er = Object.assign({}, self.state.pwErr); delete er[key];
+          self.setState({ pw: pw, pwErr: er });
+        }
+      };
+    });
+    var themeDefs = [['light', 'Claro'], ['dark', 'Oscuro'], ['auto', 'Sistema']];
+    return {
+      theme: theme,
+      nav: navDefs.map(function (n) {
+        var on = n[0] === 'Perfil';
+        return { label: n[0], d: n[1], soon: n[2], current: on ? 'page' : 'false', disabled: n[2] ? 'true' : 'false', href: n[2] ? undefined : '#', cls: 'om-navitem' + (n[2] ? ' om-navitem--soon' : '') };
+      }),
+      toggleLabel: theme === 'dark' ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro',
+      toggleIcon: theme === 'dark' ? 'M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z' : 'M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z',
+      toggleScheme: function () { self.setState({ override: theme === 'dark' ? 'light' : 'dark' }); },
+      phone: f.phone,
+      onPhone: function (e) { setForm({ phone: e.target.value }); },
+      notifChecked: f.notif ? 'true' : 'false',
+      toggleNotif: function () { setForm({ notif: !self.state.form.notif }); },
+      themes: themeDefs.map(function (t) {
+        return { label: t[1], on: f.pref === t[0] ? 'true' : 'false', pick: function () { setForm({ pref: t[0] }); } };
+      }),
+      hasFormError: !!s.formError,
+      formError: s.formError || '',
+      saving: s.saving,
+      notSaving: !s.saving,
+      savingAria: s.saving ? 'true' : 'false',
+      saveDisabled: !dirty || s.saving,
+      submitForm: function (e) {
+        if (e && e.preventDefault) e.preventDefault();
+        if (!dirty || self.state.saving) return;
+        self.setState({ saving: true, formError: null });
+        self.saveTimer = setTimeout(function () {
+          if (failing) {
+            self.setState({ saving: false, formError: 'No se pudieron guardar los cambios' });
+            return;
+          }
+          var fv = self.state.form;
+          var next = { phone: fv.phone.trim(), notif: fv.notif, pref: fv.pref };
+          self.setState({ saving: false, saved: next, form: Object.assign({}, next), override: null });
+          self.notify('Cambios guardados correctamente');
+        }, 900);
+      },
+      pwFields: pwFields,
+      hasPwAlert: !!s.pwAlert,
+      pwAlert: s.pwAlert || '',
+      pwSaving: s.pwSaving,
+      pwIdle: !s.pwSaving,
+      pwBusy: s.pwSaving ? 'true' : 'false',
+      pwDisabled: !pwDirty || s.pwSaving,
+      submitPw: function (e) {
+        if (e && e.preventDefault) e.preventDefault();
+        var pw = self.state.pw;
+        var er = {};
+        if (pw.cur === '') er.cur = 'La contraseña actual es requerida';
+        if (pw.nw.length < 8) er.nw = 'La contraseña debe tener al menos 8 caracteres';
+        else if (pw.nw.length > 72) er.nw = 'La contraseña no puede tener más de 72 caracteres';
+        if (pw.cf !== pw.nw) er.cf = 'Las contraseñas no coinciden';
+        self.setState({ pwErr: er });
+        if (Object.keys(er).length > 0) return;
+        self.setState({ pwSaving: true, pwAlert: null });
+        self.pwTimer = setTimeout(function () {
+          if (failing) {
+            self.setState({ pwSaving: false, pwAlert: 'La contraseña actual es incorrecta' });
+            return;
+          }
+          self.setState({ pwSaving: false, pw: { cur: '', nw: '', cf: '' }, show: {} });
+          self.notify('Contraseña actualizada correctamente');
+        }, 900);
+      },
+      toastOn: !!s.toast,
+      toastMsg: s.toast || '',
+      closeToast: function () { clearTimeout(self.toastTimer); self.setState({ toast: null }); },
+      confirmOpen: s.confirmOpen,
+      openConfirm: function () { self.setState({ confirmOpen: true }); },
+      closeConfirm: function () { self.setState({ confirmOpen: false, deleting: false }); },
+      deleting: s.deleting,
+      notDeleting: !s.deleting,
+      deletingAria: s.deleting ? 'true' : 'false',
+      confirmDelete: function () { self.setState({ deleting: true }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

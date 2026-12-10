@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Gimnasio · Quitar ejercicio</title>
+    <script src="../_shared/support.js"></script>
+    <link rel="stylesheet" href="../_shared/omni-theme.css" />
+    <link rel="stylesheet" href="./gym.css" />
+  </head>
+  <body>
+    <x-dc>
+      <helmet>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap" />
+        <style>
+          body {
+            margin: 0;
+          }
+          a {
+            color: inherit;
+          }
+          a:hover {
+            color: inherit;
+          }
+          a.om-btn--filled.om-link,
+          a.om-btn--filled.om-link:hover {
+            color: var(--on-primary-fill);
+          }
+          a.om-btn--light.om-link,
+          a.om-btn--light.om-link:hover {
+            color: var(--on-primary-surface);
+          }
+          a.om-btn--outline.om-link,
+          a.om-btn--outline.om-link:hover,
+          a.om-btn--subtle.om-link,
+          a.om-btn--subtle.om-link:hover {
+            color: var(--primary);
+          }
+          a.om-btn--destructive.om-btn--filled.om-link,
+          a.om-btn--destructive.om-btn--filled.om-link:hover {
+            color: var(--on-destructive-fill);
+          }
+          a.om-btn--destructive.om-btn--outline.om-link,
+          a.om-btn--destructive.om-btn--outline.om-link:hover {
+            color: var(--destructive);
+          }
+          a.om-fab.om-link,
+          a.om-fab.om-link:hover {
+            color: var(--on-primary-fill);
+          }
+          a.om-iconbtn--light.om-link,
+          a.om-iconbtn--light.om-link:hover {
+            color: var(--on-primary-surface);
+          }
+          a.om-iconbtn--filled.om-link,
+          a.om-iconbtn--filled.om-link:hover {
+            color: var(--on-primary-fill);
+          }
+          a.om-tab.om-link {
+            color: var(--text-muted);
+          }
+          a.om-tab[aria-current="page"].om-link {
+            color: var(--on-primary-surface);
+          }
+          a.gy-action--danger,
+          a.gy-action--danger:hover {
+            color: var(--destructive);
+          }
+          a.om-navitem--soon.om-link {
+            color: var(--text-muted);
+          }
+          a.om-navitem[aria-current="page"].om-link {
+            color: var(--on-primary-surface);
+          }
+        </style>
+      </helmet>
+      <div class="om-page" data-theme="{{tema}}" style="position: relative; display: flex; flex-wrap: wrap; gap: 24px; padding: 16px">
+<aside class="om-navbar" aria-label="Módulos" style="flex: 1 1 240px; max-width: 304px; width: auto; align-self: flex-start">
+<div style="display: flex; align-items: center; gap: 12px; padding: 0 8px 16px; border-bottom: 1px solid var(--hairline); margin-bottom: 8px"><img src="../_shared/logo.png" alt="" width="44" height="44" style="border-radius: 50%" /><div style="display: flex; flex-direction: column"><span class="om-display om-display-md">Omni</span><span class="om-caption">Hub personal</span></div></div>
+<nav aria-label="Principal" style="display: flex; flex-direction: column; gap: 4px"><a class="om-navitem om-link" href="#"><span class="om-navitem__icon"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"></path></svg></span><span style="flex: 1">Inicio</span></a><a class="om-navitem om-link" href="#"><span class="om-navitem__icon"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM10 9l5 3-5 3z"></path></svg></span><span style="flex: 1">Películas</span></a><a class="om-navitem om-link" href="Web-plan{{sfx}}.dc.html" aria-current="page"><span class="om-navitem__icon"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9v6M8 7v10M16 7v10M20 9v6M8 12h8"></path></svg></span><span style="flex: 1">Gimnasio</span></a><a class="om-navitem om-link om-navitem--soon" href="#" aria-disabled="true"><span class="om-navitem__icon"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16v12H4zM4 10h16M8 15h3"></path></svg></span><span style="flex: 1">Gastos</span><span class="om-badge om-badge--dimmed">Pronto</span></a><a class="om-navitem om-link om-navitem--soon" href="#" aria-disabled="true"><span class="om-navitem__icon"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18v11H3zM8 20h8M12 16v4"></path></svg></span><span style="flex: 1">PC Control</span><span class="om-badge om-badge--dimmed">Pronto</span></a><a class="om-navitem om-link" href="#"><span class="om-navitem__icon"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16v13H4zM8 7V4h8v3"></path></svg></span><span style="flex: 1">Alacena</span></a><a class="om-navitem om-link" href="#"><span class="om-navitem__icon"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 19c.6-3 3-4.5 6-4.5s5.4 1.5 6 4.5M15 15c2.6-.4 5 .8 5.6 3.5"></path></svg></span><span style="flex: 1">Dividir gastos</span></a><a class="om-navitem om-link" href="#"><span class="om-navitem__icon"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1-4 4-6 8-6s7 2 8 6"></path></svg></span><span style="flex: 1">Perfil</span></a><span class="om-overline" style="padding: 12px 8px 4px">Admin</span><a class="om-navitem om-link" href="#"><span class="om-navitem__icon"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"></path></svg></span><span style="flex: 1">Administración</span></a></nav>
+<div style="margin-top: 12px; padding: 12px; border-radius: var(--radius-lg); background: var(--surface); border: 1px solid var(--hairline); display: flex; align-items: center; gap: 12px"><span class="om-avatar">AG</span><div style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-size: 14px; line-height: 20px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Ana Gómez</span><span class="om-caption" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">ana@ejemplo.com</span></div><button type="button" class="om-iconbtn" aria-label="Cambiar tema"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"></path></svg></button><button type="button" class="om-iconbtn" aria-label="Cerrar sesión"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"></path></svg></button></div>
+</aside>
+<main style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 24px; padding: 16px 8px 32px 0">
+<header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px"><div style="display: flex; align-items: center; gap: 16px; min-width: 0"><span class="om-iconbtn om-iconbtn--light" aria-hidden="true" style="width: 56px; height: 56px; border-radius: var(--radius-lg); cursor: default"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="26" height="26"><path d="M4 9v6M8 7v10M16 7v10M20 9v6M8 12h8"></path></svg></span><div class="om-header__titles"><h1 class="om-display om-display-xl">Tu <em>gimnasio</em></h1><span class="om-header__sub">Tus planes por día de la semana y el peso de cada ejercicio</span></div></div><div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center; position: relative"><a class="om-btn om-btn--outline om-link" href="Pl-w-nuevo{{sfx}}.dc.html">Nuevo plan</a><a class="om-btn om-btn--filled om-link" href="Web-agregar{{sfx}}.dc.html"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" style="stroke-width: 2.4"><path d="M12 5v14M5 12h14"></path></svg>Agregar ejercicio</a><a class="om-iconbtn om-link" href="Pl-w-menu{{sfx}}.dc.html" aria-label="Acciones del plan" aria-haspopup="menu" aria-expanded="false" style=""><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" style="stroke-width: 3"><path d="M5 12h.01M12 12h.01M19 12h.01"></path></svg></a></div></header><div class="gy-wstats"><div class="om-card gy-wstat" role="group" aria-label="3 Días de entrenamiento"><span class="gy-wstat__n">3</span><span class="gy-wstat__l">Días de entrenamiento</span></div><div class="om-card gy-wstat" role="group" aria-label="8 Ejercicios"><span class="gy-wstat__n">8</span><span class="gy-wstat__l">Ejercicios</span></div><div class="om-card gy-wstat" role="group" aria-label="2 Sin peso cargado"><span class="gy-wstat__n">2</span><span class="gy-wstat__l">Sin peso cargado</span></div></div><div class="om-card gy-wtoolbar"><div class="gy-wselect"><label class="om-sr" for="w-plan">Plan</label><select class="om-input" id="w-plan"><option>Fuerza 3 días</option><option>Hipertrofia</option><option>Vuelta a la rutina</option></select><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path d="m6 9 6 6 6-6"></path></svg></div><div class="om-segmented" role="tablist" aria-label="Estado del plan" style="min-width: 260px"><button type="button" role="tab" aria-selected="true">Activos</button><button type="button" role="tab" aria-selected="false">Archivados</button></div></div><div class="gy-cols"><section class="om-card om-card--solid gy-wcard" aria-label="Lunes"><div class="gy-wcardhead"><div><h2 class="om-display om-display-md">Lunes</h2><span class="om-caption">3 ejercicios</span></div><span style="position: relative"><a class="om-iconbtn om-link" href="Di-w-menu{{sfx}}.dc.html" aria-label="Opciones del lunes" aria-haspopup="menu" aria-expanded="false" style=""><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" style="stroke-width: 3"><path d="M5 12h.01M12 12h.01M19 12h.01"></path></svg></a></span></div><div class="gy-wrow"><span class="gy-tile" aria-hidden="true"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M4 9v6M8 7v10M16 7v10M20 9v6M8 12h8"></path></svg></span><span class="gy-body"><span class="gy-name">Sentadilla</span><span class="gy-meta">4 series · 12 repeticiones</span></span><a class="om-chip om-link" href="Web-peso{{sfx}}.dc.html" aria-label="Peso de Sentadilla: 60 kilos">60 kg</a><span style="position: relative"><a class="om-iconbtn om-link" href="Ej-w-menu{{sfx}}.dc.html" aria-label="Opciones de Sentadilla" aria-haspopup="menu" style=""><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" style="stroke-width: 3"><path d="M5 12h.01M12 12h.01M19 12h.01"></path></svg></a></span></div><div class="gy-wrow"><span class="gy-tile" aria-hidden="true"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M4 9v6M8 7v10M16 7v10M20 9v6M8 12h8"></path></svg></span><span class="gy-body"><span class="gy-name">Press de banca</span><span class="gy-meta">4 series · 10 repeticiones</span></span><a class="om-chip om-link" href="Web-peso{{sfx}}.dc.html" aria-label="Peso de Press de banca: 40 kilos">40 kg</a><span style="position: relative"><a class="om-iconbtn om-link" href="Ej-w-menu{{sfx}}.dc.html" aria-label="Opciones de Press de banca" aria-haspopup="menu" style=""><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" style="stroke-width: 3"><path d="M5 12h.01M12 12h.01M19 12h.01"></path></svg></a></span></div><div class="gy-wrow"><span class="gy-tile" aria-hidden="true"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M4 9v6M8 7v10M16 7v10M20 9v6M8 12h8"></path></svg></span><span class="gy-body"><span class="gy-name">Remo con barra</span><span class="gy-meta">3 series · 10 repeticiones</span></span><a class="om-chip om-link" href="Web-peso{{sfx}}.dc.html" aria-label="Peso de Remo con barra: 35 kilos">35 kg</a><span style="position: relative"><a class="om-iconbtn om-link" href="Ej-w-menu{{sfx}}.dc.html" aria-label="Opciones de Remo con barra" aria-haspopup="menu" style=""><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" style="stroke-width: 3"><path d="M5 12h.01M12 12h.01M19 12h.01"></path></svg></a></span></div></section><section class="om-card om-card--solid gy-wcard" aria-label="Miércoles"><div class="gy-wcardhead"><div><h2 class="om-display om-display-md">Miércoles</h2><span class="om-caption">3 ejercicios</span></div><span style="position: relative"><a class="om-iconbtn om-link" href="Di-w-menu{{sfx}}.dc.html" aria-label="Opciones del miércoles" aria-haspopup="menu" aria-expanded="false" style=""><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" style="stroke-width: 3"><path d="M5 12h.01M12 12h.01M19 12h.01"></path></svg></a></span></div><div class="gy-wrow"><span class="gy-tile" aria-hidden="true"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M4 9v6M8 7v10M16 7v10M20 9v6M8 12h8"></path></svg></span><span class="gy-body"><span class="gy-name">Peso muerto</span><span class="gy-meta">3 series · 8 repeticiones</span></span><a class="om-chip om-link" href="Web-peso{{sfx}}.dc.html" aria-label="Peso de Peso muerto: 80 kilos">80 kg</a><span style="position: relative"><a class="om-iconbtn om-link" href="Ej-w-menu{{sfx}}.dc.html" aria-label="Opciones de Peso muerto" aria-haspopup="menu" style=""><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" style="stroke-width: 3"><path d="M5 12h.01M12 12h.01M19 12h.01"></path></svg></a></span></div><div class="gy-wrow"><span class="gy-tile" aria-hidden="true"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M4 9v6M8 7v10M16 7v10M20 9v6M8 12h8"></path></svg></span><span class="gy-body"><span class="gy-name">Dominadas</span><span class="gy-meta">3 series · AMRAP</span></span><a class="om-chip om-chip--dashed om-link" href="Web-peso{{sfx}}.dc.html" aria-label="Cargar peso de Dominadas">Cargar peso</a><span style="position: relative"><a class="om-iconbtn om-link" href="Ej-w-menu{{sfx}}.dc.html" aria-label="Opciones de Dominadas" aria-haspopup="menu" style=""><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" style="stroke-width: 3"><path d="M5 12h.01M12 12h.01M19 12h.01"></path></svg></a></span></div><div class="gy-wrow"><span class="gy-tile" aria-hidden="true"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M4 9v6M8 7v10M16 7v10M20 9v6M8 12h8"></path></svg></span><span class="gy-body"><span class="gy-name">Plancha</span><span class="gy-meta">3 series · 60 s</span></span><a class="om-chip om-chip--dashed om-link" href="Web-peso{{sfx}}.dc.html" aria-label="Cargar peso de Plancha">Cargar peso</a><span style="position: relative"><a class="om-iconbtn om-link" href="Ej-w-menu{{sfx}}.dc.html" aria-label="Opciones de Plancha" aria-haspopup="menu" style=""><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" style="stroke-width: 3"><path d="M5 12h.01M12 12h.01M19 12h.01"></path></svg></a></span></div></section><section class="om-card om-card--solid gy-wcard" aria-label="Viernes"><div class="gy-wcardhead"><div><h2 class="om-display om-display-md">Viernes</h2><span class="om-caption">2 ejercicios</span></div><span style="position: relative"><a class="om-iconbtn om-link" href="Di-w-menu{{sfx}}.dc.html" aria-label="Opciones del viernes" aria-haspopup="menu" aria-expanded="false" style=""><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" style="stroke-width: 3"><path d="M5 12h.01M12 12h.01M19 12h.01"></path></svg></a></span></div><div class="gy-wrow"><span class="gy-tile" aria-hidden="true"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M4 9v6M8 7v10M16 7v10M20 9v6M8 12h8"></path></svg></span><span class="gy-body"><span class="gy-name">Sentadilla</span><span class="gy-meta">4 series · 12 repeticiones</span></span><a class="om-chip om-link" href="Web-peso{{sfx}}.dc.html" aria-label="Peso de Sentadilla: 60 kilos">60 kg</a><span style="position: relative"><a class="om-iconbtn om-link" href="Ej-w-menu{{sfx}}.dc.html" aria-label="Opciones de Sentadilla" aria-haspopup="menu" style=""><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" style="stroke-width: 3"><path d="M5 12h.01M12 12h.01M19 12h.01"></path></svg></a></span></div><div class="gy-wrow"><span class="gy-tile" aria-hidden="true"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M4 9v6M8 7v10M16 7v10M20 9v6M8 12h8"></path></svg></span><span class="gy-body"><span class="gy-name">Press militar</span><span class="gy-meta">3 series · 10 repeticiones</span></span><a class="om-chip om-link" href="Web-peso{{sfx}}.dc.html" aria-label="Peso de Press militar: 25 kilos">25 kg</a><span style="position: relative"><a class="om-iconbtn om-link" href="Ej-w-menu{{sfx}}.dc.html" aria-label="Opciones de Press militar" aria-haspopup="menu" style=""><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" style="stroke-width: 3"><path d="M5 12h.01M12 12h.01M19 12h.01"></path></svg></a></span></div></section></div>
+</main>
+<div style="position: absolute; inset: 0; background: var(--overlay); display: flex; align-items: flex-start; justify-content: center; padding: 160px 16px 16px"><section class="gy-dialog" role="alertdialog" aria-modal="true" aria-labelledby="weq-t" aria-describedby="weq-t-d"><div style="display: flex; gap: 16px; align-items: flex-start"><span class="gy-confirm__ic" aria-hidden="true"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg></span><div style="display: flex; flex-direction: column; gap: 8px; min-width: 0"><h2 class="om-display om-display-md" id="weq-t">¿Quitar Remo con barra del lunes?</h2><p class="gy-confirm__text" style="text-align: left" id="weq-t-d">Se quita solo de este día. Si no lo usás en otro día ni en otro plan, también se borran su peso (35 kg) y su historial.</p></div></div><div class="gy-modal__foot"><a class="om-btn om-btn--outline om-link" href="Web-plan{{sfx}}.dc.html">Cancelar</a><a class="om-btn om-btn--filled om-btn--destructive om-link" href="Web-plan{{sfx}}.dc.html">Quitar ejercicio</a></div></section></div>
+      </div>
+    </x-dc>
+    <script
+      type="text/x-dc"
+      data-dc-script
+      data-props='{"tema":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":980}}'
+    >
+      class Component extends DCLogic {
+        renderVals() {
+          var tema = this.props.tema ?? 'light';
+          return { tema: tema, sfx: tema === 'dark' ? '-oscuro' : '' };
+        }
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Web · API despertando</title>
+<script src="../_shared/support.js"></script>
+<link rel="stylesheet" href="../_shared/omni-theme.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{color:inherit}
+.wl-page{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:16px}
+.wl-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none;filter:blur(60px)}
+.wl-blob{position:absolute;border-radius:50%;opacity:.65;animation:wl-drift 10s infinite alternate ease-in-out}
+[data-theme="dark"] .wl-blob{opacity:.28}
+.wl-blob--1{width:600px;height:600px;background:var(--brand-4);top:-150px;left:-100px}
+.wl-blob--2{width:500px;height:500px;background:var(--terracotta-6);bottom:-100px;right:-48px;animation-duration:8s;animation-delay:-2s}
+.wl-blob--3{width:400px;height:400px;background:var(--brand-3);top:15%;right:15%;animation-duration:6s}
+@media (max-width:480px){.wl-blob{width:300px;height:300px}}
+@keyframes wl-drift{0%{transform:translate(0,0) scale(1) rotate(0deg)}50%{transform:translate(60px,100px) scale(1.1) rotate(45deg)}100%{transform:translate(-150px,50px) scale(1) rotate(90deg)}}
+.wl-main{position:relative;width:100%;display:flex;justify-content:center}
+.wl-card{position:relative;width:100%;max-width:400px;gap:24px}
+.wl-logo{align-self:center;width:84px;height:84px;box-sizing:border-box;padding:4px;border-radius:var(--radius-lg);border:1px solid var(--border-subtle);background:var(--surface);box-shadow:var(--shadow-card);overflow:hidden}
+.wl-logo img{display:block;width:100%;height:100%;object-fit:contain}
+.wl-title{font-size:28px;line-height:32px;text-align:center}
+.wl-form{display:flex;flex-direction:column;gap:16px;margin:0}
+.wl-pass{padding-right:48px;letter-spacing:2px}
+.wl-eye{right:0;color:var(--text-muted)}
+@media (prefers-reduced-motion:reduce){.wl-blob{animation:none}}
+.om-spinner{animation:lg-spin .8s linear infinite}
+@keyframes lg-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.om-spinner{animation:none}}
+</style>
+</helmet>
+<div class="om-page wl-page" data-theme="{{tema}}">
+  <div class="wl-bg" aria-hidden="true"><span class="wl-blob wl-blob--1"></span><span class="wl-blob wl-blob--2"></span><span class="wl-blob wl-blob--3"></span></div>
+  <main class="wl-main">
+    <section class="om-card wl-card" aria-label="Ingreso">
+      <div class="wl-logo"><img src="../_shared/logo.png" alt=""></div>
+      <h1 class="om-display wl-title">¡Te damos la bienvenida a <em>Omni</em>!</h1>
+      <form class="wl-form" novalidate aria-busy="true">
+        <div class="om-field">
+          <label class="om-label" for="wd-user">Usuario</label>
+          <input class="om-input" id="wd-user" autocomplete="username" autocapitalize="none" spellcheck="false" value="anagomez">
+        </div>
+        <div class="om-field">
+          <label class="om-label" for="wd-pass">Contraseña</label>
+          <div class="om-input-wrap">
+            <input class="om-input wl-pass" id="wd-pass" type="password" autocomplete="current-password" value="••••••••">
+            <button type="button" class="om-iconbtn om-input-trailing wl-eye" aria-label="Mostrar contraseña" aria-pressed="false"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
+          </div>
+        </div>
+        <button type="button" class="om-btn om-btn--filled om-btn--lg om-btn--full" aria-disabled="true" aria-busy="true"><span class="om-spinner" aria-hidden="true"></span><span class="om-sr">Ingresando</span></button>
+      </form>
+    </section>
+  </main>
+  <div style="position: absolute; top: 16px; left: 16px; right: 16px; z-index: 2; display: flex; justify-content: center">
+    <div class="om-banner om-banner--info" role="status" style="width: 100%; max-width: 560px; align-items: center; background: var(--surface); box-shadow: var(--shadow-float)">
+      <svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+      <p style="font-size: 14px; line-height: 20px">Despertando el servidor, puede tardar hasta un minuto y medio…</p>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":980}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var tema = this.props.tema ?? 'light';
+    return { tema: tema, sfx: tema === 'dark' ? '-oscuro' : '' };
+  }
+}
+</script>
+</body>
+</html>

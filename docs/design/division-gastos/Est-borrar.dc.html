@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Borrar gasto</title>
+<script src="../_shared/support.js"></script>
+<link rel="stylesheet" href="../_shared/omni-theme.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{color:inherit}
+</style>
+</helmet>
+<div class="om-screen" data-theme="{{tema}}">
+  <div style="padding: 56px 20px 0; display: flex; flex-direction: column; gap: 16px">
+    <header class="om-header" style="align-items: center">
+      <button class="om-iconbtn om-iconbtn--glass" aria-label="Volver"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M15 6l-6 6 6 6"></path></svg></button>
+      <div class="om-header__titles">
+        <h1 class="om-display om-display-md">Asado del sábado</h1>
+        <span class="om-caption">4 personas · $ 96.000</span>
+      </div>
+    </header>
+    <div class="om-feed">
+      <span class="om-feed__day">Sábado 18</span>
+      <div class="om-feed__item"><span class="om-avatar om-avatar--sm">AG</span><div class="om-bubble"><div class="om-bubble__meta"><span class="om-bubble__who">Ana</span><span class="om-bubble__time">12:40</span></div><div class="om-bubble__main"><span>Carne y achuras</span><span class="om-amount" style="font-size: 18px">$ 60.000</span></div></div></div>
+      <div class="om-feed__item"><span class="om-avatar om-avatar--sm om-avatar--sage">MA</span><div class="om-bubble" style="outline: 2px solid var(--destructive-border); outline-offset: 2px"><div class="om-bubble__meta"><span class="om-bubble__who">Martín</span><span class="om-bubble__time">13:20</span></div><div class="om-bubble__main"><span>Bebidas</span><span class="om-amount" style="font-size: 18px">$ 27.000</span></div></div></div>
+    </div>
+  </div>
+  <div class="om-scrim"></div>
+  <div class="om-dock">
+    <section class="om-sheet" role="alertdialog" aria-labelledby="del-title" aria-describedby="del-desc">
+      <span class="om-sheet__grabber" aria-hidden="true"></span>
+      <h2 class="om-sheet__title" id="del-title">Eliminar gasto</h2>
+      <p class="om-caption" id="del-desc" style="margin: 0; font-size: 14px; line-height: 20px">"Bebidas · $ 27.000" se borra de la juntada y las cuentas se recalculan. No se puede deshacer.</p>
+      <button class="om-btn om-btn--filled om-btn--destructive om-btn--lg om-btn--full">Eliminar</button>
+      <button class="om-btn om-btn--outline om-btn--lg om-btn--full">Cancelar</button>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { tema: this.props.tema ?? 'light' };
+  }
+}
+</script>
+</body>
+</html>

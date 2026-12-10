@@ -1,0 +1,42 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-11-03T20:00:00Z"
+  },
+  "title": "Omni · Lista compartida de películas",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "Main.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1400,
+      "h": 1180,
+      "title": "Web · claro y oscuro"
+    },
+    "Mobile.dc.html": {
+      "x": 1480,
+      "y": 0,
+      "w": 1760,
+      "h": 900,
+      "title": "Mobile · claro y oscuro"
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Mobile.dc.html"
+  ],
+  "notes": {
+    "n1": {
+      "x": 0,
+      "y": -260,
+      "text": "Películas y series compartidas (#224)",
+      "kind": "title1",
+      "maxW": 3240
+    }
+  },
+  "designSystems": []
+}

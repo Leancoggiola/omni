@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Lista compartida mobile</title>
+<script src="../_shared/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 1760px; height: 900px; box-sizing: border-box; padding: 28px 40px; display: flex; gap: 40px; background: #E9E3DC; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif">
+<sc-for list="{{phones}}" as="p" hint-placeholder-count="4">
+<div style="width: 390px; height: 844px; flex-shrink: 0; box-sizing: border-box; padding: 56px 16px 24px; border-radius: 28px; background: {{p.canvas}}; color: {{p.text}}; display: flex; flex-direction: column; gap: 14px; overflow: hidden">
+<div style="display: flex; align-items: baseline; justify-content: space-between">
+<h1 style="margin: 0; font-size: 24px; font-weight: 700">Películas y series</h1>
+<div style="font-size: 11px; color: {{p.dim}}">{{p.name}}</div>
+</div>
+<sc-if value="{{p.isList}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; gap: 8px">
+<div style="padding: 6px 12px; border-radius: 999px; background: {{p.badge}}; color: {{p.onBadge}}; font-size: 13px; font-weight: 600">Todo</div>
+<div style="padding: 6px 12px; border-radius: 999px; border: 1px solid {{p.border}}; font-size: 13px">Películas</div>
+<div style="padding: 6px 12px; border-radius: 999px; border: 1px solid {{p.border}}; font-size: 13px">Series</div>
+</div>
+<sc-for list="{{p.items}}" as="it" hint-placeholder-count="3">
+<div style="display: flex; gap: 12px; padding: 10px; border-radius: 12px; background: {{p.card}}; border: 1px solid {{p.border}}">
+<div style="width: 52px; height: 78px; flex-shrink: 0; border-radius: 6px; background: {{p.poster}}"></div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 6px">
+<div style="display: flex; justify-content: space-between; gap: 6px; align-items: flex-start">
+<div style="font-size: 15px; font-weight: 600">{{it.title}}</div>
+<div style="flex-shrink: 0; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: {{p.badge}}; color: {{p.onBadge}}">{{it.type}}</div>
+</div>
+<div role="group" aria-label="{{it.aria}}" style="display: flex; align-items: center; gap: 6px">
+<div style="width: 24px; height: 24px; border-radius: 12px; background: {{it.avBg}}; color: {{it.avFg}}; font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{it.initials}}</div>
+<div style="font-size: 12px; color: {{p.dim}}">{{it.author}}</div>
+</div>
+<div style="align-self: flex-start; padding: 5px 10px; border-radius: 8px; border: 1px solid {{p.border}}; font-size: 13px">{{it.status}} &#9662;</div>
+</div>
+</div>
+</sc-for>
+</sc-if>
+<sc-if value="{{p.isStates}}" hint-placeholder-val="{{false}}">
+<div style="padding: 36px 16px; border-radius: 12px; background: {{p.card}}; border: 1px solid {{p.border}}; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center">
+<div style="width: 32px; height: 32px; border-radius: 16px; border: 3px solid {{p.border}}; border-top-color: {{p.badge}}"></div>
+<div style="font-size: 14px; color: {{p.dim}}">Cargando tu lista</div>
+</div>
+<div style="padding: 36px 16px; border-radius: 12px; background: {{p.card}}; border: 1px solid {{p.border}}; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
+<div style="font-size: 16px; font-weight: 600">Tu lista está vacía</div>
+<div style="font-size: 13px; color: {{p.dim}}">Cuando alguno de los dos agregue algo, aparece acá.</div>
+<div style="margin-top: 6px; padding: 10px 16px; min-height: 24px; border-radius: 10px; background: {{p.wash}}; color: {{p.washText}}; font-size: 14px; font-weight: 600">+ Agregar</div>
+</div>
+<div style="padding: 36px 16px; border-radius: 12px; background: {{p.card}}; border: 1px solid {{p.border}}; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
+<div style="font-size: 16px; font-weight: 600">No se pudo cargar tu lista</div>
+<div style="font-size: 13px; color: {{p.dim}}">Revisá tu conexión e intentá de nuevo.</div>
+<div style="margin-top: 6px; padding: 10px 16px; border-radius: 10px; border: 1px solid {{p.border}}; font-size: 14px; font-weight: 600">Reintentar</div>
+</div>
+<div style="font-size: 12px; color: {{p.dim}}; text-align: center">Tirar para actualizar también reintenta</div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1760,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+const mk = (dark, mode) => {
+const t = dark
+? { name: 'Oscuro', canvas: '#141313', card: '#211E1C', border: '#3B3B3B', text: '#EDE8E3', dim: '#B3B3B3', poster: '#2C2826', badge: '#D29A76', onBadge: '#141313', wash: '#3A2A20', washText: '#E4BC9E', self: ['#3A2A20', '#E4BC9E'], member: ['#223840', '#9CC3D2'] }
+: { name: 'Claro', canvas: '#F4F0EB', card: '#FFFDFB', border: '#E3DAD0', text: '#232323', dim: '#606060', poster: '#EDE5DC', badge: '#7A4530', onBadge: '#FFFFFF', wash: '#F2DAC7', washText: '#7A4530', self: ['#F2DAC7', '#7A4530'], member: ['#D9E6EB', '#244B5A'] };
+const row = (title, type, kind, author, initials, status) => ({
+title, type, status, author, initials,
+aria: 'Agregado por ' + author,
+avBg: kind === 'deleted' ? (dark ? '#3B3B3B' : '#E0E0E0') : t[kind][0],
+avFg: kind === 'deleted' ? (dark ? '#DDDDDD' : '#4D4D4D') : t[kind][1]
+});
+t.items = [
+row('Proyecto Hail Mary', 'Película', 'self', 'Vos', 'LE', 'Pendiente'),
+row('Severance', 'Serie', 'member', 'Ana', 'AN', 'Viendo'),
+row('Past Lives', 'Película', 'deleted', 'Cuenta eliminada', '?', 'Vista')
+];
+t.isList = mode === 'list';
+t.isStates = mode === 'states';
+t.name = t.name + (mode === 'list' ? ' · lista' : ' · estados');
+return t;
+};
+return { phones: [mk(false, 'list'), mk(true, 'list'), mk(false, 'states'), mk(true, 'states')] };
+}
+}
+</script>
+</body>
+</html>

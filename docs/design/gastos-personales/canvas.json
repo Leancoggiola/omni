@@ -1,0 +1,1277 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-10T12:55:06Z"
+  },
+  "title": "Omni · Gastos personales",
+  "launch": {
+    "view": "canvas",
+    "page": "gastos"
+  },
+  "pages": [
+    {
+      "id": "gastos",
+      "name": "Mobile · Gastos"
+    },
+    {
+      "id": "recordatorios",
+      "name": "Mobile · Recordatorios"
+    },
+    {
+      "id": "web",
+      "name": "Web"
+    },
+    {
+      "id": "estados",
+      "name": "Estados y errores"
+    },
+    {
+      "id": "nav",
+      "name": "Navegación"
+    }
+  ],
+  "boards": {
+    "Main.dc.html": {
+      "x": 0,
+      "y": 900,
+      "w": 390,
+      "h": 844,
+      "page": "gastos",
+      "title": "Gastos del mes",
+      "is_interactive": true
+    },
+    "Main-oscuro.dc.html": {
+      "x": 0,
+      "y": 2104,
+      "w": 390,
+      "h": 844,
+      "page": "gastos",
+      "title": "Gastos del mes · oscuro",
+      "is_interactive": true
+    },
+    "Agregar.dc.html": {
+      "x": 470,
+      "y": 900,
+      "w": 390,
+      "h": 844,
+      "page": "gastos",
+      "title": "Agregar gasto",
+      "is_interactive": true
+    },
+    "Agregar-oscuro.dc.html": {
+      "x": 470,
+      "y": 2104,
+      "w": 390,
+      "h": 844,
+      "page": "gastos",
+      "title": "Agregar gasto · oscuro",
+      "is_interactive": true
+    },
+    "Agregar-ok.dc.html": {
+      "x": 940,
+      "y": 900,
+      "w": 390,
+      "h": 844,
+      "page": "gastos",
+      "title": "Gasto guardado",
+      "is_interactive": true
+    },
+    "Agregar-ok-oscuro.dc.html": {
+      "x": 940,
+      "y": 2104,
+      "w": 390,
+      "h": 844,
+      "page": "gastos",
+      "title": "Gasto guardado · oscuro",
+      "is_interactive": true
+    },
+    "Por-categoria.dc.html": {
+      "x": 1410,
+      "y": 900,
+      "w": 390,
+      "h": 844,
+      "page": "gastos",
+      "title": "Por categoría",
+      "is_interactive": true
+    },
+    "Por-categoria-oscuro.dc.html": {
+      "x": 1410,
+      "y": 2104,
+      "w": 390,
+      "h": 844,
+      "page": "gastos",
+      "title": "Por categoría · oscuro",
+      "is_interactive": true
+    },
+    "Gasto-acciones.dc.html": {
+      "x": 0,
+      "y": 3308,
+      "w": 390,
+      "h": 844,
+      "page": "gastos",
+      "title": "Opciones del gasto",
+      "is_interactive": true
+    },
+    "Gasto-acciones-oscuro.dc.html": {
+      "x": 0,
+      "y": 4512,
+      "w": 390,
+      "h": 844,
+      "page": "gastos",
+      "title": "Opciones del gasto · oscuro",
+      "is_interactive": true
+    },
+    "Gasto-editar.dc.html": {
+      "x": 470,
+      "y": 3308,
+      "w": 390,
+      "h": 844,
+      "page": "gastos",
+      "title": "Editar gasto",
+      "is_interactive": true
+    },
+    "Gasto-editar-oscuro.dc.html": {
+      "x": 470,
+      "y": 4512,
+      "w": 390,
+      "h": 844,
+      "page": "gastos",
+      "title": "Editar gasto · oscuro",
+      "is_interactive": true
+    },
+    "Gasto-borrar.dc.html": {
+      "x": 940,
+      "y": 3308,
+      "w": 390,
+      "h": 844,
+      "page": "gastos",
+      "title": "Borrar gasto",
+      "is_interactive": true
+    },
+    "Gasto-borrar-oscuro.dc.html": {
+      "x": 940,
+      "y": 4512,
+      "w": 390,
+      "h": 844,
+      "page": "gastos",
+      "title": "Borrar gasto · oscuro",
+      "is_interactive": true
+    },
+    "Gasto-borrado.dc.html": {
+      "x": 1410,
+      "y": 3308,
+      "w": 390,
+      "h": 844,
+      "page": "gastos",
+      "title": "Gasto borrado",
+      "is_interactive": true
+    },
+    "Gasto-borrado-oscuro.dc.html": {
+      "x": 1410,
+      "y": 4512,
+      "w": 390,
+      "h": 844,
+      "page": "gastos",
+      "title": "Gasto borrado · oscuro",
+      "is_interactive": true
+    },
+    "Filtro.dc.html": {
+      "x": 0,
+      "y": 5716,
+      "w": 390,
+      "h": 844,
+      "page": "gastos",
+      "title": "Filtro por categoría",
+      "is_interactive": true
+    },
+    "Filtro-oscuro.dc.html": {
+      "x": 0,
+      "y": 6920,
+      "w": 390,
+      "h": 844,
+      "page": "gastos",
+      "title": "Filtro por categoría · oscuro",
+      "is_interactive": true
+    },
+    "Filtro-vacio.dc.html": {
+      "x": 470,
+      "y": 5716,
+      "w": 390,
+      "h": 844,
+      "page": "gastos",
+      "title": "Categoría sin gastos",
+      "is_interactive": true
+    },
+    "Filtro-vacio-oscuro.dc.html": {
+      "x": 470,
+      "y": 6920,
+      "w": 390,
+      "h": 844,
+      "page": "gastos",
+      "title": "Categoría sin gastos · oscuro",
+      "is_interactive": true
+    },
+    "Mes-anterior.dc.html": {
+      "x": 940,
+      "y": 5716,
+      "w": 390,
+      "h": 844,
+      "page": "gastos",
+      "title": "Mes anterior",
+      "is_interactive": true
+    },
+    "Mes-anterior-oscuro.dc.html": {
+      "x": 940,
+      "y": 6920,
+      "w": 390,
+      "h": 844,
+      "page": "gastos",
+      "title": "Mes anterior · oscuro",
+      "is_interactive": true
+    },
+    "Agregar-error.dc.html": {
+      "x": 1410,
+      "y": 5716,
+      "w": 390,
+      "h": 844,
+      "page": "gastos",
+      "title": "Faltan datos",
+      "is_interactive": true
+    },
+    "Agregar-error-oscuro.dc.html": {
+      "x": 1410,
+      "y": 6920,
+      "w": 390,
+      "h": 844,
+      "page": "gastos",
+      "title": "Faltan datos · oscuro",
+      "is_interactive": true
+    },
+    "Recordatorios.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "page": "recordatorios",
+      "title": "Recordatorios pendientes",
+      "is_interactive": true
+    },
+    "Recordatorios-oscuro.dc.html": {
+      "x": 0,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "page": "recordatorios",
+      "title": "Recordatorios pendientes · oscuro",
+      "is_interactive": true
+    },
+    "Rec-acciones.dc.html": {
+      "x": 470,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "page": "recordatorios",
+      "title": "Opciones del recordatorio",
+      "is_interactive": true
+    },
+    "Rec-acciones-oscuro.dc.html": {
+      "x": 470,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "page": "recordatorios",
+      "title": "Opciones del recordatorio · oscuro",
+      "is_interactive": true
+    },
+    "Rec-pagar.dc.html": {
+      "x": 940,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "page": "recordatorios",
+      "title": "Registrar pago",
+      "is_interactive": true
+    },
+    "Rec-pagar-oscuro.dc.html": {
+      "x": 940,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "page": "recordatorios",
+      "title": "Registrar pago · oscuro",
+      "is_interactive": true
+    },
+    "Rec-pagado.dc.html": {
+      "x": 1410,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "page": "recordatorios",
+      "title": "Pago registrado",
+      "is_interactive": true
+    },
+    "Rec-pagado-oscuro.dc.html": {
+      "x": 1410,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "page": "recordatorios",
+      "title": "Pago registrado · oscuro",
+      "is_interactive": true
+    },
+    "Rec-nuevo.dc.html": {
+      "x": 0,
+      "y": 2408,
+      "w": 390,
+      "h": 844,
+      "page": "recordatorios",
+      "title": "Nuevo recordatorio",
+      "is_interactive": true
+    },
+    "Rec-nuevo-oscuro.dc.html": {
+      "x": 0,
+      "y": 3612,
+      "w": 390,
+      "h": 844,
+      "page": "recordatorios",
+      "title": "Nuevo recordatorio · oscuro",
+      "is_interactive": true
+    },
+    "Rec-posponer.dc.html": {
+      "x": 470,
+      "y": 2408,
+      "w": 390,
+      "h": 844,
+      "page": "recordatorios",
+      "title": "Posponer",
+      "is_interactive": true
+    },
+    "Rec-posponer-oscuro.dc.html": {
+      "x": 470,
+      "y": 3612,
+      "w": 390,
+      "h": 844,
+      "page": "recordatorios",
+      "title": "Posponer · oscuro",
+      "is_interactive": true
+    },
+    "Rec-editar.dc.html": {
+      "x": 940,
+      "y": 2408,
+      "w": 390,
+      "h": 844,
+      "page": "recordatorios",
+      "title": "Editar recordatorio",
+      "is_interactive": true
+    },
+    "Rec-editar-oscuro.dc.html": {
+      "x": 940,
+      "y": 3612,
+      "w": 390,
+      "h": 844,
+      "page": "recordatorios",
+      "title": "Editar recordatorio · oscuro",
+      "is_interactive": true
+    },
+    "Rec-borrar.dc.html": {
+      "x": 1410,
+      "y": 2408,
+      "w": 390,
+      "h": 844,
+      "page": "recordatorios",
+      "title": "Borrar recordatorio",
+      "is_interactive": true
+    },
+    "Rec-borrar-oscuro.dc.html": {
+      "x": 1410,
+      "y": 3612,
+      "w": 390,
+      "h": 844,
+      "page": "recordatorios",
+      "title": "Borrar recordatorio · oscuro",
+      "is_interactive": true
+    },
+    "Rec-completados.dc.html": {
+      "x": 0,
+      "y": 4816,
+      "w": 390,
+      "h": 844,
+      "page": "recordatorios",
+      "title": "Completados",
+      "is_interactive": true
+    },
+    "Rec-completados-oscuro.dc.html": {
+      "x": 0,
+      "y": 6020,
+      "w": 390,
+      "h": 844,
+      "page": "recordatorios",
+      "title": "Completados · oscuro",
+      "is_interactive": true
+    },
+    "Rec-acciones-completado.dc.html": {
+      "x": 470,
+      "y": 4816,
+      "w": 390,
+      "h": 844,
+      "page": "recordatorios",
+      "title": "Opciones de un completado",
+      "is_interactive": true
+    },
+    "Rec-acciones-completado-oscuro.dc.html": {
+      "x": 470,
+      "y": 6020,
+      "w": 390,
+      "h": 844,
+      "page": "recordatorios",
+      "title": "Opciones de un completado · oscuro",
+      "is_interactive": true
+    },
+    "Rec-vacio.dc.html": {
+      "x": 940,
+      "y": 4816,
+      "w": 390,
+      "h": 844,
+      "page": "recordatorios",
+      "title": "Sin recordatorios",
+      "is_interactive": true
+    },
+    "Rec-vacio-oscuro.dc.html": {
+      "x": 940,
+      "y": 6020,
+      "w": 390,
+      "h": 844,
+      "page": "recordatorios",
+      "title": "Sin recordatorios · oscuro",
+      "is_interactive": true
+    },
+    "W-main.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 1240,
+      "page": "web",
+      "title": "Web · Gastos del mes",
+      "is_interactive": true
+    },
+    "W-main-oscuro.dc.html": {
+      "x": 0,
+      "y": 1600,
+      "w": 1440,
+      "h": 1240,
+      "page": "web",
+      "title": "Web · Gastos del mes · oscuro",
+      "is_interactive": true
+    },
+    "W-agregar.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 1240,
+      "page": "web",
+      "title": "Web · Agregar gasto",
+      "is_interactive": true
+    },
+    "W-agregar-oscuro.dc.html": {
+      "x": 1520,
+      "y": 1600,
+      "w": 1440,
+      "h": 1240,
+      "page": "web",
+      "title": "Web · Agregar gasto · oscuro",
+      "is_interactive": true
+    },
+    "W-gasto-menu.dc.html": {
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 1240,
+      "page": "web",
+      "title": "Web · Opciones del gasto",
+      "is_interactive": true
+    },
+    "W-gasto-menu-oscuro.dc.html": {
+      "x": 3040,
+      "y": 1600,
+      "w": 1440,
+      "h": 1240,
+      "page": "web",
+      "title": "Web · Opciones del gasto · oscuro",
+      "is_interactive": true
+    },
+    "W-borrar.dc.html": {
+      "x": 0,
+      "y": 3200,
+      "w": 1440,
+      "h": 1240,
+      "page": "web",
+      "title": "Web · Borrar gasto",
+      "is_interactive": true
+    },
+    "W-borrar-oscuro.dc.html": {
+      "x": 0,
+      "y": 4800,
+      "w": 1440,
+      "h": 1240,
+      "page": "web",
+      "title": "Web · Borrar gasto · oscuro",
+      "is_interactive": true
+    },
+    "W-pagar.dc.html": {
+      "x": 1520,
+      "y": 3200,
+      "w": 1440,
+      "h": 1240,
+      "page": "web",
+      "title": "Web · Registrar pago",
+      "is_interactive": true
+    },
+    "W-pagar-oscuro.dc.html": {
+      "x": 1520,
+      "y": 4800,
+      "w": 1440,
+      "h": 1240,
+      "page": "web",
+      "title": "Web · Registrar pago · oscuro",
+      "is_interactive": true
+    },
+    "W-posponer.dc.html": {
+      "x": 3040,
+      "y": 3200,
+      "w": 1440,
+      "h": 1240,
+      "page": "web",
+      "title": "Web · Más opciones del recordatorio",
+      "is_interactive": true
+    },
+    "W-posponer-oscuro.dc.html": {
+      "x": 3040,
+      "y": 4800,
+      "w": 1440,
+      "h": 1240,
+      "page": "web",
+      "title": "Web · Más opciones del recordatorio · oscuro",
+      "is_interactive": true
+    },
+    "W-rec-nuevo.dc.html": {
+      "x": 0,
+      "y": 6400,
+      "w": 1440,
+      "h": 1240,
+      "page": "web",
+      "title": "Web · Nuevo recordatorio",
+      "is_interactive": true
+    },
+    "W-rec-nuevo-oscuro.dc.html": {
+      "x": 0,
+      "y": 8000,
+      "w": 1440,
+      "h": 1240,
+      "page": "web",
+      "title": "Web · Nuevo recordatorio · oscuro",
+      "is_interactive": true
+    },
+    "W-filtro-vacio.dc.html": {
+      "x": 1520,
+      "y": 6400,
+      "w": 1440,
+      "h": 980,
+      "page": "web",
+      "title": "Web · Categoría sin gastos",
+      "is_interactive": true
+    },
+    "W-filtro-vacio-oscuro.dc.html": {
+      "x": 1520,
+      "y": 8000,
+      "w": 1440,
+      "h": 980,
+      "page": "web",
+      "title": "Web · Categoría sin gastos · oscuro",
+      "is_interactive": true
+    },
+    "Carga.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "page": "estados",
+      "title": "Cargando",
+      "is_interactive": true
+    },
+    "Carga-oscuro.dc.html": {
+      "x": 0,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "page": "estados",
+      "title": "Cargando · oscuro",
+      "is_interactive": true
+    },
+    "Wake.dc.html": {
+      "x": 470,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "page": "estados",
+      "title": "Servidor despertando",
+      "is_interactive": true
+    },
+    "Wake-oscuro.dc.html": {
+      "x": 470,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "page": "estados",
+      "title": "Servidor despertando · oscuro",
+      "is_interactive": true
+    },
+    "Error.dc.html": {
+      "x": 940,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "page": "estados",
+      "title": "Error al cargar",
+      "is_interactive": true
+    },
+    "Error-oscuro.dc.html": {
+      "x": 940,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "page": "estados",
+      "title": "Error al cargar · oscuro",
+      "is_interactive": true
+    },
+    "Mes-vacio.dc.html": {
+      "x": 1410,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "page": "estados",
+      "title": "Mes sin gastos",
+      "is_interactive": true
+    },
+    "Mes-vacio-oscuro.dc.html": {
+      "x": 1410,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "page": "estados",
+      "title": "Mes sin gastos · oscuro",
+      "is_interactive": true
+    },
+    "Bloqueado.dc.html": {
+      "x": 1880,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "page": "estados",
+      "title": "Módulo protegido",
+      "is_interactive": true
+    },
+    "Bloqueado-oscuro.dc.html": {
+      "x": 1880,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "page": "estados",
+      "title": "Módulo protegido · oscuro",
+      "is_interactive": true
+    },
+    "Rec-409.dc.html": {
+      "x": 0,
+      "y": 2408,
+      "w": 390,
+      "h": 844,
+      "page": "estados",
+      "title": "Recordatorio desactualizado",
+      "is_interactive": true
+    },
+    "Rec-409-oscuro.dc.html": {
+      "x": 0,
+      "y": 3612,
+      "w": 390,
+      "h": 844,
+      "page": "estados",
+      "title": "Recordatorio desactualizado · oscuro",
+      "is_interactive": true
+    },
+    "Gasto-404.dc.html": {
+      "x": 470,
+      "y": 2408,
+      "w": 390,
+      "h": 844,
+      "page": "estados",
+      "title": "Gasto que ya no existe",
+      "is_interactive": true
+    },
+    "Gasto-404-oscuro.dc.html": {
+      "x": 470,
+      "y": 3612,
+      "w": 390,
+      "h": 844,
+      "page": "estados",
+      "title": "Gasto que ya no existe · oscuro",
+      "is_interactive": true
+    },
+    "Guardar-error.dc.html": {
+      "x": 940,
+      "y": 2408,
+      "w": 390,
+      "h": 844,
+      "page": "estados",
+      "title": "No se pudo guardar",
+      "is_interactive": true
+    },
+    "Guardar-error-oscuro.dc.html": {
+      "x": 940,
+      "y": 3612,
+      "w": 390,
+      "h": 844,
+      "page": "estados",
+      "title": "No se pudo guardar · oscuro",
+      "is_interactive": true
+    },
+    "W-carga.dc.html": {
+      "x": 0,
+      "y": 4816,
+      "w": 1440,
+      "h": 980,
+      "page": "estados",
+      "title": "Web · Cargando",
+      "is_interactive": true
+    },
+    "W-carga-oscuro.dc.html": {
+      "x": 0,
+      "y": 6416,
+      "w": 1440,
+      "h": 980,
+      "page": "estados",
+      "title": "Web · Cargando · oscuro",
+      "is_interactive": true
+    },
+    "W-error.dc.html": {
+      "x": 1520,
+      "y": 4816,
+      "w": 1440,
+      "h": 980,
+      "page": "estados",
+      "title": "Web · Error al cargar",
+      "is_interactive": true
+    },
+    "W-error-oscuro.dc.html": {
+      "x": 1520,
+      "y": 6416,
+      "w": 1440,
+      "h": 980,
+      "page": "estados",
+      "title": "Web · Error al cargar · oscuro",
+      "is_interactive": true
+    },
+    "W-mes-vacio.dc.html": {
+      "x": 3040,
+      "y": 4816,
+      "w": 1440,
+      "h": 980,
+      "page": "estados",
+      "title": "Web · Mes sin gastos",
+      "is_interactive": true
+    },
+    "W-mes-vacio-oscuro.dc.html": {
+      "x": 3040,
+      "y": 6416,
+      "w": 1440,
+      "h": 980,
+      "page": "estados",
+      "title": "Web · Mes sin gastos · oscuro",
+      "is_interactive": true
+    },
+    "W-409.dc.html": {
+      "x": 4560,
+      "y": 4816,
+      "w": 1440,
+      "h": 1240,
+      "page": "estados",
+      "title": "Web · Recordatorio ya completado",
+      "is_interactive": true
+    },
+    "W-409-oscuro.dc.html": {
+      "x": 4560,
+      "y": 6416,
+      "w": 1440,
+      "h": 1240,
+      "page": "estados",
+      "title": "Web · Recordatorio ya completado · oscuro",
+      "is_interactive": true
+    },
+    "Mas.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "page": "nav",
+      "title": "Más · Gastos habilitado",
+      "is_interactive": true
+    },
+    "Mas-oscuro.dc.html": {
+      "x": 0,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "page": "nav",
+      "title": "Más · Gastos habilitado · oscuro",
+      "is_interactive": true
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Main-oscuro.dc.html",
+    "Agregar.dc.html",
+    "Agregar-oscuro.dc.html",
+    "Agregar-ok.dc.html",
+    "Agregar-ok-oscuro.dc.html",
+    "Por-categoria.dc.html",
+    "Por-categoria-oscuro.dc.html",
+    "Gasto-acciones.dc.html",
+    "Gasto-acciones-oscuro.dc.html",
+    "Gasto-editar.dc.html",
+    "Gasto-editar-oscuro.dc.html",
+    "Gasto-borrar.dc.html",
+    "Gasto-borrar-oscuro.dc.html",
+    "Gasto-borrado.dc.html",
+    "Gasto-borrado-oscuro.dc.html",
+    "Filtro.dc.html",
+    "Filtro-oscuro.dc.html",
+    "Filtro-vacio.dc.html",
+    "Filtro-vacio-oscuro.dc.html",
+    "Mes-anterior.dc.html",
+    "Mes-anterior-oscuro.dc.html",
+    "Agregar-error.dc.html",
+    "Agregar-error-oscuro.dc.html",
+    "Recordatorios.dc.html",
+    "Recordatorios-oscuro.dc.html",
+    "Rec-acciones.dc.html",
+    "Rec-acciones-oscuro.dc.html",
+    "Rec-pagar.dc.html",
+    "Rec-pagar-oscuro.dc.html",
+    "Rec-pagado.dc.html",
+    "Rec-pagado-oscuro.dc.html",
+    "Rec-nuevo.dc.html",
+    "Rec-nuevo-oscuro.dc.html",
+    "Rec-posponer.dc.html",
+    "Rec-posponer-oscuro.dc.html",
+    "Rec-editar.dc.html",
+    "Rec-editar-oscuro.dc.html",
+    "Rec-borrar.dc.html",
+    "Rec-borrar-oscuro.dc.html",
+    "Rec-completados.dc.html",
+    "Rec-completados-oscuro.dc.html",
+    "Rec-acciones-completado.dc.html",
+    "Rec-acciones-completado-oscuro.dc.html",
+    "Rec-vacio.dc.html",
+    "Rec-vacio-oscuro.dc.html",
+    "W-main.dc.html",
+    "W-main-oscuro.dc.html",
+    "W-agregar.dc.html",
+    "W-agregar-oscuro.dc.html",
+    "W-gasto-menu.dc.html",
+    "W-gasto-menu-oscuro.dc.html",
+    "W-borrar.dc.html",
+    "W-borrar-oscuro.dc.html",
+    "W-pagar.dc.html",
+    "W-pagar-oscuro.dc.html",
+    "W-posponer.dc.html",
+    "W-posponer-oscuro.dc.html",
+    "W-rec-nuevo.dc.html",
+    "W-rec-nuevo-oscuro.dc.html",
+    "W-filtro-vacio.dc.html",
+    "W-filtro-vacio-oscuro.dc.html",
+    "Carga.dc.html",
+    "Carga-oscuro.dc.html",
+    "Wake.dc.html",
+    "Wake-oscuro.dc.html",
+    "Error.dc.html",
+    "Error-oscuro.dc.html",
+    "Mes-vacio.dc.html",
+    "Mes-vacio-oscuro.dc.html",
+    "Bloqueado.dc.html",
+    "Bloqueado-oscuro.dc.html",
+    "Rec-409.dc.html",
+    "Rec-409-oscuro.dc.html",
+    "Gasto-404.dc.html",
+    "Gasto-404-oscuro.dc.html",
+    "Guardar-error.dc.html",
+    "Guardar-error-oscuro.dc.html",
+    "W-carga.dc.html",
+    "W-carga-oscuro.dc.html",
+    "W-error.dc.html",
+    "W-error-oscuro.dc.html",
+    "W-mes-vacio.dc.html",
+    "W-mes-vacio-oscuro.dc.html",
+    "W-409.dc.html",
+    "W-409-oscuro.dc.html",
+    "Mas.dc.html",
+    "Mas-oscuro.dc.html"
+  ],
+  "notes": {
+    "i-gastos-0": {
+      "x": 0,
+      "y": 0,
+      "w": 420,
+      "text": "Gastos personales: qué cubre\n\nGastos del mes (total, por categoría, filtro y meses anteriores) y recordatorios de pago, en web y mobile, claro y oscuro.\n\nAPI: /api/expenses (lista y resumen por mes, alta, edición y borrado) y /api/expenses/reminders (alta, edición, pagar, posponer, borrar). Contrato en @omni/shared/expenses.\n\nVerificado en código: [V]. Decisión de diseño: [S], confirmada por Leandro (10/12/2026).",
+      "page": "gastos"
+    },
+    "i-gastos-1": {
+      "x": 460,
+      "y": 0,
+      "w": 420,
+      "text": "Pendiente en el código (no es diseño)\n\n[V] API_PATHS no tiene rutas de /api/expenses: hay que sumarlas a packages/shared/src/api/paths.ts antes de los hooks.\n\n[V] NAV_REGISTRY tiene expenses con availableOn: []: figura como Pronto hasta que el PR lo habilite en web y mobile.\n\n[V] Las etiquetas de categoría no existen en shared (solo FOOD, TRANSPORT…). Propuesta [S]: Comida, Transporte, Salidas, Salud, Educación, Hogar, Ropa, Servicios, Suscripciones, Otros. Confirmado por Leandro.",
+      "page": "gastos"
+    },
+    "i-gastos-2": {
+      "x": 920,
+      "y": 0,
+      "w": 420,
+      "text": "Montos y fechas\n\n[V] Montos con formatMoney de shared: $250.390,50 (siempre con centavos). Máximo 9.999.999.999,99 y mayor a 0.\n\n[V] El mes es YYYY-MM y la fecha de cada gasto es solo día (sin hora), en hora de Argentina.\n\n[S] En pantalla: fechas dd/mm, el año solo si no es el actual. Entrada de monto con coma decimal (6.500,50). Confirmado por Leandro.",
+      "page": "gastos"
+    },
+    "t-gastos-r1-c": {
+      "x": 0,
+      "y": 660,
+      "text": "Camino feliz: ver el mes y cargar un gasto · claro",
+      "kind": "title1",
+      "maxW": 1800,
+      "page": "gastos"
+    },
+    "t-gastos-r1-o": {
+      "x": 0,
+      "y": 1864,
+      "text": "Camino feliz: ver el mes y cargar un gasto · oscuro",
+      "kind": "title1",
+      "maxW": 1800,
+      "page": "gastos"
+    },
+    "n-gastos-r1-0": {
+      "x": 1880,
+      "y": 900,
+      "w": 380,
+      "text": "Pantalla del mes\n\n[V] Resumen del mes con GET /summary?month=: total, cantidad de gastos, categorías activas y montos por categoría.\n[V] La lista viene de GET /?month= ordenada por fecha, más nueva primero, 50 por página.\n\n[S] Arriba dos secciones: Gastos y Recordatorios (badge con la cantidad de vencidos). Abre siempre en el mes actual. Confirmado por Leandro.\n[S] Las categorías se ordenan por monto (la API las devuelve alfabéticas) y se muestran las 3 mayores; «Ver las N categorías» abre la hoja completa. Confirmado por Leandro.\n[S] Lista agrupada por día con el subtotal del día. Confirmado por Leandro.",
+      "page": "gastos"
+    },
+    "n-gastos-r1-1": {
+      "x": 1880,
+      "y": 1520,
+      "w": 380,
+      "text": "Agregar gasto\n\n[V] Campos: monto (> 0), concepto (1 a 200), categoría (obligatoria, sin valor por defecto en la API), fecha y notas (hasta 500, opcional).\n\n[S] Fecha con Hoy / Ayer / Otra (dd/mm/aaaa), igual que Dividir gastos. Se puede cargar una fecha futura (la API no lo impide): Confirmado por Leandro.\n[S] Al guardar: se cierra la hoja, aviso «Gasto guardado» con concepto y monto, y se refrescan lista y resumen. Si la fecha es de otro mes, el aviso dice «Lo guardamos en noviembre». Confirmado por Leandro.",
+      "page": "gastos"
+    },
+    "t-gastos-r2-c": {
+      "x": 0,
+      "y": 3068,
+      "text": "Editar y borrar un gasto · claro",
+      "kind": "title1",
+      "maxW": 1800,
+      "page": "gastos"
+    },
+    "t-gastos-r2-o": {
+      "x": 0,
+      "y": 4272,
+      "text": "Editar y borrar un gasto · oscuro",
+      "kind": "title1",
+      "maxW": 1800,
+      "page": "gastos"
+    },
+    "n-gastos-r2-0": {
+      "x": 1880,
+      "y": 3308,
+      "w": 380,
+      "text": "Opciones de un gasto\n\n[V] Tocar la fila abre una hoja con Editar y Borrar (PATCH y DELETE /:id).\n[V] Un gasto que salió de pagar un recordatorio tiene reminderId: la fila dice «Desde un recordatorio».\n[V] Borrarlo o editarlo no toca el recordatorio (la API no lo revierte); la hoja lo aclara.\n\n[S] Editar usa la misma hoja que Agregar, con los datos cargados y «Guardar cambios». Confirmado por Leandro.",
+      "page": "gastos"
+    },
+    "n-gastos-r2-1": {
+      "x": 1880,
+      "y": 3928,
+      "w": 380,
+      "text": "Borrar\n\n[V] confirm() de mobile: hoja con Borrar gasto (rojo) arriba y Cancelar abajo. No hay papelera ni deshacer en la API.\n[S] Texto: «Se descuenta $X del total de <mes>». Si vino de un recordatorio suma «El recordatorio sigue como está». Confirmado por Leandro.\n[S] Aviso «Gasto borrado» al terminar. Confirmado por Leandro.",
+      "page": "gastos"
+    },
+    "t-gastos-r3-c": {
+      "x": 0,
+      "y": 5476,
+      "text": "Filtro, meses anteriores y validación · claro",
+      "kind": "title1",
+      "maxW": 1800,
+      "page": "gastos"
+    },
+    "t-gastos-r3-o": {
+      "x": 0,
+      "y": 6680,
+      "text": "Filtro, meses anteriores y validación · oscuro",
+      "kind": "title1",
+      "maxW": 1800,
+      "page": "gastos"
+    },
+    "n-gastos-r3-0": {
+      "x": 1880,
+      "y": 5716,
+      "w": 380,
+      "text": "Filtro y meses\n\n[V] category filtra la lista y también el resumen (mismo query); los contadores de recordatorios no dependen del mes ni del filtro.\n[S] Chips de categoría con scroll horizontal, «Todas» primero. Con filtro, el resumen dice «<Categoría> en <mes>» sin barras. Confirmado por Leandro.\n[S] Flechas de mes: no se puede pasar del mes actual; hacia atrás sin límite. Confirmado por Leandro.",
+      "page": "gastos"
+    },
+    "n-gastos-r3-1": {
+      "x": 1880,
+      "y": 6336,
+      "w": 380,
+      "text": "Validación\n\n[V] Límites del contrato: monto > 0 y ≤ 9.999.999.999,99; concepto 1 a 200; notas hasta 500.\n[S] Mensajes: «Ingresá un monto mayor a $0», «Ingresá un concepto», «Elegí una categoría». Se valida al enviar y el foco va al primer campo con error. Confirmado por Leandro.\n[V] Si la API rechaza con 400 se muestra su message tal cual.",
+      "page": "gastos"
+    },
+    "t-recordatorios-r4-c": {
+      "x": 0,
+      "y": -240,
+      "text": "Pagar un recordatorio · claro",
+      "kind": "title1",
+      "maxW": 1800,
+      "page": "recordatorios"
+    },
+    "t-recordatorios-r4-o": {
+      "x": 0,
+      "y": 964,
+      "text": "Pagar un recordatorio · oscuro",
+      "kind": "title1",
+      "maxW": 1800,
+      "page": "recordatorios"
+    },
+    "n-recordatorios-r4-0": {
+      "x": 1880,
+      "y": 0,
+      "w": 380,
+      "text": "Lista de recordatorios\n\n[V] GET /reminders ordena pendientes primero y por vencimiento. Cada uno trae isOverdue y daysUntilDue.\n[S] Etiqueta: «Venció hace N días» (rojo), «Vence hoy» (acento), «Mañana», «En N días». Confirmado por Leandro.\n[S] Pendientes y Completados como pestañas; abre en Pendientes. Confirmado por Leandro.\n[V] Prioridad Baja/Media/Alta y repetición Una vez/Todos los meses vienen del contrato. [S] No cambian el orden. Confirmado por Leandro.",
+      "page": "recordatorios"
+    },
+    "n-recordatorios-r4-1": {
+      "x": 1880,
+      "y": 620,
+      "w": 380,
+      "text": "Registrar pago\n\n[V] POST /reminders/:id/complete pide monto y categoría (obligatorios) y fecha opcional (hoy por defecto). Crea un gasto con el título del recordatorio como concepto.\n[V] Si es «Todos los meses» sigue pendiente y pasa al mes siguiente (mismo día; si no existe, el último del mes). Si es «Una vez» queda completado.\n[S] La hoja explica las dos cosas antes de confirmar. La categoría arranca vacía, no recuerda la del pago anterior. Confirmado por Leandro.",
+      "page": "recordatorios"
+    },
+    "t-recordatorios-r5-c": {
+      "x": 0,
+      "y": 2168,
+      "text": "Crear, posponer, editar y borrar · claro",
+      "kind": "title1",
+      "maxW": 1800,
+      "page": "recordatorios"
+    },
+    "t-recordatorios-r5-o": {
+      "x": 0,
+      "y": 3372,
+      "text": "Crear, posponer, editar y borrar · oscuro",
+      "kind": "title1",
+      "maxW": 1800,
+      "page": "recordatorios"
+    },
+    "n-recordatorios-r5-0": {
+      "x": 1880,
+      "y": 2408,
+      "w": 380,
+      "text": "Crear y editar\n\n[V] Título 1 a 120, vence (fecha), repetición (obligatoria), prioridad (Media por defecto) y descripción hasta 500.\n[S] Repetición arranca en «Todos los meses» (es lo más común). Confirmado por Leandro.\n[V] Un completado no se edita (409 «No se puede editar un recordatorio completado»): sus opciones solo ofrecen Borrar.",
+      "page": "recordatorios"
+    },
+    "n-recordatorios-r5-1": {
+      "x": 1880,
+      "y": 3028,
+      "w": 380,
+      "text": "Posponer y borrar\n\n[V] POST /snooze acepta days (1 a 90) o until (una fecha), no ambos. Solo pendientes (409 si no).\n[S] Opciones: 1 día, 3 días, 1 semana y Elegir fecha, cada una con la fecha que queda. Confirmado por Leandro.\n[V] Borrar el recordatorio no borra los gastos que generó.\n[V] confirm() en hoja, Borrar recordatorio arriba en rojo.",
+      "page": "recordatorios"
+    },
+    "t-recordatorios-r6-c": {
+      "x": 0,
+      "y": 4576,
+      "text": "Completados y sin recordatorios · claro",
+      "kind": "title1",
+      "maxW": 1330,
+      "page": "recordatorios"
+    },
+    "t-recordatorios-r6-o": {
+      "x": 0,
+      "y": 5780,
+      "text": "Completados y sin recordatorios · oscuro",
+      "kind": "title1",
+      "maxW": 1330,
+      "page": "recordatorios"
+    },
+    "n-recordatorios-r6-0": {
+      "x": 1410,
+      "y": 4816,
+      "w": 380,
+      "text": "Completados y vacío\n\n[V] Completados con GET /reminders?status=COMPLETED: solo quedan los de «Una vez».\n[S] Badge «Pagado el dd/mm» con la fecha de updatedAt. Confirmado por Leandro (la API no guarda la fecha de pago del recordatorio; el gasto sí).\n[S] Vacío: «No tenés recordatorios» con Nuevo recordatorio. No promete avisos: las notificaciones todavía no existen (epic #48).",
+      "page": "recordatorios"
+    },
+    "t-web-r7-c": {
+      "x": 0,
+      "y": -240,
+      "text": "Web: mes, alta y opciones · claro",
+      "kind": "title1",
+      "maxW": 4480,
+      "page": "web"
+    },
+    "t-web-r7-o": {
+      "x": 0,
+      "y": 1360,
+      "text": "Web: mes, alta y opciones · oscuro",
+      "kind": "title1",
+      "maxW": 4480,
+      "page": "web"
+    },
+    "n-web-r7-0": {
+      "x": 4560,
+      "y": 0,
+      "w": 380,
+      "text": "Web\n\n[S] Una sola pantalla: arriba mes y categoría, 4 números (total, gastos, pendientes, vencidos), tabla de gastos a la izquierda y Recordatorios + Por categoría a la derecha. Confirmado por Leandro.\n[V] Paridad de acciones con mobile; Nuevo recordatorio y Agregar gasto en el header, primario a la derecha.\n[S] Alta y edición en modal; opciones de un gasto en menú (Editar, Borrar). Confirmado por Leandro.\n[S] Tabla con paginado «Ver más» al pasar 50 gastos (límite de la API). Confirmado por Leandro.",
+      "page": "web"
+    },
+    "t-web-r8-c": {
+      "x": 0,
+      "y": 2960,
+      "text": "Web: borrar, pagar y posponer · claro",
+      "kind": "title1",
+      "maxW": 4480,
+      "page": "web"
+    },
+    "t-web-r8-o": {
+      "x": 0,
+      "y": 4560,
+      "text": "Web: borrar, pagar y posponer · oscuro",
+      "kind": "title1",
+      "maxW": 4480,
+      "page": "web"
+    },
+    "n-web-r8-0": {
+      "x": 4560,
+      "y": 3200,
+      "w": 380,
+      "text": "Web: recordatorios\n\n[V] confirm de web: alertdialog centrado, Cancelar y Borrar a la derecha.\n[S] Cada recordatorio tiene «Pagar» a la vista y el resto en el menú ⋯ (posponer, editar, borrar). Confirmado por Leandro.\n[S] Elegir fecha abre un selector de fecha. Confirmado por Leandro.",
+      "page": "web"
+    },
+    "t-web-r9-c": {
+      "x": 0,
+      "y": 6160,
+      "text": "Web: nuevo recordatorio y filtro vacío · claro",
+      "kind": "title1",
+      "maxW": 2960,
+      "page": "web"
+    },
+    "t-web-r9-o": {
+      "x": 0,
+      "y": 7760,
+      "text": "Web: nuevo recordatorio y filtro vacío · oscuro",
+      "kind": "title1",
+      "maxW": 2960,
+      "page": "web"
+    },
+    "t-estados-r10-c": {
+      "x": 0,
+      "y": -240,
+      "text": "Mobile: carga, error, vacío y bloqueo · claro",
+      "kind": "title1",
+      "maxW": 2270,
+      "page": "estados"
+    },
+    "t-estados-r10-o": {
+      "x": 0,
+      "y": 964,
+      "text": "Mobile: carga, error, vacío y bloqueo · oscuro",
+      "kind": "title1",
+      "maxW": 2270,
+      "page": "estados"
+    },
+    "n-estados-r10-0": {
+      "x": 2350,
+      "y": 0,
+      "w": 380,
+      "text": "Estados\n\n[V] LoadingState, ErrorState y EmptyState de @/shared/ui. El error de SWR siempre se muestra, nunca como vacío.\n[V] Server-wake: banner info arriba con «Despertando el servidor, puede tardar hasta un minuto y medio…».\n[V] La API no distingue primer uso de mes vacío: un solo estado vacío por mes.\n[S] Textos de error y vacío. Confirmado por Leandro.",
+      "page": "estados"
+    },
+    "n-estados-r10-1": {
+      "x": 2350,
+      "y": 620,
+      "w": 380,
+      "text": "Módulo protegido\n\n[V] Gastos está en SENSITIVE_MODULES: con la biometría activada, <SensitiveGate module=\"expenses\"> pide huella o rostro al entrar (vale 5 minutos o hasta pasar a segundo plano).\n[V] Textos del gate: «Módulo protegido», «Verificá tu huella para ver esta información.», «Desbloquear con huella» (cambia según el tipo de biometría).\n[V] Web no tiene bloqueo.",
+      "page": "estados"
+    },
+    "t-estados-r11-c": {
+      "x": 0,
+      "y": 2168,
+      "text": "Mobile: conflictos y errores al guardar · claro",
+      "kind": "title1",
+      "maxW": 1330,
+      "page": "estados"
+    },
+    "t-estados-r11-o": {
+      "x": 0,
+      "y": 3372,
+      "text": "Mobile: conflictos y errores al guardar · oscuro",
+      "kind": "title1",
+      "maxW": 1330,
+      "page": "estados"
+    },
+    "n-estados-r11-0": {
+      "x": 1410,
+      "y": 2408,
+      "w": 380,
+      "text": "Conflictos\n\n[V] 409 «El recordatorio cambió mientras se procesaba, reintentá» (otro dispositivo lo pagó o pospuso a la vez), «El recordatorio ya está completado», «Solo se pueden posponer recordatorios pendientes».\n[V] 404 «Gasto no encontrado» y «Recordatorio no encontrado».\n[S] Se muestran con notifyError usando el message de la API, se cierra la hoja y se refresca la lista. Confirmado por Leandro.\n[S] Un error de red al guardar deja la hoja abierta con lo cargado y un banner arriba. Confirmado por Leandro.",
+      "page": "estados"
+    },
+    "t-estados-r12-c": {
+      "x": 0,
+      "y": 4576,
+      "text": "Web: carga, error, vacío y conflicto · claro",
+      "kind": "title1",
+      "maxW": 6000,
+      "page": "estados"
+    },
+    "t-estados-r12-o": {
+      "x": 0,
+      "y": 6176,
+      "text": "Web: carga, error, vacío y conflicto · oscuro",
+      "kind": "title1",
+      "maxW": 6000,
+      "page": "estados"
+    },
+    "t-nav-r13-c": {
+      "x": 0,
+      "y": -240,
+      "text": "Entrada al módulo · claro",
+      "kind": "title1",
+      "maxW": 390,
+      "page": "nav"
+    },
+    "t-nav-r13-o": {
+      "x": 0,
+      "y": 964,
+      "text": "Entrada al módulo · oscuro",
+      "kind": "title1",
+      "maxW": 390,
+      "page": "nav"
+    },
+    "n-nav-r13-0": {
+      "x": 470,
+      "y": 0,
+      "w": 380,
+      "text": "Navegación\n\n[V] Gastos no es tab de mobile (tabs: Inicio, Media, Alacena, Más): se entra desde Más. En web está en la barra lateral, entre Gimnasio y PC Control.\n[V] Ruta /expenses (NAV_REGISTRY). Hoy figura como Pronto: el PR que sume las pantallas cambia availableOn a web y mobile.\n[S] Mobile: pantalla con Volver a Más; Gastos y Recordatorios son secciones de la misma pantalla. Confirmado por Leandro.",
+      "page": "nav"
+    }
+  },
+  "designSystems": [
+    {
+      "title": "Omni · Design System",
+      "namespace": "omni",
+      "artifact": "https://claude.ai/artifact/LVyYp2tYiGaebDzsMpagj4",
+      "version": null,
+      "copiedAt": "2026-12-10T12:55:06Z"
+    }
+  ]
+}

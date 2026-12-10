@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Inicio</title>
+<script src="../_shared/support.js"></script>
+<link rel="stylesheet" href="../_shared/omni-theme.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{color:inherit}
+a.om-btn--filled.om-link,a.om-btn--filled.om-link:hover{color:var(--on-primary-fill)}a.om-btn--light.om-link,a.om-btn--light.om-link:hover{color:var(--on-primary-surface)}a.om-btn--outline.om-link,a.om-btn--outline.om-link:hover,a.om-btn--subtle.om-link,a.om-btn--subtle.om-link:hover{color:var(--primary)}a.om-btn--destructive.om-btn--filled.om-link,a.om-btn--destructive.om-btn--filled.om-link:hover{color:var(--on-destructive-fill)}a.om-btn--destructive.om-btn--outline.om-link,a.om-btn--destructive.om-btn--outline.om-link:hover{color:var(--destructive)}a.om-btn--success.om-btn--filled.om-link,a.om-btn--success.om-btn--filled.om-link:hover{color:var(--on-success-fill)}a.om-fab.om-link,a.om-fab.om-link:hover{color:var(--on-primary-fill)}a.om-iconbtn--light.om-link,a.om-iconbtn--light.om-link:hover{color:var(--on-primary-surface)}
+
+@keyframes omProg0{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes omProg1{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes omProg2{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.om-hl-bar{height:4px;background:rgba(0,0,0,0.08)}
+.om-hl-bar>span{display:block;height:4px;width:100%;background:var(--brand-7);transform:scaleX(0);transform-origin:left;animation-duration:5s;animation-timing-function:linear;animation-fill-mode:forwards}
+.om-hl-next{flex:1;min-width:0;min-height:44px;display:flex;gap:12px;align-items:flex-start;padding:0;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;border-radius:var(--radius-md)}
+.om-hl-next:focus-visible,.om-hl-src:focus-visible{outline:2px solid var(--brand-9);outline-offset:2px}
+.om-hl-src{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin:-4px -8px -4px 0;border-radius:var(--radius-full);flex:none}
+.om-greet{display:flex;flex-direction:column;gap:4px;margin:0;font-weight:inherit}
+.hm-w{display:flex;flex-direction:column;gap:12px}
+.hm-w__row{display:flex;align-items:center;gap:12px}
+.hm-w__chip{width:44px;height:44px;border-radius:var(--radius-full);display:flex;align-items:center;justify-content:center;flex:none;background:var(--primary-surface);color:var(--primary)}
+.hm-w__chip--web{background:var(--surface)}
+.hm-w__chip--error{background:var(--destructive-surface);color:var(--destructive)}
+.hm-w__col{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.hm-w__small{font-size:12px;line-height:16px;font-weight:500;color:var(--text-muted)}
+.hm-w__strong{font-size:14px;line-height:20px;font-weight:600}
+.hm-w__temp{font-family:var(--font-display);font-size:28px;line-height:32px;font-weight:700;color:var(--primary)}
+.hm-w__attr{margin:0;font-size:12px;line-height:16px;color:var(--text-muted)}
+.hm-w__attr a{text-decoration:underline}
+.hm-web{box-sizing:border-box;padding:16px;border-radius:var(--radius-lg);border:1px solid var(--border-subtle);background:var(--primary-surface);display:flex;flex-direction:column;justify-content:center}
+@media (prefers-reduced-motion: reduce){.om-hl-bar{display:none}}
+</style>
+</helmet>
+<div class="om-screen" data-theme="{{tema}}">
+  <div style="position: absolute; inset: 0; overflow-y: auto; padding: 56px 20px 128px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px">
+    <section class="om-card" aria-label="Inicio">
+      <h1 class="om-greet">
+        <span style="font-size: 16px; line-height: 24px; font-weight: 500; color: var(--text-muted)">{{saludo}}</span>
+        <span class="om-display om-display-lg" style="color: var(--primary)">Ana</span>
+      </h1>
+
+      <div class="om-highlight">
+        <div class="om-highlight__body">
+          <button type="button" class="om-hl-next" onClick="{{next}}" aria-label="Siguiente efeméride" aria-describedby="xw-hl-actual">
+            <span class="om-highlight__chip"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M4 20 9 7l8 8z"></path><path d="M14 4v2M19 9h2M17 6l1.5-1.5"></path></svg></span>
+            <span style="display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0">
+              <span style="font-size: 16px; line-height: 24px; font-weight: 700">Efemérides de hoy</span>
+              <span id="xw-hl-actual" style="font-size: 14px; line-height: 20px; font-weight: 600">{{actual}}</span>
+            </span>
+          </button>
+          <a class="om-hl-src" href="https://es.wikipedia.org/wiki/18_de_octubre#Celebraciones" target="_blank" rel="noopener noreferrer" aria-label="Ver efemérides de hoy en Wikipedia"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M14 4h6v6M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a>
+        </div>
+        <div class="om-hl-bar" aria-hidden="true"><span style="animation-name: {{anim}}"></span></div>
+      </div>
+    </section>
+
+    <section class="om-card hm-w" aria-label="Clima"><sc-if value="{{climaListo}}" hint-placeholder-val="{{ true }}"><div class="hm-w__row"><span class="hm-w__chip"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" style="width: 24px; height: 24px"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></span><span class="hm-w__col"><span class="hm-w__small">Córdoba · Ahora</span><span class="hm-w__strong">Despejado</span></span><span style="display: flex; flex-direction: column; align-items: flex-end; gap: 2px; flex: none"><span class="hm-w__temp">22°</span><span class="hm-w__small">Máx 26° · Mín 14°</span></span></div><sc-if value="{{climaViejo}}" hint-placeholder-val="{{ false }}"><p class="hm-w__small" role="status" style="margin: 0">Sin datos nuevos: último dato de las 14:30</p></sc-if><p class="hm-w__attr">Datos: <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a></p></sc-if><sc-if value="{{climaSinUbicacion}}" hint-placeholder-val="{{ false }}"><div class="hm-w__row"><span class="hm-w__chip"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" style="width: 24px; height: 24px"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"></path></svg></span><span class="hm-w__strong" style="flex: 1">{{climaTitulo}}</span></div><button type="button" class="om-btn om-btn--outline om-btn--full">Permitir ubicación</button></sc-if><sc-if value="{{climaError}}" hint-placeholder-val="{{ false }}"><div class="hm-w__row" role="alert"><span class="hm-w__chip hm-w__chip--error"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" style="width: 24px; height: 24px"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8v5M12 16.5v.5"></path></svg></span><span class="hm-w__strong" style="flex: 1">No se pudo cargar el clima</span></div><button type="button" class="om-btn om-btn--outline om-btn--destructive om-btn--full">Reintentar</button></sc-if><sc-if value="{{climaCarga}}" hint-placeholder-val="{{ false }}"><div class="hm-w__row" role="status" aria-label="Cargando el clima"><span class="om-skel" style="width: 44px; height: 44px; border-radius: var(--radius-full); flex: none"></span><span class="hm-w__col" style="gap: 8px"><span class="om-skel" style="height: 12px; width: 120px"></span><span class="om-skel" style="height: 16px; width: 88px"></span></span></div></sc-if></section>
+
+    <section class="om-card" aria-labelledby="xw-media" style="gap: 4px">
+        <div style="display: flex; align-items: center; gap: 8px">
+          <h3 class="om-card__title" id="xw-media" style="flex: 1">Seguís viendo</h3>
+          <a class="om-btn om-btn--subtle om-link" href="#" style="padding: 0 8px">Ver todo</a>
+        </div>
+        <sc-if value="{{cursoLista}}" hint-placeholder-val="{{ true }}"><a class="om-listrow om-link" href="#">
+          <span class="om-poster" aria-hidden="true" style="width: 40px; height: 60px"></span>
+          <span class="om-listrow__titles"><span class="om-listrow__title">[Serie que estás viendo]</span><span class="om-listrow__sub">Serie</span></span>
+          <span class="om-pill om-pill--watching" style="cursor: inherit">Viendo</span>
+        </a>
+        <a class="om-listrow om-link" href="#">
+          <span class="om-poster" aria-hidden="true" style="width: 40px; height: 60px"></span>
+          <span class="om-listrow__titles"><span class="om-listrow__title">[Película que estás viendo]</span><span class="om-listrow__sub">Película</span></span>
+          <span class="om-pill om-pill--watching" style="cursor: inherit">Viendo</span>
+        </a></sc-if><sc-if value="{{cursoVacio}}" hint-placeholder-val="{{ false }}"><div class="hm-w__row"><span class="hm-w__chip"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" style="width: 24px; height: 24px"><path d="M4 10h16v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM4 10l-.6-3.4a1 1 0 0 1 .8-1.2L18 3l1.8 4"></path></svg></span><span class="hm-w__strong">No tenés nada en curso</span></div></sc-if><sc-if value="{{cursoError}}" hint-placeholder-val="{{ false }}"><div class="hm-w__row" role="alert"><span class="hm-w__chip hm-w__chip--error"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" style="width: 24px; height: 24px"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8v5M12 16.5v.5"></path></svg></span><span class="hm-w__col" style="gap: 8px; align-items: flex-start"><span class="hm-w__strong">No se pudo cargar tu lista</span><button type="button" class="om-btn om-btn--outline om-btn--destructive om-btn--sm">Reintentar</button></span></div></sc-if>
+      </section>
+  </div>
+
+  <div class="om-tabdock">
+    <nav class="om-tabbar" aria-label="Principal">
+      <a class="om-tab" href="Main{{sfx}}.dc.html" aria-current="page"><span class="om-tab__pill"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"></path></svg></span>Inicio</a>
+      <a class="om-tab" href="#"><span class="om-tab__pill"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m10 9 5 3-5 3z"></path></svg></span>Media</a>
+      <a class="om-tab" href="#"><span class="om-tab__pill"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16v13H4zM8 7V4h8v3"></path></svg></span>Alacena</a>
+      <a class="om-tab" href="#"><span class="om-tab__pill"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.2"></circle><circle cx="12" cy="12" r="1.2"></circle><circle cx="19" cy="12" r="1.2"></circle></svg></span>Más</a>
+    </nav>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"clima":{"editor":"enum","options":["listo","desactualizado","sin-ubicacion","bloqueada","error","carga"],"default":"listo"},"curso":{"editor":"enum","options":["lista","vacio","error"],"default":"lista"},"tema":{"editor":"enum","options":["light","dark"],"default":"light"},"saludo":{"editor":"enum","options":["Buenos días","Buenas tardes","Buenas noches"],"default":"Buenas tardes"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { i: 0 };
+    this.items = [
+      '[Efeméride del día 1] · en Argentina',
+      '[Efeméride del día 2]',
+      '[Efeméride del día 3] · en Argentina'
+    ];
+    this.reduce = typeof window !== 'undefined' && !!window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+  componentDidMount() { this.schedule(); }
+  componentDidUpdate() { var k = this.state.i + '|' + !!this.state.paused; if (k !== this.shown) this.schedule(); }
+  componentWillUnmount() { clearTimeout(this.t); }
+  schedule() {
+    var self = this;
+    clearTimeout(this.t);
+    this.shown = this.state.i + '|' + !!this.state.paused;
+    if (this.reduce) return;
+    this.t = setTimeout(function () { self.setState({ i: (self.state.i + 1) % self.items.length }); }, 5000);
+  }
+  renderVals() {
+    var self = this;
+    var tema = this.props.tema ?? 'light';
+    var clima = this.props.clima ?? 'listo';
+    var curso = this.props.curso ?? 'lista';
+    return {
+      tema: tema,
+      saludo: this.props.saludo ?? 'Buenas tardes',
+      sfx: tema === 'dark' ? '-oscuro' : '',
+      actual: this.items[this.state.i],
+      anim: 'omProg' + this.state.i,
+      next: function () { self.setState({ i: (self.state.i + 1) % self.items.length }); },
+      climaListo: clima === 'listo' || clima === 'desactualizado',
+      climaViejo: clima === 'desactualizado',
+      climaSinUbicacion: clima === 'sin-ubicacion' || clima === 'bloqueada',
+      climaTitulo: clima === 'bloqueada' ? 'La ubicación está bloqueada. Habilitala desde el candado de la barra de direcciones' : 'Activá la ubicación para ver el clima',
+      climaError: clima === 'error',
+      climaSinError: clima !== 'error',
+      climaCarga: clima === 'carga',
+      cursoLista: curso === 'lista',
+      cursoVacio: curso === 'vacio',
+      cursoError: curso === 'error'
+    };
+  }
+}
+</script>
+</body>
+</html>

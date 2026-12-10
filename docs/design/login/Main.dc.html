@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Login</title>
+<script src="../_shared/support.js"></script>
+<link rel="stylesheet" href="../_shared/omni-theme.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{color:inherit}
+.lg-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none;filter:blur(60px)}
+.lg-blob{position:absolute;width:300px;height:300px;border-radius:50%;opacity:.65;animation:lg-drift 10s infinite alternate ease-in-out}
+[data-theme="dark"] .lg-blob{opacity:.28}
+.lg-blob--1{background:var(--brand-4);top:-150px;left:-100px}
+.lg-blob--2{background:var(--terracotta-6);top:200px;right:-120px;animation-duration:8s;animation-delay:-2s}
+.lg-blob--3{background:var(--brand-3);top:96px;right:60px;animation-duration:6s}
+.lg-hero{position:absolute;left:0;right:0;top:0;height:400px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:48px 24px 0;text-align:center}
+.lg-logo{width:88px;height:88px;box-sizing:border-box;padding:4px;border-radius:var(--radius-xl);border:1px solid var(--border-subtle);background:var(--surface);box-shadow:var(--shadow-card);overflow:hidden}
+.lg-logo img{display:block;width:100%;height:100%;object-fit:contain}
+.lg-sheet{position:absolute;left:0;right:0;bottom:0;padding:28px 24px 40px;gap:20px}
+.lg-form{display:flex;flex-direction:column;gap:20px;margin:0}
+.lg-input{height:52px;font-size:16px}
+.lg-pass{padding-right:52px}
+.lg-eye{right:4px;color:var(--text-muted)}
+.lg-cta{height:56px;font-size:16px;margin-top:8px}
+.om-spinner{animation:lg-spin .8s linear infinite}
+@keyframes lg-spin{to{transform:rotate(360deg)}}
+@keyframes lg-drift{0%{transform:translate(0,0) scale(1) rotate(0deg)}50%{transform:translate(60px,100px) scale(1.1) rotate(45deg)}100%{transform:translate(-150px,50px) scale(1) rotate(90deg)}}
+@media (prefers-reduced-motion:reduce){.lg-blob,.om-spinner{animation:none}}
+</style>
+</helmet>
+<div class="om-screen" data-theme="{{tema}}">
+  <div class="lg-bg" aria-hidden="true"><span class="lg-blob lg-blob--1"></span><span class="lg-blob lg-blob--2"></span><span class="lg-blob lg-blob--3"></span></div>
+  <header class="lg-hero">
+    <div class="lg-logo"><img src="../_shared/logo.png" alt=""></div>
+    <h1 class="om-display om-display-lg">¡Te damos la bienvenida a <em>Omni</em>!</h1>
+  </header>
+  <section class="om-sheet lg-sheet" aria-labelledby="lg-t">
+    <h2 class="om-sheet__title" id="lg-t">Ingresá a tu cuenta</h2>
+
+    <sc-if value="{{hasServer}}" hint-placeholder-val="{{ false }}">
+      <div class="om-banner om-banner--destructive" role="alert" style="align-items: center">
+        <svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16.5v.5"></path></svg>
+        <p>{{server}}</p>
+      </div>
+    </sc-if>
+
+    <form class="lg-form" novalidate onSubmit="{{submit}}">
+      <div class="om-field">
+        <label class="om-label" for="lg-user">Usuario</label>
+        <input class="{{userCls}}" id="lg-user" autocomplete="username" autocapitalize="none" spellcheck="false" enterkeyhint="next" aria-invalid="{{userInvalid}}" aria-describedby="lg-user-err" value="{{user}}" onChange="{{onUser}}">
+        <sc-if value="{{hasUserErr}}" hint-placeholder-val="{{ false }}">
+          <span class="om-error" id="lg-user-err">{{userErr}}</span>
+        </sc-if>
+      </div>
+      <div class="om-field">
+        <label class="om-label" for="lg-pass">Contraseña</label>
+        <div class="om-input-wrap">
+          <input class="{{passCls}}" id="lg-pass" type="{{passType}}" autocomplete="current-password" enterkeyhint="go" aria-invalid="{{passInvalid}}" aria-describedby="lg-pass-err" value="{{pass}}" onChange="{{onPass}}">
+          <button type="button" class="om-iconbtn om-input-trailing lg-eye" aria-label="Mostrar contraseña" aria-pressed="{{showStr}}" onClick="{{toggleEye}}">
+            <sc-if value="{{hidden}}" hint-placeholder-val="{{ true }}"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></sc-if>
+            <sc-if value="{{shown}}" hint-placeholder-val="{{ false }}"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4M6.6 6.6A17 17 0 0 0 2 12s3.6 7 10 7a9.6 9.6 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"></path></svg></sc-if>
+          </button>
+        </div>
+        <sc-if value="{{hasPassErr}}" hint-placeholder-val="{{ false }}">
+          <span class="om-error" id="lg-pass-err">{{passErr}}</span>
+        </sc-if>
+      </div>
+      <sc-if value="{{loading}}" hint-placeholder-val="{{ false }}">
+        <button type="button" class="om-btn om-btn--filled om-btn--lg om-btn--full lg-cta" aria-disabled="true" aria-busy="true"><span class="om-spinner" aria-hidden="true"></span><span class="om-sr">Ingresando</span></button>
+      </sc-if>
+      <sc-if value="{{idle}}" hint-placeholder-val="{{ true }}">
+        <button type="submit" class="om-btn om-btn--filled om-btn--lg om-btn--full lg-cta">Ingresar</button>
+      </sc-if>
+    </form>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { user: '', pass: '', show: false, errors: {}, loading: false, server: null };
+    this.timer = null;
+  }
+  componentWillUnmount() {
+    if (this.timer) clearTimeout(this.timer);
+  }
+  renderVals() {
+    var self = this;
+    var s = this.state;
+    var tema = this.props.tema ?? 'light';
+    function validate(user, pass) {
+      var e = {};
+      var u = user.trim();
+      if (u.length < 6) e.user = 'Debe tener al menos 6 caracteres';
+      else if (u.length > 20) e.user = 'No puede tener más de 20 caracteres';
+      else if (!/^[a-zA-Z0-9]+$/.test(u)) e.user = 'Solo se permiten letras y números';
+      if (pass.length < 1) e.pass = 'La contraseña es requerida';
+      return e;
+    }
+    var submit = function (ev) {
+      if (ev && ev.preventDefault) ev.preventDefault();
+      if (self.state.loading) return;
+      var e = validate(self.state.user, self.state.pass);
+      if (e.user || e.pass) {
+        self.setState({ errors: e, server: null });
+        return;
+      }
+      self.setState({ errors: {}, loading: true, server: null });
+      self.timer = setTimeout(function () {
+        self.timer = null;
+        self.setState({ loading: false, server: 'Credenciales inválidas' });
+      }, 1400);
+    };
+    var hasUserErr = !!s.errors.user;
+    var hasPassErr = !!s.errors.pass;
+    return {
+      tema: tema,
+      user: s.user,
+      pass: s.pass,
+      onUser: function (ev) {
+        var er = Object.assign({}, self.state.errors);
+        delete er.user;
+        self.setState({ user: ev.target.value, errors: er });
+      },
+      onPass: function (ev) {
+        var er = Object.assign({}, self.state.errors);
+        delete er.pass;
+        self.setState({ pass: ev.target.value, errors: er });
+      },
+      toggleEye: function () { self.setState({ show: !self.state.show }); },
+      passType: s.show ? 'text' : 'password',
+      showStr: s.show ? 'true' : 'false',
+      shown: s.show,
+      hidden: !s.show,
+      hasUserErr: hasUserErr,
+      hasPassErr: hasPassErr,
+      userErr: s.errors.user || '',
+      passErr: s.errors.pass || '',
+      userInvalid: hasUserErr ? 'true' : 'false',
+      passInvalid: hasPassErr ? 'true' : 'false',
+      userCls: 'om-input lg-input' + (hasUserErr ? ' om-input--error' : ''),
+      passCls: 'om-input lg-input lg-pass' + (hasPassErr ? ' om-input--error' : ''),
+      hasServer: !!s.server,
+      server: s.server || '',
+      loading: s.loading,
+      idle: !s.loading,
+      submit: submit
+    };
+  }
+}
+</script>
+</body>
+</html>

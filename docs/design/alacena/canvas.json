@@ -1,0 +1,1163 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Agregar-item-oscuro.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "mobile",
+      "radius": 40,
+      "title": "9 · Agregar a la lista · oscuro",
+      "w": 390,
+      "x": 3760,
+      "y": 1204
+    },
+    "Agregar-item.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "mobile",
+      "radius": 40,
+      "title": "9 · Agregar a la lista · claro",
+      "w": 390,
+      "x": 3760,
+      "y": 0
+    },
+    "Alertas-oscuro.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "mobile",
+      "radius": 40,
+      "title": "2 · Alertas · oscuro",
+      "w": 390,
+      "x": 470,
+      "y": 1204
+    },
+    "Alertas.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "mobile",
+      "radius": 40,
+      "title": "2 · Alertas · claro",
+      "w": 390,
+      "x": 470,
+      "y": 0
+    },
+    "Alta-oscuro.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "mobile",
+      "radius": 40,
+      "title": "5 · Alta de producto · oscuro",
+      "w": 390,
+      "x": 1880,
+      "y": 1204
+    },
+    "Alta.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "mobile",
+      "radius": 40,
+      "title": "5 · Alta de producto · claro",
+      "w": 390,
+      "x": 1880,
+      "y": 0
+    },
+    "Borrar-oscuro.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "mobile",
+      "radius": 40,
+      "title": "6 · Eliminar producto · oscuro",
+      "w": 390,
+      "x": 2350,
+      "y": 1204
+    },
+    "Borrar.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "mobile",
+      "radius": 40,
+      "title": "6 · Eliminar producto · claro",
+      "w": 390,
+      "x": 2350,
+      "y": 0
+    },
+    "Comprado-oscuro.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "mobile",
+      "radius": 40,
+      "title": "10 · Marcar como comprado · oscuro",
+      "w": 390,
+      "x": 4230,
+      "y": 1204
+    },
+    "Comprado.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "mobile",
+      "radius": 40,
+      "title": "10 · Marcar como comprado · claro",
+      "w": 390,
+      "x": 4230,
+      "y": 0
+    },
+    "Detalle-compartido-oscuro.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "mobile",
+      "radius": 40,
+      "title": "12 · Detalle vinculado con autoría · oscuro",
+      "w": 390,
+      "x": 5170,
+      "y": 1204
+    },
+    "Detalle-compartido.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "mobile",
+      "radius": 40,
+      "title": "12 · Detalle vinculado con autoría · claro",
+      "w": 390,
+      "x": 5170,
+      "y": 0
+    },
+    "Detalle-oscuro.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "mobile",
+      "radius": 40,
+      "title": "3 · Detalle del producto · oscuro",
+      "w": 390,
+      "x": 940,
+      "y": 1204
+    },
+    "Detalle.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "mobile",
+      "radius": 40,
+      "title": "3 · Detalle del producto · claro",
+      "w": 390,
+      "x": 940,
+      "y": 0
+    },
+    "Editar-oscuro.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "mobile",
+      "radius": 40,
+      "title": "4 · Editar producto · oscuro",
+      "w": 390,
+      "x": 1410,
+      "y": 1204
+    },
+    "Editar.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "mobile",
+      "radius": 40,
+      "title": "4 · Editar producto · claro",
+      "w": 390,
+      "x": 1410,
+      "y": 0
+    },
+    "Est-autor-eliminado-oscuro.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "estados",
+      "radius": 40,
+      "title": "Autor con cuenta eliminada · oscuro",
+      "w": 390,
+      "x": 5640,
+      "y": 1204
+    },
+    "Est-autor-eliminado.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "estados",
+      "radius": 40,
+      "title": "Autor con cuenta eliminada · claro",
+      "w": 390,
+      "x": 5640,
+      "y": 0
+    },
+    "Est-carga-oscuro.dc.html": {
+      "h": 844,
+      "page": "estados",
+      "radius": 40,
+      "title": "Inventario cargando · oscuro",
+      "w": 390,
+      "x": 0,
+      "y": 1204
+    },
+    "Est-carga.dc.html": {
+      "h": 844,
+      "page": "estados",
+      "radius": 40,
+      "title": "Inventario cargando · claro",
+      "w": 390,
+      "x": 0,
+      "y": 0
+    },
+    "Est-comprar-fallo-oscuro.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "estados",
+      "radius": 40,
+      "title": "No se pudo marcar comprado · oscuro",
+      "w": 390,
+      "x": 5170,
+      "y": 1204
+    },
+    "Est-comprar-fallo.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "estados",
+      "radius": 40,
+      "title": "No se pudo marcar comprado · claro",
+      "w": 390,
+      "x": 5170,
+      "y": 0
+    },
+    "Est-duplicado-oscuro.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "estados",
+      "radius": 40,
+      "title": "Producto duplicado · oscuro",
+      "w": 390,
+      "x": 4700,
+      "y": 1204
+    },
+    "Est-duplicado.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "estados",
+      "radius": 40,
+      "title": "Producto duplicado · claro",
+      "w": 390,
+      "x": 4700,
+      "y": 0
+    },
+    "Est-error-oscuro.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "estados",
+      "radius": 40,
+      "title": "Inventario con error · oscuro",
+      "w": 390,
+      "x": 470,
+      "y": 1204
+    },
+    "Est-error.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "estados",
+      "radius": 40,
+      "title": "Inventario con error · claro",
+      "w": 390,
+      "x": 470,
+      "y": 0
+    },
+    "Est-filtros-oscuro.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "estados",
+      "radius": 40,
+      "title": "Sin resultados por filtros · oscuro",
+      "w": 390,
+      "x": 1410,
+      "y": 1204
+    },
+    "Est-filtros.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "estados",
+      "radius": 40,
+      "title": "Sin resultados por filtros · claro",
+      "w": 390,
+      "x": 1410,
+      "y": 0
+    },
+    "Est-generar-vacio-oscuro.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "estados",
+      "radius": 40,
+      "title": "Generar sin bajo stock · oscuro",
+      "w": 390,
+      "x": 4230,
+      "y": 1204
+    },
+    "Est-generar-vacio.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "estados",
+      "radius": 40,
+      "title": "Generar sin bajo stock · claro",
+      "w": 390,
+      "x": 4230,
+      "y": 0
+    },
+    "Est-limpiar-oscuro.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "estados",
+      "radius": 40,
+      "title": "Limpiar comprados · oscuro",
+      "w": 390,
+      "x": 6110,
+      "y": 1204
+    },
+    "Est-limpiar.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "estados",
+      "radius": 40,
+      "title": "Limpiar comprados · claro",
+      "w": 390,
+      "x": 6110,
+      "y": 0
+    },
+    "Est-lista-carga-oscuro.dc.html": {
+      "h": 844,
+      "page": "estados",
+      "radius": 40,
+      "title": "Lista cargando · oscuro",
+      "w": 390,
+      "x": 2350,
+      "y": 1204
+    },
+    "Est-lista-carga.dc.html": {
+      "h": 844,
+      "page": "estados",
+      "radius": 40,
+      "title": "Lista cargando · claro",
+      "w": 390,
+      "x": 2350,
+      "y": 0
+    },
+    "Est-lista-completa-oscuro.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "estados",
+      "radius": 40,
+      "title": "Todo comprado · oscuro",
+      "w": 390,
+      "x": 3760,
+      "y": 1204
+    },
+    "Est-lista-completa.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "estados",
+      "radius": 40,
+      "title": "Todo comprado · claro",
+      "w": 390,
+      "x": 3760,
+      "y": 0
+    },
+    "Est-lista-error-oscuro.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "estados",
+      "radius": 40,
+      "title": "Lista con error · oscuro",
+      "w": 390,
+      "x": 2820,
+      "y": 1204
+    },
+    "Est-lista-error.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "estados",
+      "radius": 40,
+      "title": "Lista con error · claro",
+      "w": 390,
+      "x": 2820,
+      "y": 0
+    },
+    "Est-lista-vacia-oscuro.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "estados",
+      "radius": 40,
+      "title": "Lista vacía · oscuro",
+      "w": 390,
+      "x": 3290,
+      "y": 1204
+    },
+    "Est-lista-vacia.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "estados",
+      "radius": 40,
+      "title": "Lista vacía · claro",
+      "w": 390,
+      "x": 3290,
+      "y": 0
+    },
+    "Est-sin-alertas-oscuro.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "estados",
+      "radius": 40,
+      "title": "Sin alertas · oscuro",
+      "w": 390,
+      "x": 1880,
+      "y": 1204
+    },
+    "Est-sin-alertas.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "estados",
+      "radius": 40,
+      "title": "Sin alertas · claro",
+      "w": 390,
+      "x": 1880,
+      "y": 0
+    },
+    "Est-vacia-oscuro.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "estados",
+      "radius": 40,
+      "title": "Alacena vacía · oscuro",
+      "w": 390,
+      "x": 940,
+      "y": 1204
+    },
+    "Est-vacia.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "estados",
+      "radius": 40,
+      "title": "Alacena vacía · claro",
+      "w": 390,
+      "x": 940,
+      "y": 0
+    },
+    "Expl-categorias-oscuro.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "exploraciones",
+      "radius": 40,
+      "title": "Propuesta · Agrupar por categoría · oscuro",
+      "w": 390,
+      "x": 0,
+      "y": 1204
+    },
+    "Expl-categorias.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "exploraciones",
+      "radius": 40,
+      "title": "Propuesta · Agrupar por categoría · claro",
+      "w": 390,
+      "x": 0,
+      "y": 0
+    },
+    "Expl-editar-item-oscuro.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "exploraciones",
+      "radius": 40,
+      "title": "Propuesta · Editar o destildar ítem · oscuro",
+      "w": 390,
+      "x": 940,
+      "y": 1204
+    },
+    "Expl-editar-item.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "exploraciones",
+      "radius": 40,
+      "title": "Propuesta · Editar o destildar ítem · claro",
+      "w": 390,
+      "x": 940,
+      "y": 0
+    },
+    "Expl-escaneo-oscuro.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "exploraciones",
+      "radius": 40,
+      "title": "Propuesta · Escanear código de barras · oscuro",
+      "w": 390,
+      "x": 1410,
+      "y": 1204
+    },
+    "Expl-escaneo.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "exploraciones",
+      "radius": 40,
+      "title": "Propuesta · Escanear código de barras · claro",
+      "w": 390,
+      "x": 1410,
+      "y": 0
+    },
+    "Expl-vencidos-oscuro.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "exploraciones",
+      "radius": 40,
+      "title": "Propuesta · Producto vencido · oscuro",
+      "w": 390,
+      "x": 470,
+      "y": 1204
+    },
+    "Expl-vencidos.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "exploraciones",
+      "radius": 40,
+      "title": "Propuesta · Producto vencido · claro",
+      "w": 390,
+      "x": 470,
+      "y": 0
+    },
+    "Generar-oscuro.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "mobile",
+      "radius": 40,
+      "title": "8 · Generar desde bajo stock · oscuro",
+      "w": 390,
+      "x": 3290,
+      "y": 1204
+    },
+    "Generar.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "mobile",
+      "radius": 40,
+      "title": "8 · Generar desde bajo stock · claro",
+      "w": 390,
+      "x": 3290,
+      "y": 0
+    },
+    "Lista-compartida-oscuro.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "mobile",
+      "radius": 40,
+      "title": "11 · Lista vinculada con autoría · oscuro",
+      "w": 390,
+      "x": 4700,
+      "y": 1204
+    },
+    "Lista-compartida.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "mobile",
+      "radius": 40,
+      "title": "11 · Lista vinculada con autoría · claro",
+      "w": 390,
+      "x": 4700,
+      "y": 0
+    },
+    "Lista-oscuro.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "mobile",
+      "radius": 40,
+      "title": "7 · Lista de compras · oscuro",
+      "w": 390,
+      "x": 2820,
+      "y": 1204
+    },
+    "Lista.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "mobile",
+      "radius": 40,
+      "title": "7 · Lista de compras · claro",
+      "w": 390,
+      "x": 2820,
+      "y": 0
+    },
+    "Main-oscuro.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "mobile",
+      "radius": 40,
+      "title": "1 · Inventario · oscuro",
+      "w": 390,
+      "x": 0,
+      "y": 1204
+    },
+    "Main.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "mobile",
+      "radius": 40,
+      "title": "1 · Inventario · claro",
+      "w": 390,
+      "x": 0,
+      "y": 0
+    },
+    "Web-alta-oscuro.dc.html": {
+      "expand": "fill",
+      "h": 980,
+      "is_interactive": true,
+      "page": "web",
+      "title": "Web · Alta de producto · oscuro",
+      "w": 1440,
+      "x": 3040,
+      "y": 1340
+    },
+    "Web-alta.dc.html": {
+      "expand": "fill",
+      "h": 980,
+      "is_interactive": true,
+      "page": "web",
+      "title": "Web · Alta de producto · claro",
+      "w": 1440,
+      "x": 3040,
+      "y": 0
+    },
+    "Web-est-carga-oscuro.dc.html": {
+      "expand": "fill",
+      "h": 980,
+      "page": "estados",
+      "title": "Web · Inventario cargando · oscuro",
+      "w": 1440,
+      "x": 0,
+      "y": 3760
+    },
+    "Web-est-carga.dc.html": {
+      "expand": "fill",
+      "h": 980,
+      "page": "estados",
+      "title": "Web · Inventario cargando · claro",
+      "w": 1440,
+      "x": 0,
+      "y": 2420
+    },
+    "Web-est-error-oscuro.dc.html": {
+      "expand": "fill",
+      "h": 980,
+      "is_interactive": true,
+      "page": "estados",
+      "title": "Web · Inventario con error · oscuro",
+      "w": 1440,
+      "x": 1520,
+      "y": 3760
+    },
+    "Web-est-error.dc.html": {
+      "expand": "fill",
+      "h": 980,
+      "is_interactive": true,
+      "page": "estados",
+      "title": "Web · Inventario con error · claro",
+      "w": 1440,
+      "x": 1520,
+      "y": 2420
+    },
+    "Web-est-lista-vacia-oscuro.dc.html": {
+      "expand": "fill",
+      "h": 980,
+      "is_interactive": true,
+      "page": "estados",
+      "title": "Web · Lista vacía · oscuro",
+      "w": 1440,
+      "x": 4560,
+      "y": 3760
+    },
+    "Web-est-lista-vacia.dc.html": {
+      "expand": "fill",
+      "h": 980,
+      "is_interactive": true,
+      "page": "estados",
+      "title": "Web · Lista vacía · claro",
+      "w": 1440,
+      "x": 4560,
+      "y": 2420
+    },
+    "Web-est-vacia-oscuro.dc.html": {
+      "expand": "fill",
+      "h": 980,
+      "is_interactive": true,
+      "page": "estados",
+      "title": "Web · Alacena vacía · oscuro",
+      "w": 1440,
+      "x": 3040,
+      "y": 3760
+    },
+    "Web-est-vacia.dc.html": {
+      "expand": "fill",
+      "h": 980,
+      "is_interactive": true,
+      "page": "estados",
+      "title": "Web · Alacena vacía · claro",
+      "w": 1440,
+      "x": 3040,
+      "y": 2420
+    },
+    "Web-generar-oscuro.dc.html": {
+      "expand": "fill",
+      "h": 980,
+      "is_interactive": true,
+      "page": "web",
+      "title": "Web · Generar desde bajo stock · oscuro",
+      "w": 1440,
+      "x": 6080,
+      "y": 1340
+    },
+    "Web-generar.dc.html": {
+      "expand": "fill",
+      "h": 980,
+      "is_interactive": true,
+      "page": "web",
+      "title": "Web · Generar desde bajo stock · claro",
+      "w": 1440,
+      "x": 6080,
+      "y": 0
+    },
+    "Web-inventario-oscuro.dc.html": {
+      "expand": "fill",
+      "h": 980,
+      "is_interactive": true,
+      "page": "web",
+      "title": "Web · Inventario · oscuro",
+      "w": 1440,
+      "x": 0,
+      "y": 1340
+    },
+    "Web-inventario.dc.html": {
+      "expand": "fill",
+      "h": 980,
+      "is_interactive": true,
+      "page": "web",
+      "title": "Web · Inventario · claro",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "Web-lista-compartida-oscuro.dc.html": {
+      "expand": "fill",
+      "h": 980,
+      "is_interactive": true,
+      "page": "web",
+      "title": "Web · Lista vinculada con autoría · oscuro",
+      "w": 1440,
+      "x": 7600,
+      "y": 1340
+    },
+    "Web-lista-compartida.dc.html": {
+      "expand": "fill",
+      "h": 980,
+      "is_interactive": true,
+      "page": "web",
+      "title": "Web · Lista vinculada con autoría · claro",
+      "w": 1440,
+      "x": 7600,
+      "y": 0
+    },
+    "Web-lista-oscuro.dc.html": {
+      "expand": "fill",
+      "h": 980,
+      "is_interactive": true,
+      "page": "web",
+      "title": "Web · Lista de compras · oscuro",
+      "w": 1440,
+      "x": 4560,
+      "y": 1340
+    },
+    "Web-lista.dc.html": {
+      "expand": "fill",
+      "h": 980,
+      "is_interactive": true,
+      "page": "web",
+      "title": "Web · Lista de compras · claro",
+      "w": 1440,
+      "x": 4560,
+      "y": 0
+    },
+    "Web-producto-oscuro.dc.html": {
+      "expand": "fill",
+      "h": 980,
+      "is_interactive": true,
+      "page": "web",
+      "title": "Web · Detalle y edición · oscuro",
+      "w": 1440,
+      "x": 1520,
+      "y": 1340
+    },
+    "Web-producto.dc.html": {
+      "expand": "fill",
+      "h": 980,
+      "is_interactive": true,
+      "page": "web",
+      "title": "Web · Detalle y edición · claro",
+      "w": 1440,
+      "x": 1520,
+      "y": 0
+    },
+    "Web-borrar.dc.html": {
+      "expand": "fill",
+      "h": 980,
+      "is_interactive": true,
+      "page": "web",
+      "title": "Web · Eliminar producto · claro",
+      "w": 1440,
+      "x": 9120,
+      "y": 0
+    },
+    "Web-borrar-oscuro.dc.html": {
+      "expand": "fill",
+      "h": 980,
+      "is_interactive": true,
+      "page": "web",
+      "title": "Web · Eliminar producto · oscuro",
+      "w": 1440,
+      "x": 9120,
+      "y": 1340
+    },
+    "Web-comprado.dc.html": {
+      "expand": "fill",
+      "h": 980,
+      "is_interactive": true,
+      "page": "web",
+      "title": "Web · Marcar como comprado · claro",
+      "w": 1440,
+      "x": 10640,
+      "y": 0
+    },
+    "Web-comprado-oscuro.dc.html": {
+      "expand": "fill",
+      "h": 980,
+      "is_interactive": true,
+      "page": "web",
+      "title": "Web · Marcar como comprado · oscuro",
+      "w": 1440,
+      "x": 10640,
+      "y": 1340
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-11-03T12:00:00Z",
+    "v": 1
+  },
+  "designSystems": [
+    {
+      "artifact": "https://claude.ai/artifact/LVyYp2tYiGaebDzsMpagj4",
+      "copiedAt": "2026-11-03T12:00:00Z",
+      "namespace": "omni",
+      "title": "Omni · Design System",
+      "version": "1793746869-1af8"
+    }
+  ],
+  "launch": {
+    "page": "mobile",
+    "view": "canvas"
+  },
+  "noteOrder": [
+    "m-claro",
+    "m-oscuro",
+    "m-nota",
+    "m-nota2",
+    "w-claro",
+    "w-oscuro",
+    "w-nota",
+    "e-claro",
+    "e-oscuro",
+    "ew-claro",
+    "ew-oscuro",
+    "e-nota",
+    "x-claro",
+    "x-oscuro",
+    "x1",
+    "x2",
+    "x3",
+    "x4",
+    "x5"
+  ],
+  "notes": {
+    "e-claro": {
+      "kind": "title1",
+      "maxW": 6500,
+      "page": "estados",
+      "text": "Estados y casos borde · mobile · claro",
+      "w": 240,
+      "x": 0,
+      "y": -260
+    },
+    "e-nota": {
+      "fill": "orange",
+      "page": "estados",
+      "text": "Duplicado: la API responde 409 'Ya existe un producto con ese nombre' (unicidad por hogar y nombre normalizado). Marcar comprado: 400 si falta la categoría de un producto nuevo y 409 si el ítem ya estaba marcado (por ejemplo, lo tildó la otra persona). El aviso global de API despertando no se dibuja en cada pantalla.",
+      "w": 360,
+      "x": 6580,
+      "y": 0
+    },
+    "e-oscuro": {
+      "kind": "title1",
+      "maxW": 6500,
+      "page": "estados",
+      "text": "Estados y casos borde · mobile · oscuro",
+      "w": 240,
+      "x": 0,
+      "y": 944
+    },
+    "ew-claro": {
+      "kind": "title1",
+      "maxW": 6000,
+      "page": "estados",
+      "text": "Estados · web · claro",
+      "w": 240,
+      "x": 0,
+      "y": 2160
+    },
+    "ew-oscuro": {
+      "kind": "title1",
+      "maxW": 6000,
+      "page": "estados",
+      "text": "Estados · web · oscuro",
+      "w": 240,
+      "x": 0,
+      "y": 3500
+    },
+    "m-claro": {
+      "kind": "title1",
+      "maxW": 5560,
+      "page": "mobile",
+      "text": "Mobile · claro",
+      "w": 240,
+      "x": 0,
+      "y": -260
+    },
+    "m-nota": {
+      "fill": "blue",
+      "page": "mobile",
+      "text": "Inventario y Lista de compras son las dos vistas de la tab Alacena (segmentado arriba). Los 3 contadores salen de GET /pantry/summary y filtran el inventario (bajo stock y por vencer). Producto: GET/POST/PATCH/DELETE /pantry/products; ajuste rápido de cantidad con PATCH quantity. Categorías y unidades son los enums de shared; los nombres en español son propuesta (shared no tiene labels).",
+      "w": 360,
+      "x": 5640,
+      "y": 0
+    },
+    "m-nota2": {
+      "fill": "blue",
+      "page": "mobile",
+      "text": "Autoría (#223): sin vincular no se muestra nada, igual que hoy. Vinculada: avatar chico en cada ítem de la lista y 'Agregado por' solo en el detalle del producto. Sale de createdById + GET /household (resolveItemAuthor). 'Editado por' no existe en la API: ver Exploraciones.",
+      "w": 360,
+      "x": 5640,
+      "y": 500
+    },
+    "m-oscuro": {
+      "kind": "title1",
+      "maxW": 5560,
+      "page": "mobile",
+      "text": "Mobile · oscuro",
+      "w": 240,
+      "x": 0,
+      "y": 944
+    },
+    "w-claro": {
+      "kind": "title1",
+      "maxW": 12080,
+      "page": "web",
+      "text": "Web · claro",
+      "w": 240,
+      "x": 0,
+      "y": -260
+    },
+    "w-nota": {
+      "fill": "blue",
+      "page": "web",
+      "text": "En web el inventario es una tabla con búsqueda, categoría y los 4 contadores del resumen. Detalle y edición, alta, eliminar y marcar como comprado abren en modal centrado (el equivalente web de la hoja inferior). La lista de compras va en dos columnas (pendientes y comprados). El ítem de Alacena en el navbar hoy está deshabilitado: el diseño lo muestra habilitado.",
+      "w": 360,
+      "x": 12160,
+      "y": 0
+    },
+    "w-oscuro": {
+      "kind": "title1",
+      "maxW": 12080,
+      "page": "web",
+      "text": "Web · oscuro",
+      "w": 240,
+      "x": 0,
+      "y": 1080
+    },
+    "x-claro": {
+      "kind": "title1",
+      "maxW": 1800,
+      "page": "exploraciones",
+      "text": "Exploraciones · propuestas · claro",
+      "w": 240,
+      "x": 0,
+      "y": -260
+    },
+    "x-oscuro": {
+      "kind": "title1",
+      "maxW": 1800,
+      "page": "exploraciones",
+      "text": "Exploraciones · propuestas · oscuro",
+      "w": 240,
+      "x": 0,
+      "y": 944
+    },
+    "x1": {
+      "fill": "orange",
+      "page": "exploraciones",
+      "text": "Propuesta, no existe en el código: inventario agrupado por categoría, con encabezado por grupo. Usa solo el campo category que ya trae GET /pantry/products.",
+      "w": 360,
+      "x": 1900,
+      "y": 0
+    },
+    "x2": {
+      "fill": "orange",
+      "page": "exploraciones",
+      "text": "Propuesta, la API no lo cubre: isExpiringSoon solo marca de hoy a 7 días, así que un producto ya vencido no tiene alerta. Habría que exponer un flag o calcularlo en el cliente con expiresAt.",
+      "w": 360,
+      "x": 2320,
+      "y": 0
+    },
+    "x3": {
+      "fill": "orange",
+      "page": "exploraciones",
+      "text": "Propuesta, requiere API nueva: editar la cantidad de un ítem de la lista y destildar un ítem comprado. Hoy solo existen agregar, tildar como comprado, borrar y limpiar comprados. Destildar tendría que decidir si revierte el stock sumado.",
+      "w": 360,
+      "x": 1900,
+      "y": 400
+    },
+    "x4": {
+      "fill": "orange",
+      "page": "exploraciones",
+      "text": "Propuesta, la API no lo soporta: alta rápida escaneando el código de barras. Necesitaría un campo barcode y un catálogo para resolver el nombre. Se muestra solo para evaluar si vale la pena.",
+      "w": 360,
+      "x": 2320,
+      "y": 400
+    },
+    "x5": {
+      "fill": "orange",
+      "page": "exploraciones",
+      "text": "Editado por (#223): la API solo guarda createdById y updatedAt. Para mostrar quién editó por última vez hace falta un updatedById en productos y en ítems. Se decidió no incluirlo en las pantallas.",
+      "w": 360,
+      "x": 1900,
+      "y": 800
+    },
+    "cambios-1127-web": {
+      "x": 12600,
+      "y": 0,
+      "w": 380,
+      "fill": "orange",
+      "page": "web",
+      "text": "Cambios en esta página (27/11, según develop@c5a2616)\n\nBarra web: Gimnasio, Alacena y Dividir gastos figuran habilitados; siguen como Pronto solo Gastos y PC Control (NAV_REGISTRY).\nInventario y lista de compras en orden alfabético (#292)."
+    },
+    "cambios-1127-mobile": {
+      "x": 6080,
+      "y": 0,
+      "w": 380,
+      "fill": "orange",
+      "page": "mobile",
+      "text": "Cambios en esta página (27/11, según develop@c5a2616)\n\nInventario, lista de compras y Generar en orden alfabético (#292): español, sin distinguir mayúsculas ni tildes y números en orden natural."
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Main-oscuro.dc.html",
+    "Alertas.dc.html",
+    "Alertas-oscuro.dc.html",
+    "Detalle.dc.html",
+    "Detalle-oscuro.dc.html",
+    "Editar.dc.html",
+    "Editar-oscuro.dc.html",
+    "Alta.dc.html",
+    "Alta-oscuro.dc.html",
+    "Borrar.dc.html",
+    "Borrar-oscuro.dc.html",
+    "Lista.dc.html",
+    "Lista-oscuro.dc.html",
+    "Generar.dc.html",
+    "Generar-oscuro.dc.html",
+    "Agregar-item.dc.html",
+    "Agregar-item-oscuro.dc.html",
+    "Comprado.dc.html",
+    "Comprado-oscuro.dc.html",
+    "Lista-compartida.dc.html",
+    "Lista-compartida-oscuro.dc.html",
+    "Detalle-compartido.dc.html",
+    "Detalle-compartido-oscuro.dc.html",
+    "Est-carga.dc.html",
+    "Est-carga-oscuro.dc.html",
+    "Est-error.dc.html",
+    "Est-error-oscuro.dc.html",
+    "Est-vacia.dc.html",
+    "Est-vacia-oscuro.dc.html",
+    "Est-filtros.dc.html",
+    "Est-filtros-oscuro.dc.html",
+    "Est-sin-alertas.dc.html",
+    "Est-sin-alertas-oscuro.dc.html",
+    "Est-lista-carga.dc.html",
+    "Est-lista-carga-oscuro.dc.html",
+    "Est-lista-error.dc.html",
+    "Est-lista-error-oscuro.dc.html",
+    "Est-lista-vacia.dc.html",
+    "Est-lista-vacia-oscuro.dc.html",
+    "Est-lista-completa.dc.html",
+    "Est-lista-completa-oscuro.dc.html",
+    "Est-generar-vacio.dc.html",
+    "Est-generar-vacio-oscuro.dc.html",
+    "Est-duplicado.dc.html",
+    "Est-duplicado-oscuro.dc.html",
+    "Est-comprar-fallo.dc.html",
+    "Est-comprar-fallo-oscuro.dc.html",
+    "Est-autor-eliminado.dc.html",
+    "Est-autor-eliminado-oscuro.dc.html",
+    "Est-limpiar.dc.html",
+    "Est-limpiar-oscuro.dc.html",
+    "Web-est-carga.dc.html",
+    "Web-est-carga-oscuro.dc.html",
+    "Web-est-error.dc.html",
+    "Web-est-error-oscuro.dc.html",
+    "Web-est-vacia.dc.html",
+    "Web-est-vacia-oscuro.dc.html",
+    "Web-est-lista-vacia.dc.html",
+    "Web-est-lista-vacia-oscuro.dc.html",
+    "Expl-categorias.dc.html",
+    "Expl-categorias-oscuro.dc.html",
+    "Expl-vencidos.dc.html",
+    "Expl-vencidos-oscuro.dc.html",
+    "Expl-editar-item.dc.html",
+    "Expl-editar-item-oscuro.dc.html",
+    "Expl-escaneo.dc.html",
+    "Expl-escaneo-oscuro.dc.html",
+    "Web-inventario.dc.html",
+    "Web-inventario-oscuro.dc.html",
+    "Web-producto.dc.html",
+    "Web-producto-oscuro.dc.html",
+    "Web-alta.dc.html",
+    "Web-alta-oscuro.dc.html",
+    "Web-lista.dc.html",
+    "Web-lista-oscuro.dc.html",
+    "Web-generar.dc.html",
+    "Web-generar-oscuro.dc.html",
+    "Web-lista-compartida.dc.html",
+    "Web-lista-compartida-oscuro.dc.html",
+    "Web-borrar.dc.html",
+    "Web-borrar-oscuro.dc.html",
+    "Web-comprado.dc.html",
+    "Web-comprado-oscuro.dc.html"
+  ],
+  "pages": [
+    {
+      "id": "mobile",
+      "name": "Mobile"
+    },
+    {
+      "id": "web",
+      "name": "Web"
+    },
+    {
+      "id": "estados",
+      "name": "Estados"
+    },
+    {
+      "id": "exploraciones",
+      "name": "Exploraciones"
+    }
+  ],
+  "title": "Omni · Alacena"
+}

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Juegos · Mis juegos</title>
+    <script src="../_shared/support.js"></script>
+    <link rel="stylesheet" href="../_shared/omni-theme.css" />
+    <link rel="stylesheet" href="./juegos.css" />
+  </head>
+  <body>
+    <x-dc>
+      <helmet>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap" />
+        <style>
+          body {
+            margin: 0;
+          }
+          a {
+            color: inherit;
+          }
+          a:hover {
+            color: inherit;
+          }
+          a.om-btn--filled.om-link,
+          a.om-btn--filled.om-link:hover {
+            color: var(--on-primary-fill);
+          }
+          a.om-btn--light.om-link,
+          a.om-btn--light.om-link:hover {
+            color: var(--on-primary-surface);
+          }
+          a.om-btn--outline.om-link,
+          a.om-btn--outline.om-link:hover,
+          a.om-btn--subtle.om-link,
+          a.om-btn--subtle.om-link:hover {
+            color: var(--primary);
+          }
+          a.om-btn--destructive.om-btn--filled.om-link,
+          a.om-btn--destructive.om-btn--filled.om-link:hover {
+            color: var(--on-destructive-fill);
+          }
+          a.om-btn--destructive.om-btn--outline.om-link,
+          a.om-btn--destructive.om-btn--outline.om-link:hover {
+            color: var(--destructive);
+          }
+          a.om-fab.om-link,
+          a.om-fab.om-link:hover {
+            color: var(--on-primary-fill);
+          }
+          a.om-iconbtn--light.om-link,
+          a.om-iconbtn--light.om-link:hover {
+            color: var(--on-primary-surface);
+          }
+          a.om-iconbtn--filled.om-link,
+          a.om-iconbtn--filled.om-link:hover {
+            color: var(--on-primary-fill);
+          }
+          a.om-tab.om-link {
+            color: var(--text-muted);
+          }
+          a.om-tab[aria-current="page"].om-link {
+            color: var(--on-primary-surface);
+          }
+          a.ju-action--danger,
+          a.ju-action--danger:hover {
+            color: var(--destructive);
+          }
+          a.om-navitem--soon.om-link {
+            color: var(--text-muted);
+          }
+          a.om-navitem[aria-current="page"].om-link {
+            color: var(--on-primary-surface);
+          }
+        </style>
+      </helmet>
+<div class="om-screen" data-theme="{{tema}}"><div class="ju-stack"><header class="om-header" style="align-items: center"><a class="om-iconbtn om-iconbtn--glass om-link" href="Mas{{sfx}}.dc.html" aria-label="Volver"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"></path></svg></a><div class="om-header__titles"><h1 class="om-display om-display-md">Mis <em>juegos</em></h1><span class="om-header__sub">7 juegos · 253 h jugadas</span></div></header><div class="om-card ju-toolbar"><div class="om-input-wrap" style="flex: 1; min-width: 0"><svg class="om-icon om-input-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M11 17a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM20 20l-4.5-4.5"></path></svg><label class="om-sr" for="m-buscar">Buscar en tu biblioteca</label><input class="om-input om-input--icon" id="m-buscar" type="search" placeholder="Buscar..." value="" /></div><div class="ju-select" style="flex: none; width: 140px"><label class="om-sr" for="m-plat">Plataforma</label><select class="om-input" id="m-plat"><option selected>Todas</option><option>PC</option><option>PlayStation</option><option>Xbox</option><option>Switch</option><option>Móvil</option><option>Otra</option></select><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path d="m6 9 6 6 6-6"></path></svg></div></div><div class="ju-chiprow" role="group" aria-label="Filtrar por estado"><button type="button" class="om-chip" aria-pressed="true">Todos · 7</button><button type="button" class="om-chip" aria-pressed="false">Jugando · 3</button><button type="button" class="om-chip" aria-pressed="false">Pendiente · 2</button><button type="button" class="om-chip" aria-pressed="false">Terminado · 2</button></div><div class="ju-list" style="gap: 12px"><article class="om-card om-card--solid ju-game" aria-label="Celeste"><span class="ju-cover ju-c-brand" aria-hidden="true"></span><div class="ju-game__body"><div class="ju-game__top"><a class="ju-title om-link" href="Detalle{{sfx}}.dc.html">Celeste</a><span class="ju-plat">Switch</span></div><div class="ju-game__bottom"><a class="ju-pill ju-st-backlog om-link" href="Estado{{sfx}}.dc.html" aria-label="Estado de Celeste: Pendiente. Cambiar">Pendiente<svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></a><span class="ju-hours">Sin horas</span></div></div></article><article class="om-card om-card--solid ju-game" aria-label="Disco Elysium"><span class="ju-cover ju-c-dusk" aria-hidden="true"></span><div class="ju-game__body"><div class="ju-game__top"><a class="ju-title om-link" href="Detalle{{sfx}}.dc.html">Disco Elysium</a><span class="ju-plat">PC</span></div><div class="ju-game__bottom"><a class="ju-pill ju-st-playing om-link" href="Estado{{sfx}}.dc.html" aria-label="Estado de Disco Elysium: Jugando. Cambiar">Jugando<svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></a><span class="ju-hours">9 h</span></div></div></article><article class="om-card om-card--solid ju-game" aria-label="Elden Ring"><span class="ju-cover ju-c-ember" aria-hidden="true"></span><div class="ju-game__body"><div class="ju-game__top"><a class="ju-title om-link" href="Detalle{{sfx}}.dc.html">Elden Ring</a><span class="ju-plat">PlayStation</span></div><div class="ju-game__bottom"><a class="ju-pill ju-st-playing om-link" href="Estado{{sfx}}.dc.html" aria-label="Estado de Elden Ring: Jugando. Cambiar">Jugando<svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></a><span class="ju-hours">64 h</span></div></div></article><article class="om-card om-card--solid ju-game" aria-label="Hades"><span class="ju-cover ju-c-terra" aria-hidden="true"></span><div class="ju-game__body"><div class="ju-game__top"><a class="ju-title om-link" href="Detalle{{sfx}}.dc.html">Hades</a><span class="ju-plat">PC</span></div><div class="ju-game__bottom"><a class="ju-pill ju-st-done om-link" href="Estado{{sfx}}.dc.html" aria-label="Estado de Hades: Terminado. Cambiar">Terminado<svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></a><span class="ju-hours">42 h</span></div></div></article><article class="om-card om-card--solid ju-game" aria-label="Hollow Knight"><span class="ju-cover ju-c-deep" aria-hidden="true"></span><div class="ju-game__body"><div class="ju-game__top"><a class="ju-title om-link" href="Detalle{{sfx}}.dc.html">Hollow Knight</a><span class="ju-plat">Switch</span></div><div class="ju-game__bottom"><a class="ju-pill ju-st-playing om-link" href="Estado{{sfx}}.dc.html" aria-label="Estado de Hollow Knight: Jugando. Cambiar">Jugando<svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></a><span class="ju-hours">18 h</span></div></div></article><article class="om-card om-card--solid ju-game" aria-label="Outer Wilds"><span class="ju-cover ju-c-sage" aria-hidden="true"></span><div class="ju-game__body"><div class="ju-game__top"><a class="ju-title om-link" href="Detalle{{sfx}}.dc.html">Outer Wilds</a><span class="ju-plat">Xbox</span></div><div class="ju-game__bottom"><a class="ju-pill ju-st-backlog om-link" href="Estado{{sfx}}.dc.html" aria-label="Estado de Outer Wilds: Pendiente. Cambiar">Pendiente<svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></a><span class="ju-hours">Sin horas</span></div></div></article><article class="om-card om-card--solid ju-game" aria-label="Stardew Valley"><span class="ju-cover ju-c-sage" aria-hidden="true"></span><div class="ju-game__body"><div class="ju-game__top"><a class="ju-title om-link" href="Detalle{{sfx}}.dc.html">Stardew Valley</a><span class="ju-plat">PC</span></div><div class="ju-game__bottom"><a class="ju-pill ju-st-done om-link" href="Estado{{sfx}}.dc.html" aria-label="Estado de Stardew Valley: Terminado. Cambiar">Terminado<svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></a><span class="ju-hours">120 h</span></div></div></article></div></div><div class="om-fabdock"><a class="om-fab om-link" href="Agregar{{sfx}}.dc.html"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" style="stroke-width: 2.4"><path d="M12 5v14M5 12h14"></path></svg>Agregar juego</a></div></div>
+    </x-dc>
+    <script
+      type="text/x-dc"
+      data-dc-script
+      data-props='{"tema":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":844}}'
+    >
+      class Component extends DCLogic {
+        renderVals() {
+          var tema = this.props.tema ?? 'light';
+          return { tema: tema, sfx: tema === 'dark' ? '-oscuro' : '' };
+        }
+      }
+    </script>
+  </body>
+</html>

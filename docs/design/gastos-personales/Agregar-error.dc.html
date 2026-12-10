@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Gastos · Faltan datos</title>
+    <script src="../_shared/support.js"></script>
+    <link rel="stylesheet" href="../_shared/omni-theme.css" />
+    <link rel="stylesheet" href="./gastos.css" />
+  </head>
+  <body>
+    <x-dc>
+      <helmet>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap" />
+        <style>
+          body {
+            margin: 0;
+          }
+          a {
+            color: inherit;
+          }
+          a:hover {
+            color: inherit;
+          }
+          a.om-btn--filled.om-link,
+          a.om-btn--filled.om-link:hover {
+            color: var(--on-primary-fill);
+          }
+          a.om-btn--light.om-link,
+          a.om-btn--light.om-link:hover {
+            color: var(--on-primary-surface);
+          }
+          a.om-btn--outline.om-link,
+          a.om-btn--outline.om-link:hover,
+          a.om-btn--subtle.om-link,
+          a.om-btn--subtle.om-link:hover {
+            color: var(--primary);
+          }
+          a.om-btn--destructive.om-btn--filled.om-link,
+          a.om-btn--destructive.om-btn--filled.om-link:hover {
+            color: var(--on-destructive-fill);
+          }
+          a.om-btn--destructive.om-btn--outline.om-link,
+          a.om-btn--destructive.om-btn--outline.om-link:hover {
+            color: var(--destructive);
+          }
+          a.om-fab.om-link,
+          a.om-fab.om-link:hover {
+            color: var(--on-primary-fill);
+          }
+          a.om-iconbtn--light.om-link,
+          a.om-iconbtn--light.om-link:hover {
+            color: var(--on-primary-surface);
+          }
+          a.om-iconbtn--filled.om-link,
+          a.om-iconbtn--filled.om-link:hover {
+            color: var(--on-primary-fill);
+          }
+          a.om-tab.om-link {
+            color: var(--text-muted);
+          }
+          a.om-tab[aria-current="page"].om-link {
+            color: var(--on-primary-surface);
+          }
+          a.gp-action--danger,
+          a.gp-action--danger:hover {
+            color: var(--destructive);
+          }
+          a.om-navitem--soon.om-link {
+            color: var(--text-muted);
+          }
+          a.om-navitem[aria-current="page"].om-link {
+            color: var(--on-primary-surface);
+          }
+        </style>
+      </helmet>
+      <div class="om-screen" data-theme="{{tema}}">
+<div class="gp-stack">
+<header class="om-header" style="align-items: center">
+  <a class="om-iconbtn om-iconbtn--glass om-link" href="Mas{{sfx}}.dc.html" aria-label="Volver"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"></path></svg></a>
+  <div class="om-header__titles"><h1 class="om-display om-display-md">Tus <em>gastos</em></h1><span class="om-header__sub">Jueves 10/12</span></div>
+</header>
+<nav class="om-segmented gp-tabsbar" aria-label="Secciones de Gastos"><a class="om-link" href="Main{{sfx}}.dc.html" style="flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; height: 40px; border-radius: var(--radius-full); font-size: 14px; font-weight: 700; text-decoration: none; background: var(--primary-surface); color: var(--on-primary-surface)" aria-current="page">Gastos</a><a class="om-link" href="Recordatorios{{sfx}}.dc.html" style="flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; height: 40px; border-radius: var(--radius-full); font-size: 14px; font-weight: 600; text-decoration: none; color: var(--text-muted)">Recordatorios <span class="om-badge om-badge--destructive" aria-label="1 vencido">1</span></a></nav>
+
+<div class="gp-month"><a class="om-iconbtn om-iconbtn--light om-link" href="Mes-anterior{{sfx}}.dc.html" aria-label="Mes anterior"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"></path></svg></a><span class="gp-month__label" aria-live="polite">Diciembre 2026</span><button type="button" class="om-iconbtn" aria-label="Mes siguiente" disabled style="opacity: .4"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"></path></svg></button></div>
+<section class="om-card om-card--solid gp-hero" aria-labelledby="sum-t"><div style="display: flex; flex-direction: column; gap: 4px"><span class="om-overline" id="sum-t">Total de diciembre</span><p class="gp-total">$250.390,50</p><span class="gp-meta">7 gastos · 7 categorías</span></div><div class="gp-cats"><div class="gp-cat"><span>Hogar</span><b>$120.000,00</b><span class="gp-bar" aria-hidden="true"><i style="width: 100%"></i></span></div><div class="gp-cat"><span>Comida</span><b>$45.320,50</b><span class="gp-bar" aria-hidden="true"><i style="width: 38%"></i></span></div><div class="gp-cat"><span>Servicios</span><b>$38.900,00</b><span class="gp-bar" aria-hidden="true"><i style="width: 32%"></i></span></div></div><a class="om-btn om-btn--subtle om-btn--sm om-link" href="Por-categoria{{sfx}}.dc.html" style="align-self: flex-start; padding-left: 0">Ver las 7 categorías</a></section>
+<div class="om-banner om-banner--destructive" role="status"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16.5v.5"></path></svg><div><strong>1 recordatorio vencido</strong><p>Internet venció hace 2 días.</p><a class="om-btn om-btn--subtle om-btn--sm om-link" href="Recordatorios{{sfx}}.dc.html" style="padding-left: 0; margin-top: 4px">Ver recordatorios</a></div></div>
+<div class="gp-scroll" role="group" aria-label="Filtrar por categoría"><a class="om-chip om-link" href="Main{{sfx}}.dc.html" aria-pressed="true" style="height: 36px; flex: none; background: var(--primary-surface); color: var(--on-primary-surface); border-color: transparent; font-weight: 700">Todas</a><a class="om-chip om-link" href="Filtro{{sfx}}.dc.html" aria-pressed="false" style="height: 36px; flex: none">Comida</a><a class="om-chip om-link" href="Filtro-vacio{{sfx}}.dc.html" aria-pressed="false" style="height: 36px; flex: none">Transporte</a><a class="om-chip om-link" href="Filtro-vacio{{sfx}}.dc.html" aria-pressed="false" style="height: 36px; flex: none">Salidas</a><a class="om-chip om-link" href="Filtro-vacio{{sfx}}.dc.html" aria-pressed="false" style="height: 36px; flex: none">Salud</a></div>
+<div class="gp-list"><section class="gp-group" aria-label="Martes 9/12"><div class="gp-dayhead"><span class="om-overline">Martes 9/12</span><span class="gp-count">$53.320,50</span></div><div class="om-card om-card--solid gp-row"><span class="gp-tile" aria-hidden="true"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M6 3v7a2 2 0 0 0 4 0V3M8 10v11M17 21V3c-2.2 1-3.5 3.6-3.5 7.5 0 1.6.9 2.5 2.5 2.5h1"></path></svg></span><a class="gp-body om-link" href="Gasto-acciones{{sfx}}.dc.html" aria-label="Opciones de Supermercado Día, $45.320,50"><span class="gp-name">Supermercado Día</span><span class="gp-meta">Comida</span></a><span class="gp-amt">$45.320,50</span></div><div class="om-card om-card--solid gp-row"><span class="gp-tile" aria-hidden="true"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M5 4h14v12H5zM5 11h14M8 19v2M16 19v2M5 16h14v3H5zM8 7.5h8"></path></svg></span><a class="gp-body om-link" href="Gasto-acciones{{sfx}}.dc.html" aria-label="Opciones de Carga de SUBE, $8.000,00"><span class="gp-name">Carga de SUBE</span><span class="gp-meta">Transporte</span></a><span class="gp-amt">$8.000,00</span></div></section><section class="gp-group" aria-label="Domingo 7/12"><div class="gp-dayhead"><span class="om-overline">Domingo 7/12</span><span class="gp-count">$12.400,00</span></div><div class="om-card om-card--solid gp-row"><span class="gp-tile" aria-hidden="true"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4zM14 7v10"></path></svg></span><a class="gp-body om-link" href="Gasto-acciones{{sfx}}.dc.html" aria-label="Opciones de Cine con amigos, $12.400,00"><span class="gp-name">Cine con amigos</span><span class="gp-meta">Salidas</span></a><span class="gp-amt">$12.400,00</span></div></section><section class="gp-group" aria-label="Viernes 5/12"><div class="gp-dayhead"><span class="om-overline">Viernes 5/12</span><span class="gp-count">$38.900,00</span></div><div class="om-card om-card--solid gp-row"><span class="gp-tile" aria-hidden="true"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M13 3 5 14h6l-1 7 8-11h-6z"></path></svg></span><a class="gp-body om-link" href="Gasto-acciones{{sfx}}.dc.html" aria-label="Opciones de Factura de luz, $38.900,00"><span class="gp-name">Factura de luz</span><span class="gp-meta">Servicios · Desde un recordatorio</span></a><span class="gp-amt">$38.900,00</span></div></section><section class="gp-group" aria-label="Miércoles 3/12"><div class="gp-dayhead"><span class="om-overline">Miércoles 3/12</span><span class="gp-count">$15.780,00</span></div><div class="om-card om-card--solid gp-row"><span class="gp-tile" aria-hidden="true"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg></span><a class="gp-body om-link" href="Gasto-acciones{{sfx}}.dc.html" aria-label="Opciones de Farmacia, $15.780,00"><span class="gp-name">Farmacia</span><span class="gp-meta">Salud</span></a><span class="gp-amt">$15.780,00</span></div></section><section class="gp-group" aria-label="Martes 2/12"><div class="gp-dayhead"><span class="om-overline">Martes 2/12</span><span class="gp-count">$9.990,00</span></div><div class="om-card om-card--solid gp-row"><span class="gp-tile" aria-hidden="true"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5"></path></svg></span><a class="gp-body om-link" href="Gasto-acciones{{sfx}}.dc.html" aria-label="Opciones de Streaming de música, $9.990,00"><span class="gp-name">Streaming de música</span><span class="gp-meta">Suscripciones</span></a><span class="gp-amt">$9.990,00</span></div></section><section class="gp-group" aria-label="Lunes 1/12"><div class="gp-dayhead"><span class="om-overline">Lunes 1/12</span><span class="gp-count">$120.000,00</span></div><div class="om-card om-card--solid gp-row"><span class="gp-tile" aria-hidden="true"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"></path></svg></span><a class="gp-body om-link" href="Gasto-acciones{{sfx}}.dc.html" aria-label="Opciones de Expensas, $120.000,00"><span class="gp-name">Expensas</span><span class="gp-meta">Hogar</span></a><span class="gp-amt">$120.000,00</span></div></section></div>
+</div>
+<div class="om-scrim" aria-hidden="true"></div><section class="om-sheet gp-sheet" role="dialog" aria-modal="true" aria-labelledby="ae-t" style="gap: 12px"><span class="om-sheet__grabber" aria-hidden="true"></span><div class="gp-sheethead"><div style="min-width: 0"><h2 class="om-display om-display-md" id="ae-t">Nuevo gasto</h2></div><a class="om-iconbtn om-iconbtn--light om-link" href="Main{{sfx}}.dc.html" aria-label="Cerrar"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"></path></svg></a></div><div class="om-field"><label class="om-label" for="ae-m">Monto <span class="om-req" aria-hidden="true">*</span></label><div class="gp-moneyin gp-moneyin--error"><span aria-hidden="true">$</span><input id="ae-m" inputmode="decimal" value="" placeholder="0,00" aria-invalid="true" aria-describedby="ae-m-e" /></div><span class="om-error" id="ae-m-e" role="alert">Ingresá un monto mayor a $0</span></div><div class="om-field"><div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px"><label class="om-label" for="ae-c">Concepto <span class="om-req" aria-hidden="true">*</span></label><span class="gp-count">0/200</span></div><input class="om-input om-input--error" id="ae-c" type="text" maxlength="200" value="" placeholder="Ej.: Supermercado" aria-invalid="true" aria-describedby="ae-c-e" /><span class="om-error" id="ae-c-e" role="alert">Ingresá un concepto</span></div><div class="om-field"><label class="om-label" for="ae-k">Categoría <span class="om-req" aria-hidden="true">*</span></label><div class="gp-select"><select class="om-input om-input--error" id="ae-k" aria-invalid="true" aria-describedby="ae-k-e"><option value="" selected disabled>Elegí una categoría</option><option>Comida</option><option>Transporte</option><option>Salidas</option><option>Salud</option><option>Educación</option><option>Hogar</option><option>Ropa</option><option>Servicios</option><option>Suscripciones</option><option>Otros</option></select><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path d="m6 9 6 6 6-6"></path></svg></div><span class="om-error" id="ae-k-e" role="alert">Elegí una categoría</span></div><div class="om-field"><span class="om-label" id="ae-f-l">Fecha</span><div class="om-segmented" role="radiogroup" aria-labelledby="ae-f-l"><button type="button" role="radio" aria-checked="true">Hoy</button><button type="button" role="radio" aria-checked="false">Ayer</button><button type="button" role="radio" aria-checked="false">Otra</button></div></div><div class="om-field"><label class="om-label" for="ae-n">Notas</label><input class="om-input" id="ae-n" type="text" maxlength="500" value="" placeholder="Opcional" /></div><a class="om-btn om-btn--filled om-btn--lg om-btn--full om-link" href="Agregar-error{{sfx}}.dc.html">Guardar gasto</a></section>
+      </div>
+    </x-dc>
+    <script
+      type="text/x-dc"
+      data-dc-script
+      data-props='{"tema":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":844}}'
+    >
+      class Component extends DCLogic {
+        renderVals() {
+          var tema = this.props.tema ?? 'light';
+          return { tema: tema, sfx: tema === 'dark' ? '-oscuro' : '' };
+        }
+      }
+    </script>
+  </body>
+</html>

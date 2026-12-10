@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Alacena · Agregar a la lista</title>
+    <script src="../_shared/support.js"></script>
+    <link rel="stylesheet" href="../_shared/omni-theme.css" />
+    <link rel="stylesheet" href="./alacena.css" />
+  </head>
+  <body>
+    <x-dc>
+      <helmet>
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap"
+        />
+        <style>
+          body {
+            margin: 0;
+          }
+          a {
+            color: inherit;
+          }
+          a:hover {
+            color: inherit;
+          }
+a.om-btn--filled.om-link,a.om-btn--filled.om-link:hover{color:var(--on-primary-fill)}a.om-btn--light.om-link,a.om-btn--light.om-link:hover{color:var(--on-primary-surface)}a.om-btn--outline.om-link,a.om-btn--outline.om-link:hover,a.om-btn--subtle.om-link,a.om-btn--subtle.om-link:hover{color:var(--primary)}a.om-btn--destructive.om-btn--filled.om-link,a.om-btn--destructive.om-btn--filled.om-link:hover{color:var(--on-destructive-fill)}a.om-btn--destructive.om-btn--outline.om-link,a.om-btn--destructive.om-btn--outline.om-link:hover{color:var(--destructive)}a.om-btn--success.om-btn--filled.om-link,a.om-btn--success.om-btn--filled.om-link:hover{color:var(--on-success-fill)}a.om-fab.om-link,a.om-fab.om-link:hover{color:var(--on-primary-fill)}a.om-iconbtn--light.om-link,a.om-iconbtn--light.om-link:hover{color:var(--on-primary-surface)}
+
+        
+.al-seg button[role=radio][aria-checked="true"]{background:var(--primary-surface);color:var(--on-primary-surface);font-weight:700}
+.al-count{background:var(--primary-fill)!important;color:var(--on-primary-fill)!important}
+.al-live::before{background:var(--primary)!important}
+</style>
+      </helmet>
+      <div class="om-screen" data-theme="{{tema}}">
+        <div style="position: absolute; inset: 0" aria-hidden="true">
+          <dc-import
+            name="Lista"
+            tema="{{tema}}"
+            hint-size="390px,844px"
+          ></dc-import>
+        </div>
+        <div class="om-scrim"></div>
+        <section
+          class="om-sheet al-sheet"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="ai-title"
+          style="top: 120px; gap: 16px"
+        >
+          <span class="om-sheet__grabber" aria-hidden="true"></span>
+          <div class="al-sheethead">
+            <h2 class="om-display om-display-md" id="ai-title">
+              Agregar a la lista
+            </h2>
+            <a
+              class="om-iconbtn om-iconbtn--light om-link"
+              href="Lista{{sfx}}.dc.html"
+              aria-label="Cerrar"
+              ><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M6 6l12 12M18 6 6 18"></path></svg
+            ></a>
+          </div>
+
+          <div class="om-field">
+            <label class="om-label" for="ai-nombre"
+              >Producto <span class="om-req" aria-hidden="true">*</span></label
+            >
+            <div class="om-input-wrap">
+              <svg
+                class="om-icon om-input-icon"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+              >
+                <circle cx="11" cy="11" r="6.5"></circle>
+                <path d="m20 20-4.2-4.2"></path>
+              </svg>
+              <input
+                class="om-input om-input--icon"
+                id="ai-nombre"
+                type="search"
+                placeholder="Buscá en tu alacena o escribí un nombre"
+                value="Ca"
+                required
+                aria-required="true"
+              />
+            </div>
+          </div>
+
+          <div
+            class="al-suggest"
+            role="radiogroup"
+            aria-label="Sugerencias de tu alacena"
+          >
+            <sc-for list="{{opts}}" as="o" hint-placeholder-count="3">
+              <button
+                type="button"
+                class="al-opt"
+                role="radio"
+                aria-checked="{{o.checked}}"
+                onClick="{{o.pick}}"
+              >
+                <span
+                  class="al-tile"
+                  aria-hidden="true"
+                  style="width: 36px; height: 36px"
+                  ><svg
+                    class="om-icon"
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    width="18"
+                    height="18"
+                  >
+                    <path d="{{o.icon}}"></path></svg
+                ></span>
+                <span class="al-body"
+                  ><span class="al-name" style="font-weight: 500"
+                    >{{o.name}}</span
+                  ><span class="al-diff">{{o.sub}}</span></span
+                >
+                <sc-if value="{{o.on}}" hint-placeholder-val="{{ false }}"
+                  ><svg
+                    class="om-icon"
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    width="20"
+                    height="20"
+                    style="stroke-width: 2.4; color: var(--primary)"
+                  >
+                    <path d="M5 12.5 10 17l9-10"></path></svg
+                ></sc-if>
+              </button>
+            </sc-for>
+          </div>
+
+          <div class="al-grid2">
+            <div class="om-field">
+              <label class="om-label" for="ai-cant"
+                >Cantidad a comprar
+                <span class="om-req" aria-hidden="true">*</span></label
+              >
+              <input
+                class="om-input"
+                id="ai-cant"
+                type="number"
+                min="1"
+                step="1"
+                value="1"
+                required
+                aria-required="true"
+              />
+            </div>
+            <div class="om-field"><span class="om-label" id="ai-unidad-l">Unidad <span class="om-req" aria-hidden="true">*</span></span><div class="om-segmented al-seg" role="radiogroup" aria-labelledby="ai-unidad-l"><button type="button" role="radio" aria-checked="false">Unidades</button><button type="button" role="radio" aria-checked="true">Paquetes</button></div></div>
+          </div>
+          <p class="al-note" style="margin-top: -8px">{{nota}}</p>
+
+          <a
+            class="om-btn om-btn--filled om-btn--lg om-btn--full om-link"
+            href="Lista{{sfx}}.dc.html"
+            >Agregar a la lista</a
+          >
+        </section>
+      </div>
+    </x-dc>
+    <script
+      type="text/x-dc"
+      data-dc-script
+      data-props='{"tema":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":844}}'
+    >
+      class Component extends DCLogic {
+        constructor(props) {
+          super(props);
+          this.state = { sel: 'free' };
+        }
+        renderVals() {
+          var self = this;
+          var tema = this.props.tema ?? 'light';
+          var sel = this.state.sel;
+          var base = [
+            { id: 'cafe', name: 'Café molido', sub: 'Condimentos · paquetes', icon: 'M9 3h6v4l2 3v10a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V10l2-3zM9 7h6', linked: true },
+            { id: 'carne', name: 'Carne picada', sub: 'Carnes · paquetes', icon: 'M5 15c0-5 4-9 9-9a5 5 0 0 1 0 10c-3 0-4 4-8 4a3 3 0 0 1-1-5z', linked: true },
+            { id: 'free', name: 'Agregar «Ca» como ítem nuevo', sub: 'No está en tu alacena', icon: 'M12 5v14M5 12h14', linked: false }
+          ];
+          var opts = base.map(function (o) {
+            return { name: o.name, sub: o.sub, icon: o.icon, on: sel === o.id, checked: sel === o.id ? 'true' : 'false', pick: function () { self.setState({ sel: o.id }); } };
+          });
+          var linked = sel !== 'free';
+          return {
+            tema: tema, sfx: tema === 'dark' ? '-oscuro' : '', opts: opts,
+            unidadFija: linked,
+            nota: linked ? 'La unidad es la del producto de tu alacena.' : 'Es un ítem libre: elegí la unidad. Al comprarlo se suma a la alacena.'
+          };
+        }
+      }
+    </script>
+  </body>
+</html>

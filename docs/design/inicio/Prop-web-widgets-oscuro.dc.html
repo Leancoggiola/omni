@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Propuesta · personalizar widgets · oscuro</title>
+<script src="../_shared/support.js"></script>
+<link rel="stylesheet" href="../_shared/omni-theme.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{color:inherit}
+@keyframes omProg0{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes omProg1{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes omProg2{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.om-hl-bar{height:4px;background:rgba(0,0,0,0.08)}
+.om-hl-bar>span{display:block;height:4px;width:100%;background:var(--brand-7);transform:scaleX(0);transform-origin:left;animation-duration:5s;animation-timing-function:linear;animation-fill-mode:forwards}
+.om-hl-bar[data-paused="true"]>span{animation-play-state:paused}
+.om-hl-next{flex:1;min-width:0;min-height:44px;display:flex;gap:12px;align-items:flex-start;padding:0;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;border-radius:var(--radius-md)}
+.om-hl-next:focus-visible,.om-hl-src:focus-visible{outline:2px solid var(--brand-9);outline-offset:2px}
+.om-hl-src{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin:-4px -8px -4px 0;border-radius:var(--radius-full);flex:none}
+.om-greet{display:flex;flex-direction:column;gap:4px;margin:0;font-weight:inherit}
+.om-navbar.om-side{flex:1 1 240px;max-width:304px;width:auto;align-self:flex-start;display:flex;flex-direction:column;box-sizing:border-box}
+@media (min-width:900px){.om-navbar.om-side{position:sticky;top:0;height:100vh;border-radius:0 var(--radius-xl) var(--radius-xl) 0}}
+@media (max-width:899px){.om-page{padding:16px!important}}
+.om-highlight{display:flex;flex-direction:column}
+.om-highlight>.om-highlight__body{flex:1}
+.om-home-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+@media (prefers-reduced-motion: reduce){.om-hl-bar{display:none}}
+</style>
+</helmet>
+<dc-import name="Prop-web-widgets" tema="dark" hint-size="100%,980px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":980}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

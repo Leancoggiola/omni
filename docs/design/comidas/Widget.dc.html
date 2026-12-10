@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Comidas · Widget en Inicio</title>
+    <script src="../_shared/support.js"></script>
+    <link rel="stylesheet" href="../_shared/omni-theme.css" />
+    <link rel="stylesheet" href="./comidas.css" />
+  </head>
+  <body>
+    <x-dc>
+      <helmet>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap" />
+        <style>
+          body {
+            margin: 0;
+          }
+          a {
+            color: inherit;
+          }
+          a:hover {
+            color: inherit;
+          }
+          a.om-btn--filled.om-link,
+          a.om-btn--filled.om-link:hover {
+            color: var(--on-primary-fill);
+          }
+          a.om-btn--light.om-link,
+          a.om-btn--light.om-link:hover {
+            color: var(--on-primary-surface);
+          }
+          a.om-btn--outline.om-link,
+          a.om-btn--outline.om-link:hover,
+          a.om-btn--subtle.om-link,
+          a.om-btn--subtle.om-link:hover {
+            color: var(--primary);
+          }
+          a.om-btn--destructive.om-btn--filled.om-link,
+          a.om-btn--destructive.om-btn--filled.om-link:hover {
+            color: var(--on-destructive-fill);
+          }
+          a.om-btn--destructive.om-btn--outline.om-link,
+          a.om-btn--destructive.om-btn--outline.om-link:hover {
+            color: var(--destructive);
+          }
+          a.om-fab.om-link,
+          a.om-fab.om-link:hover {
+            color: var(--on-primary-fill);
+          }
+          a.om-iconbtn--light.om-link,
+          a.om-iconbtn--light.om-link:hover {
+            color: var(--on-primary-surface);
+          }
+          a.om-iconbtn--filled.om-link,
+          a.om-iconbtn--filled.om-link:hover {
+            color: var(--on-primary-fill);
+          }
+          a.om-tab.om-link {
+            color: var(--text-muted);
+          }
+          a.om-tab[aria-current="page"].om-link {
+            color: var(--on-primary-surface);
+          }
+          a.co-action--danger,
+          a.co-action--danger:hover {
+            color: var(--destructive);
+          }
+          a.om-navitem--soon.om-link {
+            color: var(--text-muted);
+          }
+          a.om-navitem[aria-current="page"].om-link {
+            color: var(--on-primary-surface);
+          }
+        </style>
+      </helmet>
+      <div class="om-screen" data-theme="{{tema}}">
+<div class="co-stack"><header class="om-header"><div class="om-header__titles"><h1 class="om-display om-display-lg">Hola, <em>Ana</em></h1><span class="om-header__sub">Lunes 30/11</span></div></header>
+<span class="om-overline">Sin elegir</span>
+<section class="om-card om-card--solid co-widget" aria-labelledby="wg1"><div class="co-hero__top"><span class="om-overline" id="wg1">Comidas · cena de hoy</span><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" style="color: var(--on-primary-surface)"><path d="M6 3v7a2 2 0 0 0 4 0V3M8 10v11M17 21V3c-2.2 1-3.5 3.6-3.5 7.5 0 1.6.9 2.5 2.5 2.5h1"></path></svg></div><p class="co-why" style="color: var(--text)">Todavía no eligieron.</p><div class="co-sobra" style="padding: 12px; gap: 4px"><p><b>Hay sobras de Guiso de lentejas</b></p><p class="co-help" style="color: var(--text)">Vencen el miércoles 2/12</p></div><a class="om-btn om-btn--filled om-btn--full om-link" href="Sugerencia{{sfx}}.dc.html"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" style="stroke-width: 2.4"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z"></path></svg>Sugerime</a></section>
+<span class="om-overline">Ya registrada</span>
+<section class="om-card om-card--solid co-widget" aria-labelledby="wg2"><div class="co-hero__top"><span class="om-overline" id="wg2">Comidas · cena de hoy</span><span class="om-badge om-badge--success">Registrada</span></div><a class="om-link" href="Main{{sfx}}.dc.html" style="text-decoration: none"><h3 class="co-dish" style="font-size: 22px; line-height: 28px">Milanesas con puré</h3></a><p class="co-help">Mañana: almuerzo sin elegir</p></section>
+</div><nav class="om-tabdock" aria-label="Principal"><div class="om-tabbar"><a class="om-tab om-link" href="#" aria-current="page"><span class="om-tab__pill"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"></path></svg></span>Inicio</a><a class="om-tab om-link" href="#"><span class="om-tab__pill"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M3 5h18v14H3zM10 9l5 3-5 3z"></path></svg></span>Media</a><a class="om-tab om-link" href="#"><span class="om-tab__pill"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M4 7h16v13H4zM8 7V4h8v3"></path></svg></span>Alacena</a><a class="om-tab om-link" href="#"><span class="om-tab__pill"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" style="stroke-width: 3"><path d="M5 12h.01M12 12h.01M19 12h.01"></path></svg></span>Más</a></div></nav>
+      </div>
+    </x-dc>
+    <script
+      type="text/x-dc"
+      data-dc-script
+      data-props='{"tema":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":844}}'
+    >
+      class Component extends DCLogic {
+        renderVals() {
+          var tema = this.props.tema ?? 'light';
+          return { tema: tema, sfx: tema === 'dark' ? '-oscuro' : '' };
+        }
+      }
+    </script>
+  </body>
+</html>

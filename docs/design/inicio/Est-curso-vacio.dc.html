@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Inicio · Nada en curso y clima desactualizado</title>
+<script src="../_shared/support.js"></script>
+<link rel="stylesheet" href="../_shared/omni-theme.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{color:inherit}
+a.om-btn--filled.om-link,a.om-btn--filled.om-link:hover{color:var(--on-primary-fill)}a.om-btn--light.om-link,a.om-btn--light.om-link:hover{color:var(--on-primary-surface)}a.om-btn--outline.om-link,a.om-btn--outline.om-link:hover,a.om-btn--subtle.om-link,a.om-btn--subtle.om-link:hover{color:var(--primary)}a.om-btn--destructive.om-btn--filled.om-link,a.om-btn--destructive.om-btn--filled.om-link:hover{color:var(--on-destructive-fill)}a.om-btn--destructive.om-btn--outline.om-link,a.om-btn--destructive.om-btn--outline.om-link:hover{color:var(--destructive)}a.om-btn--success.om-btn--filled.om-link,a.om-btn--success.om-btn--filled.om-link:hover{color:var(--on-success-fill)}a.om-fab.om-link,a.om-fab.om-link:hover{color:var(--on-primary-fill)}a.om-iconbtn--light.om-link,a.om-iconbtn--light.om-link:hover{color:var(--on-primary-surface)}
+
+@keyframes omProg0{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes omProg1{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes omProg2{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.om-hl-bar{height:4px;background:rgba(0,0,0,0.08)}
+.om-hl-bar>span{display:block;height:4px;width:100%;background:var(--brand-7);transform:scaleX(0);transform-origin:left;animation-duration:5s;animation-timing-function:linear;animation-fill-mode:forwards}
+.om-hl-next{flex:1;min-width:0;min-height:44px;display:flex;gap:12px;align-items:flex-start;padding:0;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;border-radius:var(--radius-md)}
+.om-hl-next:focus-visible,.om-hl-src:focus-visible{outline:2px solid var(--brand-9);outline-offset:2px}
+.om-hl-src{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin:-4px -8px -4px 0;border-radius:var(--radius-full);flex:none}
+.om-greet{display:flex;flex-direction:column;gap:4px;margin:0;font-weight:inherit}
+.hm-w{display:flex;flex-direction:column;gap:12px}
+.hm-w__row{display:flex;align-items:center;gap:12px}
+.hm-w__chip{width:44px;height:44px;border-radius:var(--radius-full);display:flex;align-items:center;justify-content:center;flex:none;background:var(--primary-surface);color:var(--primary)}
+.hm-w__chip--web{background:var(--surface)}
+.hm-w__chip--error{background:var(--destructive-surface);color:var(--destructive)}
+.hm-w__col{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.hm-w__small{font-size:12px;line-height:16px;font-weight:500;color:var(--text-muted)}
+.hm-w__strong{font-size:14px;line-height:20px;font-weight:600}
+.hm-w__temp{font-family:var(--font-display);font-size:28px;line-height:32px;font-weight:700;color:var(--primary)}
+.hm-w__attr{margin:0;font-size:12px;line-height:16px;color:var(--text-muted)}
+.hm-w__attr a{text-decoration:underline}
+.hm-web{box-sizing:border-box;padding:16px;border-radius:var(--radius-lg);border:1px solid var(--border-subtle);background:var(--primary-surface);display:flex;flex-direction:column;justify-content:center}
+@media (prefers-reduced-motion: reduce){.om-hl-bar{display:none}}
+</style>
+</helmet>
+<div data-theme="{{tema}}" style="width: 390px; height: 844px; background: var(--canvas)">
+  <dc-import name="Main" tema="{{tema}}" clima="desactualizado" curso="vacio" hint-size="390px,844px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { tema: this.props.tema ?? 'light' };
+  }
+}
+</script>
+</body>
+</html>

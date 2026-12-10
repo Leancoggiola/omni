@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Web · Panel de la campana</title>
+<script src="../_shared/support.js"></script>
+<link rel="stylesheet" href="../_shared/omni-theme.css">
+<link rel="stylesheet" href="./notificaciones.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{color:inherit}
+</style>
+</helmet>
+<div class="om-page" data-theme="{{tema}}" style="position: relative; display: flex; flex-wrap: wrap; gap: 24px; padding: 16px">
+  <aside class="om-navbar" aria-label="Módulos" style="flex: 1 1 240px; max-width: 288px; width: auto; align-self: flex-start">
+    <div class="nt-wbrand">
+      <img src="../_shared/logo.png" alt="" width="40" height="40">
+      <span class="om-display om-display-md">Omni</span>
+      <button type="button" class="om-iconbtn om-iconbtn--light nt-bell" aria-label="Notificaciones, {{unread}} sin leer" aria-expanded="{{openAttr}}" aria-controls="np-panel" onClick="{{togglePanel}}"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"></path><path d="M10 20a2 2 0 0 0 4 0"></path></svg><sc-if value="{{hasUnread}}" hint-placeholder-val="{{ true }}"><span class="nt-count" aria-hidden="true">{{unread}}</span></sc-if></button>
+    </div>
+    <sc-for list="{{nav}}" as="n" hint-placeholder-count="8">
+      <a class="{{n.cls}}" href="#" aria-current="{{n.current}}"><span class="om-navitem__icon"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="{{n.d}}"></path></svg></span><span style="flex: 1">{{n.label}}</span><sc-if value="{{n.soon}}" hint-placeholder-val="{{ false }}"><span class="om-badge om-badge--dimmed">Pronto</span></sc-if></a>
+    </sc-for>
+  </aside>
+
+  <main class="nt-wmain">
+    <section class="om-card" aria-labelledby="wi-t" style="max-width: 960px">
+      <div class="om-col" style="gap: 4px">
+        <span class="om-header__sub">Buenas tardes,</span>
+        <h1 class="om-display om-display-xl" id="wi-t"><em>Ana</em></h1>
+      </div>
+      <div class="om-highlight">
+        <div class="om-highlight__bar"><span></span></div>
+        <div class="om-highlight__body" style="padding: 16px">
+          <span class="om-highlight__chip" aria-hidden="true"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM4 10h16M9 2v4M15 2v4"></path></svg></span>
+          <div class="om-col" style="gap: 4px; min-width: 0">
+            <span style="font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase">Efemérides de hoy</span>
+            <p style="margin: 0; font-size: 18px; line-height: 28px; font-weight: 600">En 1973 se inauguró la Ópera de Sídney.</p>
+            <a href="#" style="font-size: 14px; line-height: 20px; font-weight: 600; text-decoration: underline">Leer en Wikipedia</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <sc-if value="{{open}}" hint-placeholder-val="{{ true }}">
+    <section class="nt-pop" id="np-panel" role="dialog" aria-labelledby="np-t">
+      <div class="nt-actions">
+        <h2 class="om-display om-display-md" id="np-t" style="margin: 0">Notificaciones</h2>
+        <button type="button" class="om-btn om-btn--sm om-btn--subtle" disabled="{{noUnread}}" onClick="{{markAll}}">Marcar todo como leído</button>
+      </div>
+      <div class="nt-list">
+        <sc-for list="{{items}}" as="it" hint-placeholder-count="4">
+          <button type="button" class="{{it.cls}}" onClick="{{it.toggle}}">
+            <span class="{{it.ic}}" aria-hidden="true"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="{{it.d}}"></path></svg></span>
+            <span class="nt-body">
+              <span class="nt-title">{{it.title}}</span>
+              <span class="nt-meta">{{it.meta}}</span>
+            </span>
+            <span class="{{it.dot}}" aria-hidden="true"></span>
+            <span class="om-sr">{{it.sr}}</span>
+          </button>
+        </sc-for>
+      </div>
+      <a class="om-btn om-btn--light om-btn--full om-link" href="Web-bandeja{{sfx}}.dc.html">Ver todas</a>
+    </section>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":980}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { open: true, read: { lunes: true } };
+  }
+  renderVals() {
+    var self = this;
+    var tema = this.props.tema ?? 'light';
+    var ICON = {
+      efe: 'M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM4 10h16M9 2v4M15 2v4',
+      gasto: 'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6',
+      juntada: 'M9 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 19c.6-3 3-4.5 6-4.5s5.4 1.5 6 4.5M15 15c2.6-.4 5 .8 5.6 3.5'
+    };
+    var data = [
+      { id: 'expensas', kind: 'vencido', icon: 'gasto', title: 'Expensas venció ayer', meta: 'Hoy · 8:00' },
+      { id: 'internet', kind: 'gasto', icon: 'gasto', title: 'Internet vence hoy', meta: 'Hoy · 8:00' },
+      { id: 'efe20', kind: 'efe', icon: 'efe', title: 'Efeméride de hoy', meta: 'Hoy · 8:00' },
+      { id: 'lunes', kind: 'juntada', icon: 'juntada', title: 'Asado del sábado sigue sin saldar', meta: 'Lunes · 8:00' }
+    ];
+    var navDefs = [
+      ['Inicio', 'M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z', false],
+      ['Películas', 'M3 5h18v14H3zM10 9l5 3-5 3z', false],
+      ['Gimnasio', 'M4 9v6M8 7v10M16 7v10M20 9v6M8 12h8', true],
+      ['Gastos', 'M4 6h16v12H4zM4 10h16M8 15h3', true],
+      ['PC Control', 'M3 5h18v11H3zM8 20h8M12 16v4', true],
+      ['Alacena', 'M4 7h16v13H4zM8 7V4h8v3', true],
+      ['Dividir gastos', 'M9 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 19c.6-3 3-4.5 6-4.5s5.4 1.5 6 4.5M15 15c2.6-.4 5 .8 5.6 3.5', false],
+      ['Perfil', 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1-4 4-6 8-6s7 2 8 6', false]
+    ];
+    var nav = navDefs.map(function (n) {
+      var on = n[0] === 'Inicio';
+      return { label: n[0], d: n[1], soon: n[2], current: on ? 'page' : 'false', cls: 'om-navitem' + (n[2] ? ' om-navitem--soon' : '') };
+    });
+    var read = this.state.read;
+    var unread = data.filter(function (d) { return !read[d.id]; }).length;
+    var items = data.map(function (d) {
+      var isRead = !!read[d.id];
+      return {
+        title: d.title, meta: d.meta, d: ICON[d.icon],
+        ic: 'nt-ic nt-ic--' + d.kind,
+        cls: 'nt-item' + (isRead ? '' : ' nt-item--unread'),
+        dot: isRead ? 'nt-dot nt-dot--off' : 'nt-dot',
+        sr: isRead ? 'Leída' : 'Sin leer',
+        toggle: function () {
+          var next = Object.assign({}, self.state.read);
+          next[d.id] = !next[d.id];
+          self.setState({ read: next });
+        }
+      };
+    });
+    return {
+      tema: tema,
+      sfx: tema === 'dark' ? '-oscuro' : '',
+      nav: nav,
+      unread: unread,
+      hasUnread: unread > 0,
+      noUnread: unread === 0,
+      open: this.state.open,
+      openAttr: this.state.open ? 'true' : 'false',
+      togglePanel: function () { self.setState({ open: !self.state.open }); },
+      markAll: function () {
+        var all = {};
+        data.forEach(function (d) { all[d.id] = true; });
+        self.setState({ read: all });
+      },
+      items: items
+    };
+  }
+}
+</script>
+</body>
+</html>

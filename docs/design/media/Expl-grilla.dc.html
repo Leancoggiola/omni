@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Lista en grilla</title>
+<script src="../_shared/support.js"></script>
+<link rel="stylesheet" href="../_shared/omni-theme.css">
+<link rel="stylesheet" href="./media.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{color:inherit}
+</style>
+</helmet>
+<div class="om-screen" data-theme="{{tema}}">
+  <div class="md-stack">
+    <header class="om-header" style="align-items: center">
+      <span class="om-iconbtn om-iconbtn--light" aria-hidden="true" style="cursor: default"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M4 10h16v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"></path><path d="m4 10-.6-3.4a1 1 0 0 1 .8-1.2l13.8-2.4a1 1 0 0 1 1.2.8L19.8 7"></path><path d="m8 5.2 2.4 3.3M13 4.3l2.4 3.3"></path></svg></span>
+      <div class="om-header__titles">
+        <h1 class="om-display om-display-md">Películas y <em>series</em></h1>
+        <span class="om-header__sub">Tu lista de seguimiento</span>
+      </div>
+      <div class="om-segmented md-viewseg" role="group" aria-label="Vista">
+        <a class="om-link" href="Main{{sfx}}.dc.html" aria-label="Lista" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 36px; border-radius: var(--radius-full); color: var(--text-muted)"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></a>
+        <button type="button" aria-pressed="true" aria-label="Grilla"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><rect x="4" y="4" width="7" height="7" rx="1"></rect><rect x="13" y="4" width="7" height="7" rx="1"></rect><rect x="4" y="13" width="7" height="7" rx="1"></rect><rect x="13" y="13" width="7" height="7" rx="1"></rect></svg></button>
+      </div>
+    </header>
+
+    <div class="om-card md-toolbar">
+      <div class="om-input-wrap" style="flex: 1; min-width: 0">
+        <svg class="om-icon om-input-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"></circle><path d="m20 20-4.2-4.2"></path></svg>
+        <label class="om-sr" for="g-buscar">Buscar en tu lista</label>
+        <input class="om-input om-input--icon" id="g-buscar" type="search" placeholder="Buscar...">
+      </div>
+      <div class="md-wselect" style="flex: none; width: 132px">
+        <label class="om-sr" for="g-tipo">Tipo</label>
+        <select class="om-input" id="g-tipo">
+          <option value="all">Todos</option>
+          <option value="movie">Película</option>
+          <option value="tv">Serie</option>
+        </select>
+        <svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path d="m6 9 6 6 6-6"></path></svg>
+      </div>
+    </div>
+
+    <div class="om-segmented md-segment-radio" role="radiogroup" aria-label="Estado">
+      <sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
+        <button type="button" role="radio" aria-checked="{{t.checked}}" onClick="{{t.pick}}">{{t.label}}</button>
+      </sc-for>
+    </div>
+
+    <div class="md-gridm">
+      <sc-for list="{{items}}" as="it" hint-placeholder-count="4">
+        <article class="om-card md-mcard" aria-label="{{it.title}}">
+          <div class="{{it.poster}}">
+            <span class="om-badge om-badge--filled om-badge--accent">{{it.type}}</span>
+            <a class="om-iconbtn om-iconbtn--glass md-trash om-link" href="Borrar{{sfx}}.dc.html" aria-label="Eliminar {{it.title}}"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg></a>
+          </div>
+          <span class="md-title">{{it.title}}</span>
+          <div class="md-mcard__foot">
+            <a class="om-link" href="Estado{{sfx}}.dc.html" aria-label="{{it.statusAria}}" style="display: inline-flex; align-items: center; min-height: 44px"><span class="{{it.pill}}">{{it.status}}<svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></span></a>
+          </div>
+        </article>
+      </sc-for>
+    </div>
+  </div>
+
+  <div class="om-fabdock">
+    <a class="om-fab om-fab--icon om-link" href="Agregar{{sfx}}.dc.html" aria-label="Agregar película o serie"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" style="stroke-width: 2.4"><path d="M12 5v14M5 12h14"></path></svg></a>
+  </div>
+
+  <div class="om-tabdock">
+    <nav class="om-tabbar" aria-label="Principal">
+      <a class="om-tab" href="#"><span class="om-tab__pill"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"></path></svg></span>Inicio</a>
+      <a class="om-tab" href="Main{{sfx}}.dc.html" aria-current="page"><span class="om-tab__pill"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m10 9 5 3-5 3z"></path></svg></span>Media</a>
+      <a class="om-tab" href="#"><span class="om-tab__pill"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16v13H4zM8 7V4h8v3"></path></svg></span>Alacena</a>
+      <a class="om-tab" href="#"><span class="om-tab__pill"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.2"></circle><circle cx="12" cy="12" r="1.2"></circle><circle cx="19" cy="12" r="1.2"></circle></svg></span>Más</a>
+    </nav>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { st: 'all' };
+  }
+  renderVals() {
+    var self = this;
+    var tema = this.props.tema ?? 'light';
+    var TYPE = { movie: 'Película', tv: 'Serie' };
+    var STATUS = { to_watch: 'Pendiente', watching: 'Viendo', watched: 'Vista' };
+    var PILL = { to_watch: 'om-pill om-pill--to-watch md-pill-link', watching: 'om-pill om-pill--watching md-pill-link', watched: 'om-pill om-pill--watched md-pill-link' };
+    var data = [
+      { title: 'The Bear', type: 'tv', status: 'watching', p: 'md-p-sage' },
+      { title: 'Dune: Parte dos', type: 'movie', status: 'watched', p: 'md-p-ember' },
+      { title: 'Relatos salvajes', type: 'movie', status: 'to_watch', p: 'md-p-terra' },
+      { title: 'Severance', type: 'tv', status: 'watching', p: 'md-p-dusk' },
+      { title: 'El Eternauta', type: 'tv', status: 'to_watch', p: 'md-p-none' },
+      { title: 'Succession', type: 'tv', status: 'watched', p: 'md-p-deep' },
+      { title: 'Oppenheimer', type: 'movie', status: 'to_watch', p: 'md-p-brand' }
+    ].sort(function (a, b) { return a.title.localeCompare(b.title, 'es', { numeric: true, sensitivity: 'base' }); });
+    var st = this.state.st;
+    var items = data.filter(function (d) { return st === 'all' || d.status === st; }).map(function (d) {
+      return {
+        title: d.title,
+        type: TYPE[d.type],
+        status: STATUS[d.status],
+        statusAria: 'Estado de ' + d.title + ': ' + STATUS[d.status] + '. Cambiar estado',
+        pill: PILL[d.status],
+        poster: 'md-mposter ' + d.p
+      };
+    });
+    var tabs = [['all', 'Todos'], ['to_watch', 'Pendiente'], ['watching', 'Viendo'], ['watched', 'Vista']].map(function (t) {
+      return { label: t[1], checked: st === t[0] ? 'true' : 'false', pick: function () { self.setState({ st: t[0] }); } };
+    });
+    return { tema: tema, sfx: tema === 'dark' ? '-oscuro' : '', items: items, tabs: tabs };
+  }
+}
+</script>
+</body>
+</html>

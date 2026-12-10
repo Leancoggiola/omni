@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Comidas · Web · comimos otra cosa</title>
+    <script src="../_shared/support.js"></script>
+    <link rel="stylesheet" href="../_shared/omni-theme.css" />
+    <link rel="stylesheet" href="./comidas.css" />
+  </head>
+  <body>
+    <x-dc>
+      <helmet>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap" />
+        <style>
+          body {
+            margin: 0;
+          }
+          a {
+            color: inherit;
+          }
+          a:hover {
+            color: inherit;
+          }
+          a.om-btn--filled.om-link,
+          a.om-btn--filled.om-link:hover {
+            color: var(--on-primary-fill);
+          }
+          a.om-btn--light.om-link,
+          a.om-btn--light.om-link:hover {
+            color: var(--on-primary-surface);
+          }
+          a.om-btn--outline.om-link,
+          a.om-btn--outline.om-link:hover,
+          a.om-btn--subtle.om-link,
+          a.om-btn--subtle.om-link:hover {
+            color: var(--primary);
+          }
+          a.om-btn--destructive.om-btn--filled.om-link,
+          a.om-btn--destructive.om-btn--filled.om-link:hover {
+            color: var(--on-destructive-fill);
+          }
+          a.om-btn--destructive.om-btn--outline.om-link,
+          a.om-btn--destructive.om-btn--outline.om-link:hover {
+            color: var(--destructive);
+          }
+          a.om-fab.om-link,
+          a.om-fab.om-link:hover {
+            color: var(--on-primary-fill);
+          }
+          a.om-iconbtn--light.om-link,
+          a.om-iconbtn--light.om-link:hover {
+            color: var(--on-primary-surface);
+          }
+          a.om-iconbtn--filled.om-link,
+          a.om-iconbtn--filled.om-link:hover {
+            color: var(--on-primary-fill);
+          }
+          a.om-tab.om-link {
+            color: var(--text-muted);
+          }
+          a.om-tab[aria-current="page"].om-link {
+            color: var(--on-primary-surface);
+          }
+          a.co-action--danger,
+          a.co-action--danger:hover {
+            color: var(--destructive);
+          }
+          a.om-navitem--soon.om-link {
+            color: var(--text-muted);
+          }
+          a.om-navitem[aria-current="page"].om-link {
+            color: var(--on-primary-surface);
+          }
+        </style>
+      </helmet>
+      <div class="om-page" data-theme="{{tema}}" style="position: relative; display: flex; flex-wrap: wrap; gap: 24px; padding: 16px; min-height: 980px; box-sizing: border-box">
+<aside class="om-navbar" aria-label="Módulos" style="flex: 1 1 240px; max-width: 304px; width: auto; align-self: flex-start">
+<div style="display: flex; align-items: center; gap: 12px; padding: 0 8px 16px; border-bottom: 1px solid var(--hairline); margin-bottom: 8px"><img src="../_shared/logo.png" alt="" width="44" height="44" style="border-radius: 50%" /><div style="display: flex; flex-direction: column"><span class="om-display om-display-md">Omni</span><span class="om-caption">Hub personal</span></div></div>
+<nav aria-label="Principal" style="display: flex; flex-direction: column; gap: 4px"><a class="om-navitem om-link" href="#"><span class="om-navitem__icon"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"></path></svg></span><span style="flex: 1">Inicio</span></a><a class="om-navitem om-link" href="#"><span class="om-navitem__icon"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM10 9l5 3-5 3z"></path></svg></span><span style="flex: 1">Películas</span></a><a class="om-navitem om-link" href="#"><span class="om-navitem__icon"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9v6M8 7v10M16 7v10M20 9v6M8 12h8"></path></svg></span><span style="flex: 1">Gimnasio</span></a><a class="om-navitem om-link om-navitem--soon" href="#" aria-disabled="true"><span class="om-navitem__icon"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16v12H4zM4 10h16M8 15h3"></path></svg></span><span style="flex: 1">Gastos</span><span class="om-badge om-badge--dimmed">Pronto</span></a><a class="om-navitem om-link om-navitem--soon" href="#" aria-disabled="true"><span class="om-navitem__icon"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18v11H3zM8 20h8M12 16v4"></path></svg></span><span style="flex: 1">PC Control</span><span class="om-badge om-badge--dimmed">Pronto</span></a><a class="om-navitem om-link" href="#"><span class="om-navitem__icon"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16v13H4zM8 7V4h8v3"></path></svg></span><span style="flex: 1">Alacena</span></a><a class="om-navitem om-link" href="W-hoy{{sfx}}.dc.html" aria-current="page"><span class="om-navitem__icon"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3v7a2 2 0 0 0 4 0V3M8 10v11M17 21V3c-2.2 1-3.5 3.6-3.5 7.5 0 1.6.9 2.5 2.5 2.5h1"></path></svg></span><span style="flex: 1">Comidas</span></a><a class="om-navitem om-link" href="#"><span class="om-navitem__icon"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 19c.6-3 3-4.5 6-4.5s5.4 1.5 6 4.5M15 15c2.6-.4 5 .8 5.6 3.5"></path></svg></span><span style="flex: 1">Dividir gastos</span></a><a class="om-navitem om-link" href="#"><span class="om-navitem__icon"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1-4 4-6 8-6s7 2 8 6"></path></svg></span><span style="flex: 1">Perfil</span></a><span class="om-overline" style="padding: 12px 8px 4px">Admin</span><a class="om-navitem om-link" href="#"><span class="om-navitem__icon"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"></path></svg></span><span style="flex: 1">Administración</span></a></nav>
+<div style="margin-top: 12px; padding: 12px; border-radius: var(--radius-lg); background: var(--surface); border: 1px solid var(--hairline); display: flex; align-items: center; gap: 12px"><span class="om-avatar">AG</span><div style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-size: 14px; line-height: 20px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Ana Gómez</span><span class="om-caption" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">ana@ejemplo.com</span></div><button type="button" class="om-iconbtn" aria-label="Cambiar tema"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"></path></svg></button><button type="button" class="om-iconbtn" aria-label="Cerrar sesión"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"></path></svg></button></div>
+</aside>
+<main style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 24px; padding: 16px 8px 32px 0">
+<header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px"><div style="display: flex; align-items: center; gap: 16px; min-width: 0"><span class="om-iconbtn om-iconbtn--light" aria-hidden="true" style="width: 56px; height: 56px; border-radius: var(--radius-lg); cursor: default"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="26" height="26"><path d="M6 3v7a2 2 0 0 0 4 0V3M8 10v11M17 21V3c-2.2 1-3.5 3.6-3.5 7.5 0 1.6.9 2.5 2.5 2.5h1"></path></svg></span><div class="om-header__titles"><h1 class="om-display om-display-xl">¿Qué <em>comemos?</em></h1><span class="om-header__sub">Lunes 30/11 · lo que eligen se comparte con tu hogar</span></div></div></header><nav class="om-segmented co-tabsbar" aria-label="Secciones de Comidas"><a class="om-link" href="W-hoy{{sfx}}.dc.html" style="flex: 1; display: flex; align-items: center; justify-content: center; height: 40px; border-radius: var(--radius-full); font-size: 14px; font-weight: 700; text-decoration: none; background: var(--primary-surface); color: var(--on-primary-surface)" aria-current="page">Hoy</a><a class="om-link" href="W-catalogo{{sfx}}.dc.html" style="flex: 1; display: flex; align-items: center; justify-content: center; height: 40px; border-radius: var(--radius-full); font-size: 14px; font-weight: 600; text-decoration: none; color: var(--text-muted)">Catálogo</a><a class="om-link" href="W-historial{{sfx}}.dc.html" style="flex: 1; display: flex; align-items: center; justify-content: center; height: 40px; border-radius: var(--radius-full); font-size: 14px; font-weight: 600; text-decoration: none; color: var(--text-muted)">Historial</a></nav><div class="co-wgrid"><div class="co-wcol"><section class="om-card om-card--solid co-hero" aria-labelledby="hero-t"><div class="co-hero__top"><div style="min-width: 0"><span class="om-overline">Próxima comida</span><h2 class="co-dish co-dish--lg" id="hero-t">Cena de hoy</h2></div><span class="co-sobra__ic" aria-hidden="true" style="background: var(--primary-surface); color: var(--on-primary-surface)"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M6 3v7a2 2 0 0 0 4 0V3M8 10v11M17 21V3c-2.2 1-3.5 3.6-3.5 7.5 0 1.6.9 2.5 2.5 2.5h1"></path></svg></span></div><div class="om-segmented" role="radiogroup" aria-label="Turno" id="turno"><button type="button" role="radio" aria-checked="false">Almuerzo</button><button type="button" role="radio" aria-checked="true">Cena</button></div><p class="co-why">Omni elige un plato del catálogo que no hayan comido en los últimos 4 días.</p><a class="om-btn om-btn--filled om-btn--lg om-btn--full om-link" href="W-sugerencia{{sfx}}.dc.html"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" style="stroke-width: 2.4"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z"></path></svg>Sugerime</a></section><div class="co-quick"><a class="co-quickbtn om-link" href="W-elegir{{sfx}}.dc.html"><span class="co-action__ic" aria-hidden="true"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"></path></svg></span><span style="flex: 1; min-width: 0">Elegir yo</span></a><a class="co-quickbtn om-link" href="W-otra{{sfx}}.dc.html"><span class="co-action__ic" aria-hidden="true"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M4 11a8 6 0 0 1 16 0zM3 14h18M5 17h14v1a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"></path></svg></span><span style="flex: 1; min-width: 0">Comimos otra cosa</span></a><a class="co-quickbtn om-link" href="W-hoy{{sfx}}.dc.html"><span class="co-action__ic" aria-hidden="true"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M5 5l10 7-10 7zM19 5v14"></path></svg></span><span style="flex: 1; min-width: 0">Saltear la cena</span></a><a class="co-quickbtn om-link" href="W-historial{{sfx}}.dc.html"><span class="co-action__ic" aria-hidden="true"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v3h3M12 8v4l3 2"></path></svg></span><span style="flex: 1; min-width: 0">Historial</span></a></div></div><div class="co-wcol"><section class="om-card" style="padding: 8px 16px" aria-label="Hoy, lunes 30/11"><div class="co-dayhead" style="padding-top: 8px"><span class="om-overline">Hoy, lunes 30/11</span></div><div class="co-today"><a class="co-slot om-link" href="W-historial{{sfx}}.dc.html" aria-label="Opciones del almuerzo"><span class="co-slot__label">Almuerzo</span><span class="co-slot__body"><span class="co-slot__name">Fideos con tuco</span><span class="co-slot__meta">Registró Ana</span></span><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" style="color: var(--text-muted)"><path d="m9 6 6 6-6 6"></path></svg></a><div class="co-slot"><span class="co-slot__label">Cena</span><span class="co-slot__body"><span class="co-slot__name co-slot__name--empty">Sin registrar</span></span></div></div></section><section class="om-card" style="padding: 16px; gap: 8px"><span class="om-overline">Ayer, domingo 29/11</span><p class="co-why" style="color: var(--text)">Almuerzo: Asado en familia · Cena: Guiso de lentejas</p><a class="om-btn om-btn--subtle om-btn--sm om-link" href="W-historial{{sfx}}.dc.html">Ver historial</a></section></div></div>
+</main>
+<div style="position: absolute; inset: 0; background: var(--overlay); display: flex; align-items: flex-start; justify-content: center; padding: 96px 16px 16px"><section class="co-modal" role="dialog" aria-modal="true" aria-labelledby="wot"><div class="co-sheethead"><div style="min-width: 0"><h2 class="om-display om-display-md" id="wot">Comimos otra cosa</h2><span class="om-caption">Cena de hoy · no entra al catálogo</span></div></div><div class="om-field"><div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px"><label class="om-label" for="wot-n">¿Qué comieron? <span class="om-req" aria-hidden="true">*</span></label><span class="co-count">6/60</span></div><input class="om-input" id="wot-n" type="text" maxlength="60" value="Hambur" placeholder="" /></div><div class="co-suggest" role="listbox" aria-label="Anteriores"><button type="button" class="co-opt" role="option" aria-selected="true"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v3h3M12 8v4l3 2"></path></svg>Hamburguesas</button><button type="button" class="co-opt" role="option" aria-selected="false"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v3h3M12 8v4l3 2"></path></svg>Hamburguesas caseras</button></div><div class="co-sw"><div class="co-sw__text"><b id="wot-c-t">Fue cheat meal</b><span>Queda marcada en el historial.</span></div><button type="button" class="om-switch" role="switch" aria-checked="true" aria-labelledby="wot-c-t"></button></div><div class="co-modal__foot"><a class="om-btn om-btn--outline om-link" href="W-hoy{{sfx}}.dc.html">Cancelar</a><a class="om-btn om-btn--filled om-link" href="W-elegida{{sfx}}.dc.html">Registrar</a></div></section></div>
+      </div>
+    </x-dc>
+    <script
+      type="text/x-dc"
+      data-dc-script
+      data-props='{"tema":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":980}}'
+    >
+      class Component extends DCLogic {
+        renderVals() {
+          var tema = this.props.tema ?? 'light';
+          return { tema: tema, sfx: tema === 'dark' ? '-oscuro' : '' };
+        }
+      }
+    </script>
+  </body>
+</html>

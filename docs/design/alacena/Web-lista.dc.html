@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Web · Alacena · Lista de compras</title>
+    <script src="../_shared/support.js"></script>
+    <link rel="stylesheet" href="../_shared/omni-theme.css" />
+    <link rel="stylesheet" href="./alacena.css" />
+  </head>
+  <body>
+    <x-dc>
+      <helmet>
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap"
+        />
+        <style>
+          body {
+            margin: 0;
+          }
+          a {
+            color: inherit;
+          }
+          a:hover {
+            color: inherit;
+          }
+a.om-btn--filled.om-link,a.om-btn--filled.om-link:hover{color:var(--on-primary-fill)}a.om-btn--light.om-link,a.om-btn--light.om-link:hover{color:var(--on-primary-surface)}a.om-btn--outline.om-link,a.om-btn--outline.om-link:hover,a.om-btn--subtle.om-link,a.om-btn--subtle.om-link:hover{color:var(--primary)}a.om-btn--destructive.om-btn--filled.om-link,a.om-btn--destructive.om-btn--filled.om-link:hover{color:var(--on-destructive-fill)}a.om-btn--destructive.om-btn--outline.om-link,a.om-btn--destructive.om-btn--outline.om-link:hover{color:var(--destructive)}a.om-btn--success.om-btn--filled.om-link,a.om-btn--success.om-btn--filled.om-link:hover{color:var(--on-success-fill)}a.om-fab.om-link,a.om-fab.om-link:hover{color:var(--on-primary-fill)}a.om-iconbtn--light.om-link,a.om-iconbtn--light.om-link:hover{color:var(--on-primary-surface)}
+
+        </style>
+      </helmet>
+      <div
+        class="om-page"
+        data-theme="{{tema}}"
+        style="
+          position: relative;
+          display: flex;
+          flex-wrap: wrap;
+          gap: 24px;
+          padding: 16px;
+        "
+      >
+        <aside
+          class="om-navbar"
+          aria-label="Módulos"
+          style="
+            flex: 1 1 240px;
+            max-width: 304px;
+            width: auto;
+            align-self: flex-start;
+          "
+        >
+          <div
+            style="
+              display: flex;
+              align-items: center;
+              gap: 12px;
+              padding: 0 8px 16px;
+              border-bottom: 1px solid var(--hairline);
+              margin-bottom: 8px;
+            "
+          >
+            <img
+              src="../_shared/logo.png"
+              alt=""
+              width="44"
+              height="44"
+              style="border-radius: 50%"
+            />
+            <div style="display: flex; flex-direction: column">
+              <span class="om-display om-display-md">Omni</span>
+              <span class="om-caption">Hub personal</span>
+            </div>
+          </div>
+          <nav
+            aria-label="Principal"
+            style="display: flex; flex-direction: column; gap: 4px"
+          >
+            <sc-for list="{{nav}}" as="n" hint-placeholder-count="8">
+              <a
+                class="{{n.cls}}"
+                href="{{n.href}}"
+                aria-current="{{n.current}}"
+                aria-disabled="{{n.disabled}}"
+                ><span class="om-navitem__icon"
+                  ><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24">
+                    <path d="{{n.d}}"></path></svg></span
+                ><span style="flex: 1">{{n.label}}</span
+                ><sc-if value="{{n.soon}}" hint-placeholder-val="{{ false }}"
+                  ><span class="om-badge om-badge--dimmed">Pronto</span></sc-if
+                ></a
+              >
+            </sc-for>
+            <span class="om-overline" style="padding: 12px 8px 4px">Admin</span>
+            <a class="om-navitem" href="#"
+              ><span class="om-navitem__icon"
+                ><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="3"></circle>
+                  <path
+                    d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"
+                  ></path></svg></span
+              ><span style="flex: 1">Administración</span></a
+            >
+          </nav>
+          <div
+            style="
+              margin-top: 12px;
+              padding: 12px;
+              border-radius: var(--radius-lg);
+              background: var(--surface);
+              border: 1px solid var(--hairline);
+              display: flex;
+              align-items: center;
+              gap: 12px;
+            "
+          >
+            <span class="om-avatar">AG</span>
+            <div
+              style="
+                display: flex;
+                flex-direction: column;
+                flex: 1;
+                min-width: 0;
+              "
+            >
+              <span
+                style="
+                  font-size: 14px;
+                  line-height: 20px;
+                  font-weight: 600;
+                  white-space: nowrap;
+                  overflow: hidden;
+                  text-overflow: ellipsis;
+                "
+                >Ana Gómez</span
+              >
+              <span
+                class="om-caption"
+                style="
+                  white-space: nowrap;
+                  overflow: hidden;
+                  text-overflow: ellipsis;
+                "
+                >ana@ejemplo.com</span
+              >
+            </div>
+            <button type="button" class="om-iconbtn" aria-label="Cambiar tema">
+              <svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"></path>
+              </svg>
+            </button>
+            <button type="button" class="om-iconbtn" aria-label="Cerrar sesión">
+              <svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"></path>
+              </svg>
+            </button>
+          </div>
+        </aside>
+
+        <main
+          style="
+            flex: 999 1 640px;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            padding: 16px 8px 32px 0;
+          "
+        >
+          <header
+            style="
+              display: flex;
+              flex-wrap: wrap;
+              justify-content: space-between;
+              align-items: center;
+              gap: 16px;
+            "
+          >
+            <div
+              style="
+                display: flex;
+                align-items: center;
+                gap: 16px;
+                min-width: 0;
+              "
+            >
+              <span
+                class="om-iconbtn om-iconbtn--light"
+                aria-hidden="true"
+                style="
+                  width: 56px;
+                  height: 56px;
+                  border-radius: var(--radius-lg);
+                  cursor: default;
+                "
+                ><svg
+                  class="om-icon"
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  width="26"
+                  height="26"
+                >
+                  <path d="M4 7h16v13H4zM8 7V4h8v3"></path></svg
+              ></span>
+              <div class="om-header__titles">
+                <h1 class="om-display om-display-xl">Tu <em>alacena</em></h1>
+                <span class="om-header__sub"
+                  >Tu inventario y la lista de compras</span
+                >
+              </div>
+            </div>
+            <div
+              style="
+                display: flex;
+                gap: 12px;
+                flex-wrap: wrap;
+                align-items: center;
+              "
+            >
+              <sc-if value="{{vinculado}}" hint-placeholder-val="{{ false }}"
+                ><span class="al-live" role="status"
+                  >Se actualiza solo cada 20 s</span
+                ></sc-if
+              >
+              <div
+                class="om-segmented al-tabs"
+                role="tablist"
+                aria-label="Alacena"
+                style="min-width: 320px"
+              >
+                <a
+                  class="om-link al-link"
+                  href="Web-inventario{{sfx}}.dc.html"
+                  role="tab"
+                  aria-selected="false"
+                  style="
+                    flex: 1;
+                    height: 40px;
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 14px;
+                    font-weight: 600;
+                    color: var(--text-muted);
+                  "
+                  >Inventario</a
+                >
+                <button type="button" role="tab" aria-selected="true">
+                  Lista de compras<span class="al-count">{{pendingCount}}</span>
+                </button>
+              </div>
+            </div>
+          </header>
+
+          <sc-if value="{{showData}}" hint-placeholder-val="{{ true }}">
+            <div class="om-banner om-banner--brand" style="align-items: center">
+              <svg
+                class="om-icon"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                width="20"
+                height="20"
+              >
+                <path
+                  d="M12 3v4M12 17v4M5 12H3M21 12h-2M6.3 6.3 5 5M19 19l-1.3-1.3M6.3 17.7 5 19M19 5l-1.3 1.3"
+                ></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+              <p style="font-size: 14px; line-height: 20px; flex: 1">
+                <strong>3 productos con bajo stock</strong>Generá la lista y se
+                suman los que faltan.
+              </p>
+              <a
+                class="om-btn om-btn--light om-btn--sm om-link"
+                href="Web-generar{{sfx}}.dc.html"
+                >Generar desde bajo stock</a
+              >
+            </div>
+
+            <form class="om-card al-wtoolbar" aria-label="Agregar a la lista" style="align-items: flex-end">
+<div class="om-field" style="flex: 1 1 240px"><label class="om-label" for="wl-nombre">Producto</label><div class="om-input-wrap"><svg class="om-icon om-input-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"></circle><path d="m20 20-4.2-4.2"></path></svg><input class="om-input om-input--icon" id="wl-nombre" type="text" placeholder="Buscá en tu alacena o escribí un nombre"></div></div>
+<div class="om-field" style="width: 112px"><label class="om-label" for="wl-cant">Cantidad</label><input class="om-input" id="wl-cant" type="number" min="1" step="1" value="1"></div>
+<div class="om-field" style="width: 224px"><span class="om-label" id="wl-unidad-l">Unidad</span><div class="om-segmented al-seg" role="radiogroup" aria-labelledby="wl-unidad-l"><button type="button" role="radio" aria-checked="false">Unidades</button><button type="button" role="radio" aria-checked="true">Paquetes</button></div></div>
+<button type="button" class="om-btn om-btn--filled" style="height: 44px">Agregar</button>
+</form>
+          </sc-if>
+
+          <sc-if value="{{showCols}}" hint-placeholder-val="{{ true }}">
+            <div class="al-cols">
+              <section class="om-card om-card--solid" aria-labelledby="wl-pend">
+                <h2 class="om-card__title" id="wl-pend">Por comprar</h2>
+                <sc-if
+                  value="{{showPending}}"
+                  hint-placeholder-val="{{ true }}"
+                >
+                  <div>
+                    <sc-for
+                      list="{{pending}}"
+                      as="it"
+                      hint-placeholder-count="2"
+                    >
+                      <div class="al-wrow">
+                        <a
+                          class="al-check om-link"
+                          role="checkbox"
+                          aria-checked="false"
+                          aria-label="Marcar {{it.name}} como comprado"
+                          href="Web-lista{{sfx}}.dc.html"
+                          style="margin: -8px"
+                          ><span class="al-check__box"></span
+                        ></a>
+                        <span class="al-body">
+                          <span class="al-name">{{it.name}}</span>
+                          <span class="al-meta">Comprar {{it.qty}}</span>
+                          <span class="al-flags" style="align-items: center">
+                            <span class="{{it.srcCls}}">{{it.src}}</span>
+                            <sc-if
+                              value="{{it.hasStock}}"
+                              hint-placeholder-val="{{ false }}"
+                              ><span class="om-caption"
+                                >En alacena: {{it.stock}}</span
+                              ></sc-if
+                            >
+                            <sc-if
+                              value="{{it.hasAuthor}}"
+                              hint-placeholder-val="{{ false }}"
+                              ><span
+                                class="om-caption"
+                                style="
+                                  display: inline-flex;
+                                  align-items: center;
+                                  gap: 4px;
+                                "
+                                ><span class="{{it.avCls}}" aria-hidden="true"
+                                  >{{it.ini}}</span
+                                >{{it.author}}</span
+                              ></sc-if
+                            >
+                          </span>
+                        </span>
+                        <button
+                          type="button"
+                          class="om-iconbtn"
+                          aria-label="Quitar {{it.name}} de la lista"
+                          style="color: var(--destructive)"
+                        >
+                          <svg
+                            class="om-icon"
+                            aria-hidden="true"
+                            viewBox="0 0 24 24"
+                          >
+                            <path
+                              d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"
+                            ></path>
+                          </svg>
+                        </button>
+                      </div>
+                    </sc-for>
+                  </div>
+                </sc-if>
+                <sc-if value="{{showEmpty}}" hint-placeholder-val="{{ false }}">
+                  <div class="om-state" role="status">
+                    <span class="om-state__icon"
+                      ><svg
+                        class="om-icon"
+                        aria-hidden="true"
+                        viewBox="0 0 24 24"
+                        width="28"
+                        height="28"
+                      >
+                        <path
+                          d="M5 7h14l-1.5 12h-11zM9 7a3 3 0 0 1 6 0"
+                        ></path></svg
+                    ></span>
+                    <h3 class="om-state__title">Tu lista está vacía</h3>
+                    <p class="om-state__text">
+                      Agregá lo que necesitás o generá la lista con los
+                      productos que se están acabando.
+                    </p>
+                  </div>
+                </sc-if>
+              </section>
+
+              <section class="om-card om-card--solid" aria-labelledby="wl-comp">
+                <div
+                  style="
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    gap: 12px;
+                  "
+                >
+                  <h2 class="om-card__title" id="wl-comp">Comprados</h2>
+                  <sc-if value="{{showDone}}" hint-placeholder-val="{{ true }}"
+                    ><button
+                      type="button"
+                      class="om-btn om-btn--subtle om-btn--sm"
+                    >
+                      Limpiar comprados
+                    </button></sc-if
+                  >
+                </div>
+                <sc-if value="{{showDone}}" hint-placeholder-val="{{ true }}">
+                  <div>
+                    <sc-for list="{{done}}" as="it" hint-placeholder-count="1">
+                      <div class="al-wrow al-done">
+                        <span
+                          class="al-check"
+                          role="checkbox"
+                          aria-checked="true"
+                          aria-label="{{it.name}} comprado"
+                          style="margin: -8px"
+                          ><span class="al-check__box"
+                            ><svg
+                              class="om-icon"
+                              aria-hidden="true"
+                              viewBox="0 0 24 24"
+                              width="14"
+                              height="14"
+                              style="stroke-width: 3"
+                            >
+                              <path d="M5 12.5 10 17l9-10"></path></svg></span
+                        ></span>
+                        <span class="al-body"
+                          ><span class="al-name">{{it.name}}</span
+                          ><span class="al-meta">{{it.qty}}</span></span
+                        >
+                        <sc-if
+                          value="{{it.hasAuthor}}"
+                          hint-placeholder-val="{{ false }}"
+                          ><span
+                            class="om-caption"
+                            style="
+                              display: inline-flex;
+                              align-items: center;
+                              gap: 4px;
+                            "
+                            ><span class="{{it.avCls}}" aria-hidden="true"
+                              >{{it.ini}}</span
+                            >{{it.author}}</span
+                          ></sc-if
+                        >
+                      </div>
+                    </sc-for>
+                  </div>
+                </sc-if>
+                <sc-if value="{{noDone}}" hint-placeholder-val="{{ false }}"
+                  ><p class="al-meta" style="margin: 0">
+                    Lo que tildes como comprado aparece acá y se suma a tu
+                    alacena.
+                  </p></sc-if
+                >
+              </section>
+            </div>
+          </sc-if>
+        </main>
+
+        <sc-if value="{{modalGenerar}}" hint-placeholder-val="{{ false }}">
+          <div
+            style="
+              position: absolute;
+              inset: 0;
+              background: var(--overlay);
+              display: flex;
+              align-items: flex-start;
+              justify-content: center;
+              padding: 96px 16px 16px;
+            "
+          >
+            <section
+              class="al-modal"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="wg-title"
+              aria-describedby="wg-desc"
+            >
+              <h2 class="om-display om-display-md" id="wg-title">
+                Generar desde bajo stock
+              </h2>
+              <p
+                id="wg-desc"
+                style="
+                  margin: 0;
+                  font-size: 14px;
+                  line-height: 20px;
+                  color: var(--text-muted);
+                "
+              >
+                Se suman los productos que están en su mínimo o por debajo. Si
+                ya estaban en la lista, se actualiza la cantidad.
+              </p>
+              <div>
+                <sc-for list="{{gen}}" as="it" hint-placeholder-count="3">
+                  <div class="al-preview">
+                    <span class="al-tile al-tile--low" aria-hidden="true"
+                      ><svg
+                        class="om-icon"
+                        aria-hidden="true"
+                        viewBox="0 0 24 24"
+                        width="22"
+                        height="22"
+                      >
+                        <path d="{{it.icon}}"></path></svg
+                    ></span>
+                    <span class="al-body"
+                      ><span class="al-name">{{it.name}}</span
+                      ><span class="al-diff"
+                        >En alacena: {{it.stock}} · mínimo {{it.min}}</span
+                      ></span
+                    >
+                    <span
+                      style="
+                        display: flex;
+                        flex-direction: column;
+                        align-items: flex-end;
+                        gap: 4px;
+                      "
+                      ><span class="{{it.badge}}">{{it.tag}}</span
+                      ><span style="font-size: 14px; font-weight: 600"
+                        >Comprar {{it.buy}}</span
+                      ></span
+                    >
+                  </div>
+                </sc-for>
+              </div>
+              <div class="al-modal__foot">
+                <a
+                  class="om-btn om-btn--outline om-link"
+                  href="Web-lista{{sfx}}.dc.html"
+                  >Cancelar</a
+                >
+                <a
+                  class="om-btn om-btn--filled om-link"
+                  href="Web-lista{{sfx}}.dc.html"
+                  >Generar lista</a
+                >
+              </div>
+            </section>
+          </div>
+        </sc-if>
+        <sc-if value="{{modalComprado}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; inset: 0; background: var(--overlay); display: flex; align-items: flex-start; justify-content: center; padding: 64px 16px 16px"><section class="al-modal" role="dialog" aria-modal="true" aria-labelledby="wc-title" style="max-width: 480px"><div><h2 class="om-display om-display-md" id="wc-title">Marcar como comprado</h2><span class="om-caption" style="font-size: 14px; line-height: 20px">Café molido</span></div>
+<div class="om-field"><label class="om-label" for="wc-cant">Cantidad comprada <span class="om-req" aria-hidden="true">*</span></label><input class="om-input" id="wc-cant" type="number" min="1" step="1" value="1" required aria-required="true"></div>
+<div class="om-field"><label class="om-label" for="wc-cat">Categoría <span class="om-req" aria-hidden="true">*</span></label><div class="al-select"><select class="om-input" id="wc-cat"><option value="" selected>Elegí una categoría</option><option value="DAIRY">Lácteos</option><option value="MEAT">Carnes</option><option value="FRUIT">Frutas</option><option value="VEGETABLE">Verduras</option><option value="GRAINS">Granos</option><option value="BEVERAGES">Bebidas</option><option value="SNACKS">Snacks</option><option value="CONDIMENTS">Condimentos</option><option value="FROZEN">Congelados</option><option value="CLEANING">Limpieza</option></select><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path d="m6 9 6 6 6-6"></path></svg></div><p class="al-note">Es un producto nuevo: elegí dónde guardarlo en tu alacena.</p></div>
+<div class="al-modal__foot"><a class="om-btn om-btn--outline om-link" href="Web-lista{{sfx}}.dc.html">Cancelar</a><button type="button" class="om-btn om-btn--filled om-btn--success" disabled>Marcar como comprado</button></div></section></div></sc-if>
+      </div>
+    </x-dc>
+    <script
+      type="text/x-dc"
+      data-dc-script
+      data-props='{"tema":{"editor":"enum","options":["light","dark"],"default":"light"},"estado":{"editor":"enum","options":["lista","vacia"],"default":"lista"},"modal":{"editor":"enum","options":["","generar","comprado"],"default":""},"vinculado":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":980}}'
+    >
+      class Component extends DCLogic {
+        renderVals() {
+          var tema = this.props.tema ?? 'light';
+          var sfx = tema === 'dark' ? '-oscuro' : '';
+          var estado = this.props.estado ?? 'lista';
+          var vinc = !!this.props.vinculado;
+          var navDefs = [
+            ['Inicio', 'M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z', false, '#'],
+            ['Películas', 'M3 5h18v14H3zM10 9l5 3-5 3z', false, '#'],
+            ['Gimnasio', 'M4 9v6M8 7v10M16 7v10M20 9v6M8 12h8', false, '#'],
+            ['Gastos', 'M4 6h16v12H4zM4 10h16M8 15h3', true, '#'],
+            ['PC Control', 'M3 5h18v11H3zM8 20h8M12 16v4', true, '#'],
+            ['Alacena', 'M4 7h16v13H4zM8 7V4h8v3', false, 'Web-inventario' + sfx + '.dc.html'],
+            ['Dividir gastos', 'M9 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 19c.6-3 3-4.5 6-4.5s5.4 1.5 6 4.5M15 15c2.6-.4 5 .8 5.6 3.5', false, '#'],
+            ['Perfil', 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1-4 4-6 8-6s7 2 8 6', false, '#']
+          ];
+          var nav = navDefs.map(function (n) {
+            var on = n[0] === 'Alacena';
+            return { label: n[0], d: n[1], soon: n[2], disabled: n[2] ? 'true' : 'false', current: on ? 'page' : 'false', href: n[3], cls: 'om-navitem' + (n[2] ? ' om-navitem--soon' : '') };
+          });
+          var who = {
+            self: { author: 'Vos', ini: 'AG', avCls: 'om-avatar om-avatar--xs' },
+            other: { author: 'Martín', ini: 'MA', avCls: 'om-avatar om-avatar--xs al-av-sage' }
+          };
+          var mk = function (name, qty, auto, stock, w) {
+            var a = vinc ? who[w] : null;
+            return {
+              name: name, qty: qty, src: auto ? 'Auto' : 'Manual', srcCls: auto ? 'om-badge om-badge--dimmed' : 'om-badge om-badge--brand',
+              hasStock: stock !== null, stock: stock,
+              hasAuthor: !!a, author: a ? a.author : '', ini: a ? a.ini : '', avCls: a ? a.avCls : ''
+            };
+          };
+          var list = estado === 'lista';
+          var pending = list ? [mk('Café molido', '1 paquete', false, null, 'other'), mk('Leche entera', '1 paquete', true, '1 paquete', 'other')] : [];
+          var done = list ? [mk('Detergente', '1 unidad', false, null, 'self')] : [];
+          var gen = [
+            { name: 'Aceite de oliva', icon: 'M9 3h6v4l2 3v10a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V10l2-3zM9 7h6', stock: '1 unidad', min: 1, buy: '1 unidad', tag: 'Nuevo', badge: 'om-badge om-badge--brand' },
+            { name: 'Fideos', icon: 'M12 21V9M12 9c-3 0-4-2-4-4 3 0 4 2 4 4zM12 9c3 0 4-2 4-4-3 0-4 2-4 4zM12 14c-3 0-4-2-4-4M12 14c3 0 4-2 4-4', stock: '1 paquete', min: 2, buy: '1 paquete', tag: 'Nuevo', badge: 'om-badge om-badge--brand' },
+            { name: 'Leche entera', icon: 'M8 3h8l1 4v13a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V7zM7 7h10', stock: '1 paquete', min: 2, buy: '1 paquete', tag: 'Ya en la lista', badge: 'om-badge om-badge--dimmed' }
+          ];
+          return {
+            tema: tema, sfx: sfx, nav: nav, vinculado: vinc,
+            pending: pending, done: done, gen: gen, pendingCount: pending.length,
+            showData: list,
+            showCols: true,
+            showPending: pending.length > 0,
+            showEmpty: !list,
+            showDone: done.length > 0,
+            noDone: done.length === 0,
+            modalGenerar: (this.props.modal ?? '') === 'generar', modalComprado: (this.props.modal ?? '') === 'comprado'
+          };
+        }
+      }
+    </script>
+  </body>
+</html>

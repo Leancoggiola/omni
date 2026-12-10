@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Propuesta · personalizar widgets</title>
+<script src="../_shared/support.js"></script>
+<link rel="stylesheet" href="../_shared/omni-theme.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{color:inherit}
+a.om-btn--filled.om-link,a.om-btn--filled.om-link:hover{color:var(--on-primary-fill)}a.om-btn--light.om-link,a.om-btn--light.om-link:hover{color:var(--on-primary-surface)}a.om-btn--outline.om-link,a.om-btn--outline.om-link:hover,a.om-btn--subtle.om-link,a.om-btn--subtle.om-link:hover{color:var(--primary)}a.om-btn--destructive.om-btn--filled.om-link,a.om-btn--destructive.om-btn--filled.om-link:hover{color:var(--on-destructive-fill)}a.om-btn--destructive.om-btn--outline.om-link,a.om-btn--destructive.om-btn--outline.om-link:hover{color:var(--destructive)}a.om-btn--success.om-btn--filled.om-link,a.om-btn--success.om-btn--filled.om-link:hover{color:var(--on-success-fill)}a.om-fab.om-link,a.om-fab.om-link:hover{color:var(--on-primary-fill)}a.om-iconbtn--light.om-link,a.om-iconbtn--light.om-link:hover{color:var(--on-primary-surface)}
+
+@keyframes omProg0{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes omProg1{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes omProg2{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.om-hl-bar{height:4px;background:rgba(0,0,0,0.08)}
+.om-hl-bar>span{display:block;height:4px;width:100%;background:var(--brand-7);transform:scaleX(0);transform-origin:left;animation-duration:5s;animation-timing-function:linear;animation-fill-mode:forwards}
+.om-hl-bar[data-paused="true"]>span{animation-play-state:paused}
+.om-hl-next{flex:1;min-width:0;min-height:44px;display:flex;gap:12px;align-items:flex-start;padding:0;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;border-radius:var(--radius-md)}
+.om-hl-next:focus-visible,.om-hl-src:focus-visible,.om-wrow:focus-visible{outline:2px solid var(--brand-9);outline-offset:2px}
+.om-hl-src{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin:-4px -8px -4px 0;border-radius:var(--radius-full);flex:none}
+.om-greet{display:flex;flex-direction:column;gap:4px;margin:0;font-weight:inherit}
+.om-navbar.om-side{flex:1 1 240px;max-width:304px;width:auto;align-self:flex-start;display:flex;flex-direction:column;box-sizing:border-box}
+@media (min-width:900px){.om-navbar.om-side{position:sticky;top:0;height:100vh;border-radius:0 var(--radius-xl) var(--radius-xl) 0}}
+@media (max-width:899px){.om-page{padding:16px!important}}
+.om-highlight{display:flex;flex-direction:column}
+.om-highlight>.om-highlight__body{flex:1}
+.om-home-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.om-widget-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px;align-items:start}
+.om-wrow{width:100%;min-height:56px;border:0;padding:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
+@media (prefers-reduced-motion: reduce){.om-hl-bar{display:none}}
+</style>
+</helmet>
+<div class="om-page" data-theme="{{tema}}" style="display: flex; flex-wrap: wrap; gap: 24px; padding: 0 16px 0 0">
+  <aside class="om-navbar om-side" aria-label="Módulos">
+    <div style="flex: none; display: flex; align-items: center; gap: 12px; padding: 0 8px 16px; border-bottom: 1px solid var(--hairline); margin-bottom: 8px">
+      <img src="../_shared/logo.png" alt="" width="44" height="44" style="border-radius: 50%">
+      <div style="display: flex; flex-direction: column">
+        <span class="om-display om-display-md">Omni</span>
+        <span class="om-caption">Hub personal</span>
+      </div>
+    </div>
+    <nav aria-label="Principal" style="flex: 1 1 auto; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 4px">
+      <sc-for list="{{nav}}" as="n" hint-placeholder-count="8">
+        <a class="{{n.cls}}" href="{{n.href}}" aria-current="{{n.current}}" aria-disabled="{{n.disabled}}"><span class="om-navitem__icon"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="{{n.d}}"></path></svg></span><span style="flex: 1">{{n.label}}</span><sc-if value="{{n.soon}}" hint-placeholder-val="{{ false }}"><span class="om-badge om-badge--dimmed">Pronto</span></sc-if></a>
+      </sc-for>
+      <span class="om-overline" style="padding: 12px 8px 4px">Admin</span>
+      <a class="om-navitem" href="#"><span class="om-navitem__icon"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"></path></svg></span><span style="flex: 1">Administración</span></a>
+    </nav>
+    <div style="flex: none; margin-top: 12px; padding: 12px; border-radius: var(--radius-lg); background: var(--surface); border: 1px solid var(--hairline); display: flex; align-items: center; gap: 12px">
+      <span class="om-avatar">AG</span>
+      <div style="display: flex; flex-direction: column; flex: 1; min-width: 0">
+        <span style="font-size: 14px; line-height: 20px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Ana Gómez</span>
+        <span class="om-caption" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">ana@ejemplo.com</span>
+      </div>
+      <button type="button" class="om-iconbtn" aria-label="Cambiar tema"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"></path></svg></button>
+      <button type="button" class="om-iconbtn" aria-label="Cerrar sesión"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"></path></svg></button>
+    </div>
+  </aside>
+
+  <main style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 24px; padding: 16px 8px 16px 0">
+    <section class="om-card" aria-label="Inicio" style="padding: 24px">
+      <h1 class="om-greet">
+        <span style="font-size: 16px; line-height: 24px; font-weight: 500; color: var(--text-muted)">{{saludo}}</span>
+        <span class="om-display om-display-xl" style="color: var(--primary)">Ana</span>
+      </h1>
+
+      <div class="om-home-grid">
+        <div class="om-highlight" onMouseEnter="{{pause}}" onMouseLeave="{{resume}}">
+          <div class="om-highlight__body" style="padding: 16px">
+            <button type="button" class="om-hl-next" onClick="{{next}}" onFocus="{{pause}}" onBlur="{{resume}}" aria-label="Siguiente efeméride" aria-describedby="wx-hl-actual">
+              <span class="om-highlight__chip"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M4 20 9 7l8 8z"></path><path d="M14 4v2M19 9h2M17 6l1.5-1.5"></path></svg></span>
+              <span style="display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0">
+                <span style="font-size: 16px; line-height: 24px; font-weight: 700">Efemérides de hoy</span>
+                <span id="wx-hl-actual" style="font-size: 14px; line-height: 20px; font-weight: 600">{{actual}}</span>
+              </span>
+            </button>
+            <a class="om-hl-src" href="https://es.wikipedia.org/wiki/18_de_octubre#Celebraciones" target="_blank" rel="noopener noreferrer" aria-label="Ver efemérides de hoy en Wikipedia"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M14 4h6v6M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a>
+          </div>
+          <div class="om-hl-bar" aria-hidden="true" data-paused="{{paused}}"><span style="animation-name: {{anim}}"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+      <h2 class="om-display om-display-md">Tus <em>widgets</em></h2>
+      <button type="button" class="om-btn om-btn--light" onClick="{{toggleEdit}}" aria-expanded="{{editingAttr}}" aria-controls="wx-custom" style="margin-left: auto"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M4 20h4L19 9l-4-4L4 16z"></path><path d="m13.5 6.5 4 4"></path></svg>Personalizar</button>
+    </div>
+
+    <sc-if value="{{editing}}" hint-placeholder-val="{{ false }}">
+      <section class="om-card om-card--solid" id="wx-custom" aria-labelledby="wx-custom-title" style="gap: 8px; max-width: 560px">
+        <h3 class="om-card__title" id="wx-custom-title">Qué ver en Inicio</h3>
+        <p class="om-caption" style="margin: 0; font-size: 14px; line-height: 20px">El saludo y las efemérides quedan siempre arriba.</p>
+        <sc-for list="{{widgets}}" as="w" hint-placeholder-count="3">
+          <button type="button" class="om-switch-row om-wrow" role="switch" aria-checked="{{w.on}}" onClick="{{w.toggle}}">
+            <span style="display: flex; flex-direction: column; flex: 1; min-width: 0">
+              <span style="font-size: 16px; line-height: 24px; font-weight: 600">{{w.label}}</span>
+              <span class="om-caption">{{w.sub}}</span>
+            </span>
+            <span class="om-switch" aria-hidden="true" aria-checked="{{w.on}}"></span>
+          </button>
+        </sc-for>
+        <button type="button" class="om-btn om-btn--filled" onClick="{{toggleEdit}}" style="align-self: flex-end">Listo</button>
+      </section>
+    </sc-if>
+
+    <div class="om-widget-grid">
+      <sc-if value="{{showMedia}}" hint-placeholder-val="{{ true }}">
+        <section class="om-card" aria-labelledby="wx-media" style="gap: 4px">
+          <div style="display: flex; align-items: center; gap: 8px">
+            <h3 class="om-card__title" id="wx-media" style="flex: 1">Seguís viendo</h3>
+            <a class="om-btn om-btn--subtle om-link" href="#" style="padding: 0 8px">Ver todo</a>
+          </div>
+          <a class="om-listrow om-link" href="#">
+            <span class="om-poster" aria-hidden="true" style="width: 40px; height: 60px"></span>
+            <span class="om-listrow__titles"><span class="om-listrow__title">[Serie que estás viendo]</span><span class="om-listrow__sub">Serie</span></span>
+            <span class="om-pill om-pill--watching" style="cursor: inherit">Viendo</span>
+          </a>
+          <a class="om-listrow om-link" href="#">
+            <span class="om-poster" aria-hidden="true" style="width: 40px; height: 60px"></span>
+            <span class="om-listrow__titles"><span class="om-listrow__title">[Película que estás viendo]</span><span class="om-listrow__sub">Película</span></span>
+            <span class="om-pill om-pill--watching" style="cursor: inherit">Viendo</span>
+          </a>
+          <a class="om-listrow om-link" href="#">
+            <span class="om-poster" aria-hidden="true" style="width: 40px; height: 60px"></span>
+            <span class="om-listrow__titles"><span class="om-listrow__title">[Otra serie que estás viendo]</span><span class="om-listrow__sub">Serie</span></span>
+            <span class="om-pill om-pill--watching" style="cursor: inherit">Viendo</span>
+          </a>
+        </section>
+      </sc-if>
+    </div>
+
+    <sc-if value="{{noWidgets}}" hint-placeholder-val="{{ false }}">
+      <p class="om-caption" style="margin: 0; font-size: 14px; line-height: 20px">No elegiste ningún widget. Usá Personalizar para sumar alguno.</p>
+    </sc-if>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["light","dark"],"default":"light"},"saludo":{"editor":"enum","options":["Buenos días","Buenas tardes","Buenas noches"],"default":"Buenas tardes"},"$preview":{"width":1440,"height":980}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { i: 0, paused: false, editing: false, on: { media: true } };
+    this.items = [
+      '[Efeméride del día 1] · en Argentina',
+      '[Efeméride del día 2]',
+      '[Efeméride del día 3] · en Argentina'
+    ];
+    this.reduce = typeof window !== 'undefined' && !!window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+  componentDidMount() { this.schedule(); }
+  componentDidUpdate() { var k = this.state.i + '|' + !!this.state.paused; if (k !== this.shown) this.schedule(); }
+  componentWillUnmount() { clearTimeout(this.t); }
+  schedule() {
+    var self = this;
+    clearTimeout(this.t);
+    this.shown = this.state.i + '|' + !!this.state.paused;
+    if (this.reduce || this.state.paused) return;
+    this.t = setTimeout(function () { self.setState({ i: (self.state.i + 1) % self.items.length }); }, 5000);
+  }
+  renderVals() {
+    var self = this;
+    var tema = this.props.tema ?? 'light';
+    var sfx = tema === 'dark' ? '-oscuro' : '';
+    var navDefs = [
+      ['Inicio', 'M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z', false],
+      ['Películas', 'M3 5h18v14H3zM10 9l5 3-5 3z', false],
+      ['Gimnasio', 'M4 9v6M8 7v10M16 7v10M20 9v6M8 12h8', false],
+      ['Gastos', 'M4 6h16v12H4zM4 10h16M8 15h3', true],
+      ['PC Control', 'M3 5h18v11H3zM8 20h8M12 16v4', true],
+      ['Alacena', 'M4 7h16v13H4zM8 7V4h8v3', false],
+      ['Dividir gastos', 'M9 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 19c.6-3 3-4.5 6-4.5s5.4 1.5 6 4.5M15 15c2.6-.4 5 .8 5.6 3.5', false],
+      ['Perfil', 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1-4 4-6 8-6s7 2 8 6', false]
+    ];
+    var nav = navDefs.map(function (n) {
+      var on = n[0] === 'Inicio';
+      return { label: n[0], d: n[1], soon: n[2], disabled: n[2] ? 'true' : 'false', current: on ? 'page' : 'false', href: on ? 'Prop-web-widgets' + sfx + '.dc.html' : '#', cls: 'om-navitem' + (n[2] ? ' om-navitem--soon' : '') };
+    });
+    var on = this.state.on;
+    var defs = [
+      { id: 'media', label: 'Seguís viendo', sub: 'Lo que tenés como Viendo en Películas' }
+    ];
+    var widgets = defs.map(function (d) {
+      return {
+        label: d.label,
+        sub: d.sub,
+        on: on[d.id] ? 'true' : 'false',
+        toggle: function () { var n = Object.assign({}, self.state.on); n[d.id] = !n[d.id]; self.setState({ on: n }); }
+      };
+    });
+    return {
+      tema: tema,
+      saludo: this.props.saludo ?? 'Buenas tardes',
+      sfx: sfx,
+      nav: nav,
+      actual: this.items[this.state.i],
+      anim: 'omProg' + this.state.i,
+      paused: this.state.paused ? 'true' : 'false',
+      next: function () { self.setState({ i: (self.state.i + 1) % self.items.length }); },
+      pause: function () { self.setState({ paused: true }); },
+      resume: function () { self.setState({ paused: false }); },
+            showMedia: !!on.media,
+      noWidgets: !on.media,
+      editing: this.state.editing,
+      editingAttr: this.state.editing ? 'true' : 'false',
+      widgets: widgets,
+      toggleEdit: function () { self.setState({ editing: !self.state.editing }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,807 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Web · Alacena · Inventario</title>
+    <script src="../_shared/support.js"></script>
+    <link rel="stylesheet" href="../_shared/omni-theme.css" />
+    <link rel="stylesheet" href="./alacena.css" />
+  </head>
+  <body>
+    <x-dc>
+      <helmet>
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap"
+        />
+        <style>
+          body {
+            margin: 0;
+          }
+          a {
+            color: inherit;
+          }
+          a:hover {
+            color: inherit;
+          }
+a.om-btn--filled.om-link,a.om-btn--filled.om-link:hover{color:var(--on-primary-fill)}a.om-btn--light.om-link,a.om-btn--light.om-link:hover{color:var(--on-primary-surface)}a.om-btn--outline.om-link,a.om-btn--outline.om-link:hover,a.om-btn--subtle.om-link,a.om-btn--subtle.om-link:hover{color:var(--primary)}a.om-btn--destructive.om-btn--filled.om-link,a.om-btn--destructive.om-btn--filled.om-link:hover{color:var(--on-destructive-fill)}a.om-btn--destructive.om-btn--outline.om-link,a.om-btn--destructive.om-btn--outline.om-link:hover{color:var(--destructive)}a.om-btn--success.om-btn--filled.om-link,a.om-btn--success.om-btn--filled.om-link:hover{color:var(--on-success-fill)}a.om-fab.om-link,a.om-fab.om-link:hover{color:var(--on-primary-fill)}a.om-iconbtn--light.om-link,a.om-iconbtn--light.om-link:hover{color:var(--on-primary-surface)}
+
+        </style>
+      </helmet>
+      <div
+        class="om-page"
+        data-theme="{{tema}}"
+        style="
+          position: relative;
+          display: flex;
+          flex-wrap: wrap;
+          gap: 24px;
+          padding: 16px;
+        "
+      >
+        <aside
+          class="om-navbar"
+          aria-label="Módulos"
+          style="
+            flex: 1 1 240px;
+            max-width: 304px;
+            width: auto;
+            align-self: flex-start;
+          "
+        >
+          <div
+            style="
+              display: flex;
+              align-items: center;
+              gap: 12px;
+              padding: 0 8px 16px;
+              border-bottom: 1px solid var(--hairline);
+              margin-bottom: 8px;
+            "
+          >
+            <img
+              src="../_shared/logo.png"
+              alt=""
+              width="44"
+              height="44"
+              style="border-radius: 50%"
+            />
+            <div style="display: flex; flex-direction: column">
+              <span class="om-display om-display-md">Omni</span>
+              <span class="om-caption">Hub personal</span>
+            </div>
+          </div>
+          <nav
+            aria-label="Principal"
+            style="display: flex; flex-direction: column; gap: 4px"
+          >
+            <sc-for list="{{nav}}" as="n" hint-placeholder-count="8">
+              <a
+                class="{{n.cls}}"
+                href="{{n.href}}"
+                aria-current="{{n.current}}"
+                aria-disabled="{{n.disabled}}"
+                ><span class="om-navitem__icon"
+                  ><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24">
+                    <path d="{{n.d}}"></path></svg></span
+                ><span style="flex: 1">{{n.label}}</span
+                ><sc-if value="{{n.soon}}" hint-placeholder-val="{{ false }}"
+                  ><span class="om-badge om-badge--dimmed">Pronto</span></sc-if
+                ></a
+              >
+            </sc-for>
+            <span class="om-overline" style="padding: 12px 8px 4px">Admin</span>
+            <a class="om-navitem" href="#"
+              ><span class="om-navitem__icon"
+                ><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="3"></circle>
+                  <path
+                    d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"
+                  ></path></svg></span
+              ><span style="flex: 1">Administración</span></a
+            >
+          </nav>
+          <div
+            style="
+              margin-top: 12px;
+              padding: 12px;
+              border-radius: var(--radius-lg);
+              background: var(--surface);
+              border: 1px solid var(--hairline);
+              display: flex;
+              align-items: center;
+              gap: 12px;
+            "
+          >
+            <span class="om-avatar">AG</span>
+            <div
+              style="
+                display: flex;
+                flex-direction: column;
+                flex: 1;
+                min-width: 0;
+              "
+            >
+              <span
+                style="
+                  font-size: 14px;
+                  line-height: 20px;
+                  font-weight: 600;
+                  white-space: nowrap;
+                  overflow: hidden;
+                  text-overflow: ellipsis;
+                "
+                >Ana Gómez</span
+              >
+              <span
+                class="om-caption"
+                style="
+                  white-space: nowrap;
+                  overflow: hidden;
+                  text-overflow: ellipsis;
+                "
+                >ana@ejemplo.com</span
+              >
+            </div>
+            <button type="button" class="om-iconbtn" aria-label="Cambiar tema">
+              <svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"></path>
+              </svg>
+            </button>
+            <button type="button" class="om-iconbtn" aria-label="Cerrar sesión">
+              <svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"></path>
+              </svg>
+            </button>
+          </div>
+        </aside>
+
+        <main
+          style="
+            flex: 999 1 640px;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            padding: 16px 8px 32px 0;
+          "
+        >
+          <header
+            style="
+              display: flex;
+              flex-wrap: wrap;
+              justify-content: space-between;
+              align-items: center;
+              gap: 16px;
+            "
+          >
+            <div
+              style="
+                display: flex;
+                align-items: center;
+                gap: 16px;
+                min-width: 0;
+              "
+            >
+              <span
+                class="om-iconbtn om-iconbtn--light"
+                aria-hidden="true"
+                style="
+                  width: 56px;
+                  height: 56px;
+                  border-radius: var(--radius-lg);
+                  cursor: default;
+                "
+                ><svg
+                  class="om-icon"
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  width="26"
+                  height="26"
+                >
+                  <path d="M4 7h16v13H4zM8 7V4h8v3"></path></svg
+              ></span>
+              <div class="om-header__titles">
+                <h1 class="om-display om-display-xl">Tu <em>alacena</em></h1>
+                <span class="om-header__sub"
+                  >Tu inventario y la lista de compras</span
+                >
+              </div>
+            </div>
+            <div
+              style="
+                display: flex;
+                gap: 12px;
+                flex-wrap: wrap;
+                align-items: center;
+              "
+            >
+              <div
+                class="om-segmented al-tabs"
+                role="tablist"
+                aria-label="Alacena"
+                style="min-width: 320px"
+              >
+                <button type="button" role="tab" aria-selected="true">
+                  Inventario
+                </button>
+                <a
+                  class="om-link al-link"
+                  href="Web-lista{{sfx}}.dc.html"
+                  role="tab"
+                  aria-selected="false"
+                  style="
+                    flex: 1;
+                    height: 40px;
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 8px;
+                    font-size: 14px;
+                    font-weight: 600;
+                    color: var(--text-muted);
+                  "
+                  >Lista de compras<span class="al-count">2</span></a
+                >
+              </div>
+              <a
+                class="om-btn om-btn--filled om-link"
+                href="Web-alta{{sfx}}.dc.html"
+                ><svg
+                  class="om-icon"
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  width="18"
+                  height="18"
+                  style="stroke-width: 2.4"
+                >
+                  <path d="M12 5v14M5 12h14"></path></svg
+                >Agregar producto</a
+              >
+            </div>
+          </header>
+
+          <sc-if value="{{showData}}" hint-placeholder-val="{{ true }}">
+            <div class="al-wstats">
+              <div
+                class="om-card al-wstat"
+                role="group"
+                aria-label="{{total}} productos"
+              >
+                <span class="al-stat__n">{{total}}</span
+                ><span class="al-stat__l">Productos</span>
+              </div>
+              <button
+                type="button"
+                class="om-card al-wstat"
+                aria-pressed="{{lowOn}}"
+                onClick="{{toggleLow}}"
+              >
+                <span class="al-stat__n">{{low}}</span
+                ><span class="al-stat__l">Bajo stock</span>
+              </button>
+              <button
+                type="button"
+                class="om-card al-wstat"
+                aria-pressed="{{expOn}}"
+                onClick="{{toggleExp}}"
+              >
+                <span class="al-stat__n">{{exp}}</span
+                ><span class="al-stat__l">Por vencer en 7 días</span>
+              </button>
+              <a
+                class="om-card al-wstat om-link"
+                href="Web-lista{{sfx}}.dc.html"
+                style="text-decoration: none"
+                ><span class="al-stat__n">2</span
+                ><span class="al-stat__l">En la lista de compras</span></a
+              >
+            </div>
+
+            <div class="om-card al-wtoolbar">
+              <div class="om-input-wrap">
+                <svg
+                  class="om-icon om-input-icon"
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                >
+                  <circle cx="11" cy="11" r="6.5"></circle>
+                  <path d="m20 20-4.2-4.2"></path>
+                </svg>
+                <label class="om-sr" for="w-buscar">Buscar en tu alacena</label>
+                <input
+                  class="om-input om-input--icon"
+                  id="w-buscar"
+                  type="search"
+                  placeholder="Buscar..."
+                  value="{{q}}"
+                  onChange="{{onQ}}"
+                />
+              </div>
+              <div class="al-wselect">
+                <label class="om-sr" for="w-cat">Categoría</label>
+                <select
+                  class="om-input"
+                  id="w-cat"
+                  value="{{cat}}"
+                  onChange="{{onCat}}"
+                >
+                  <sc-for list="{{cats}}" as="c" hint-placeholder-count="4"
+                    ><option value="{{c.v}}">{{c.l}}</option></sc-for
+                  >
+                </select>
+                <svg
+                  class="om-icon"
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  width="16"
+                  height="16"
+                >
+                  <path d="m6 9 6 6 6-6"></path>
+                </svg>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{showTable}}" hint-placeholder-val="{{ true }}">
+            <div
+              style="
+                display: flex;
+                gap: 24px;
+                align-items: flex-start;
+                flex-wrap: wrap;
+              "
+            >
+              <div
+                class="om-card om-card--solid al-table"
+                role="table"
+                aria-label="Productos"
+                style="flex: 1 1 560px; min-width: 0"
+              >
+                <div class="al-trow al-thead" role="row">
+                  <span class="om-overline" role="columnheader">Producto</span>
+                  <span class="om-overline" role="columnheader">Cantidad</span>
+                  <span class="om-overline" role="columnheader"
+                    >Vencimiento</span
+                  >
+                  <span class="om-overline" role="columnheader">Alertas</span>
+                  <span
+                    class="om-overline"
+                    role="columnheader"
+                    style="text-align: right"
+                    >Acciones</span
+                  >
+                </div>
+                <sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
+                  <div class="{{r.cls}}" role="row">
+                    <div class="al-cell-prod" role="cell">
+                      <span class="{{r.tile}}" aria-hidden="true"
+                        ><svg
+                          class="om-icon"
+                          aria-hidden="true"
+                          viewBox="0 0 24 24"
+                          width="22"
+                          height="22"
+                        >
+                          <path d="{{r.icon}}"></path></svg
+                      ></span>
+                      <span class="al-body"
+                        ><span class="al-name">{{r.name}}</span
+                        ><span class="al-meta">{{r.catLabel}}</span></span
+                      >
+                    </div>
+                    <div role="cell">
+                      <span style="font-weight: 600">{{r.qty}}</span
+                      ><sc-if
+                        value="{{r.hasMin}}"
+                        hint-placeholder-val="{{ false }}"
+                        ><br /><span class="al-meta"
+                          >mínimo {{r.min}}</span
+                        ></sc-if
+                      >
+                    </div>
+                    <div role="cell" class="al-meta" style="color: var(--text)">
+                      {{r.date}}
+                    </div>
+                    <div role="cell" class="al-flags">
+                      <sc-for
+                        list="{{r.flags}}"
+                        as="f"
+                        hint-placeholder-count="1"
+                        ><span class="{{f.cls}}">{{f.label}}</span></sc-for
+                      >
+                    </div>
+                    <div role="cell" class="al-actions">
+                      <a
+                        class="om-iconbtn om-link"
+                        href="Web-producto{{sfx}}.dc.html"
+                        aria-label="Ver y editar {{r.name}}"
+                        ><svg
+                          class="om-icon"
+                          aria-hidden="true"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"
+                          ></path></svg
+                      ></a>
+                      <button
+                        type="button"
+                        class="om-iconbtn"
+                        aria-label="Eliminar {{r.name}}"
+                        style="color: var(--destructive)"
+                      >
+                        <svg
+                          class="om-icon"
+                          aria-hidden="true"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"
+                          ></path>
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+                </sc-for>
+              </div>
+
+              
+            </div>
+          </sc-if>
+
+          <sc-if value="{{showLoading}}" hint-placeholder-val="{{ false }}">
+            <div class="om-card om-card--solid al-table">
+              <sc-for list="{{skels}}" as="s" hint-placeholder-count="5">
+                <div class="al-trow">
+                  <div class="al-cell-prod">
+                    <span
+                      class="om-skel"
+                      style="width: 44px; height: 44px; flex: none"
+                    ></span
+                    ><span
+                      class="om-skel"
+                      style="height: 20px; width: {{s.w}}"
+                    ></span>
+                  </div>
+                  <span class="om-skel" style="height: 20px; width: 80px"></span
+                  ><span
+                    class="om-skel"
+                    style="height: 20px; width: 64px"
+                  ></span
+                  ><span
+                    class="om-skel"
+                    style="height: 20px; width: 96px"
+                  ></span
+                  ><span></span>
+                </div>
+              </sc-for>
+            </div>
+            <div style="display: flex; justify-content: center">
+              <span
+                class="om-spinner"
+                role="status"
+                aria-label="Cargando tu alacena"
+                style="width: 28px; height: 28px; color: var(--primary)"
+              ></span>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{showError}}" hint-placeholder-val="{{ false }}">
+            <div
+              class="om-card"
+              style="max-width: 480px; align-self: center; width: 100%"
+            >
+              <div class="om-state" role="alert">
+                <span class="om-state__icon om-state__icon--error"
+                  ><svg
+                    class="om-icon"
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    width="28"
+                    height="28"
+                  >
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <path d="M12 8v5M12 16.5v.5"></path></svg
+                ></span>
+                <h2 class="om-state__title">No se pudo cargar tu alacena</h2>
+                <button
+                  type="button"
+                  class="om-btn om-btn--outline om-btn--destructive"
+                  style="margin-top: 8px"
+                >
+                  Reintentar
+                </button>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{showEmpty}}" hint-placeholder-val="{{ false }}">
+            <div class="om-state" style="padding-top: 48px">
+              <span class="om-state__icon"
+                ><svg
+                  class="om-icon"
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  width="28"
+                  height="28"
+                >
+                  <path d="M4 7h16v13H4zM8 7V4h8v3"></path></svg
+              ></span>
+              <h2 class="om-state__title">Tu alacena está vacía</h2>
+              <p class="om-state__text">
+                Cargá tu primer producto y acá vas a ver lo que se acaba o se
+                vence.
+              </p>
+              <a
+                class="om-btn om-btn--light om-link"
+                href="Web-alta{{sfx}}.dc.html"
+                style="margin-top: 4px"
+                ><svg
+                  class="om-icon"
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  width="16"
+                  height="16"
+                >
+                  <path d="M12 5v14M5 12h14"></path></svg
+                >Agregar producto</a
+              >
+            </div>
+          </sc-if>
+
+          <sc-if value="{{showNoResults}}" hint-placeholder-val="{{ false }}">
+            <div class="om-state" role="status" style="padding-top: 32px">
+              <span class="om-state__icon"
+                ><svg
+                  class="om-icon"
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  width="28"
+                  height="28"
+                >
+                  <circle cx="11" cy="11" r="6.5"></circle>
+                  <path d="m20 20-4.2-4.2"></path></svg
+              ></span>
+              <h2 class="om-state__title">{{noResTitle}}</h2>
+              <p class="om-state__text">
+                Probá con otro nombre o con otra categoría.
+              </p>
+              <button
+                type="button"
+                class="om-btn om-btn--outline"
+                style="margin-top: 4px"
+                onClick="{{clear}}"
+              >
+                Limpiar filtros
+              </button>
+            </div>
+          </sc-if>
+        </main>
+
+        <sc-if value="{{modalAlta}}" hint-placeholder-val="{{ false }}">
+          <div
+            style="
+              position: absolute;
+              inset: 0;
+              background: var(--overlay);
+              display: flex;
+              align-items: flex-start;
+              justify-content: center;
+              padding: 96px 16px 16px;
+            "
+          >
+            <section
+              class="al-modal"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="wa-title"
+            >
+              <h2 class="om-display om-display-md" id="wa-title">
+                Agregar producto
+              </h2>
+              <div class="om-field">
+                <label class="om-label" for="wa-nombre"
+                  >Nombre
+                  <span class="om-req" aria-hidden="true">*</span></label
+                >
+                <input
+                  class="om-input"
+                  id="wa-nombre"
+                  type="text"
+                  maxlength="120"
+                  placeholder="Ej: Leche entera"
+                  required
+                  aria-required="true"
+                />
+              </div>
+              <div class="al-grid2" style="gap: 16px">
+                <div class="om-field">
+                  <label class="om-label" for="wa-cat"
+                    >Categoría
+                    <span class="om-req" aria-hidden="true">*</span></label
+                  >
+                  <div class="al-select">
+                    <select class="om-input" id="wa-cat">
+                      <option value="DAIRY">Lácteos</option>
+                      <option value="MEAT">Carnes</option>
+                      <option value="FRUIT">Frutas</option>
+                      <option value="VEGETABLE">Verduras</option>
+                      <option value="GRAINS">Granos</option>
+                      <option value="BEVERAGES">Bebidas</option>
+                      <option value="SNACKS">Snacks</option>
+                      <option value="CONDIMENTS">Condimentos</option>
+                      <option value="FROZEN">Congelados</option>
+                      <option value="CLEANING">Limpieza</option></select
+                    ><svg
+                      class="om-icon"
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      width="16"
+                      height="16"
+                    >
+                      <path d="m6 9 6 6 6-6"></path>
+                    </svg>
+                  </div>
+                </div>
+                <div class="om-field"><span class="om-label" id="wa-unidad-l">Unidad <span class="om-req" aria-hidden="true">*</span></span><div class="om-segmented al-seg" role="radiogroup" aria-labelledby="wa-unidad-l"><button type="button" role="radio" aria-checked="false">Unidades</button><button type="button" role="radio" aria-checked="true">Paquetes</button></div></div>
+                <div class="om-field">
+                  <label class="om-label" for="wa-cant"
+                    >Cantidad
+                    <span class="om-req" aria-hidden="true">*</span></label
+                  >
+                  <input
+                    class="om-input"
+                    id="wa-cant"
+                    type="number"
+                    min="0"
+                    step="1"
+                    required
+                    aria-required="true"
+                  />
+                </div>
+                <div class="om-field">
+                  <label class="om-label" for="wa-min">Mínimo</label>
+                  <input
+                    class="om-input"
+                    id="wa-min"
+                    type="number"
+                    min="0"
+                    step="1"
+                    placeholder="Opcional"
+                  />
+                </div>
+              </div>
+              <div class="om-field">
+                <label class="om-label" for="wa-vence">Vencimiento</label>
+                <input class="om-input" id="wa-vence" type="date" />
+              </div>
+              <div class="al-modal__foot">
+                <a
+                  class="om-btn om-btn--outline om-link"
+                  href="Web-inventario{{sfx}}.dc.html"
+                  >Cancelar</a
+                >
+                <button type="button" class="om-btn om-btn--filled" disabled>Agregar producto</button>
+              </div>
+            </section>
+          </div>
+        </sc-if>
+        <sc-if value="{{modalProducto}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; inset: 0; background: var(--overlay); display: flex; align-items: flex-start; justify-content: center; padding: 64px 16px 16px"><section class="al-modal" role="dialog" aria-modal="true" aria-labelledby="wp-title" style="max-width: 560px">
+<div class="al-sheethead"><div style="display: flex; align-items: center; gap: 12px; min-width: 0"><span class="al-tile al-tile--low" aria-hidden="true"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M8 3h8l1 4v13a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V7zM7 7h10"></path></svg></span><div style="min-width: 0"><h2 class="om-display om-display-md" id="wp-title">Leche entera</h2><span class="om-caption">Lácteos</span></div></div><span class="om-badge om-badge--accent">Bajo stock</span></div>
+<div class="al-stepper" role="group" aria-label="Cantidad en la alacena"><button type="button" class="om-iconbtn om-iconbtn--filled" aria-label="Restar uno"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" style="stroke-width: 2.4"><path d="M5 12h14"></path></svg></button><div class="al-stepper__n" role="status" aria-live="polite">1<small>paquete · mínimo 2</small></div><button type="button" class="om-iconbtn om-iconbtn--filled" aria-label="Sumar uno"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" style="stroke-width: 2.4"><path d="M12 5v14M5 12h14"></path></svg></button></div>
+<div class="om-field"><label class="om-label" for="wp-nombre">Nombre <span class="om-req" aria-hidden="true">*</span></label><input class="om-input" id="wp-nombre" type="text" maxlength="120" value="Leche entera" required aria-required="true"></div>
+<div class="al-grid2" style="gap: 16px">
+<div class="om-field"><label class="om-label" for="wp-cat">Categoría <span class="om-req" aria-hidden="true">*</span></label><div class="al-select"><select class="om-input" id="wp-cat"><option value="DAIRY" selected>Lácteos</option><option value="MEAT">Carnes</option><option value="FRUIT">Frutas</option><option value="VEGETABLE">Verduras</option><option value="GRAINS">Granos</option><option value="BEVERAGES">Bebidas</option><option value="SNACKS">Snacks</option><option value="CONDIMENTS">Condimentos</option><option value="FROZEN">Congelados</option><option value="CLEANING">Limpieza</option></select><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path d="m6 9 6 6 6-6"></path></svg></div></div>
+<div class="om-field"><span class="om-label" id="wp-unidad-l">Unidad <span class="om-req" aria-hidden="true">*</span></span><div class="om-segmented al-seg" role="radiogroup" aria-labelledby="wp-unidad-l"><button type="button" role="radio" aria-checked="false">Unidades</button><button type="button" role="radio" aria-checked="true">Paquetes</button></div></div>
+<div class="om-field"><label class="om-label" for="wp-min">Mínimo</label><input class="om-input" id="wp-min" type="number" min="0" step="1" value="2"></div>
+<div class="om-field"><label class="om-label" for="wp-vence">Vencimiento</label><input class="om-input" id="wp-vence" type="date"></div>
+</div>
+<sc-if value="{{vinculado}}" hint-placeholder-val="{{ false }}"><div class="al-kv"><span>Agregado por</span><span style="display: inline-flex; align-items: center; gap: 8px"><span class="om-avatar om-avatar--xs al-av-sage" aria-hidden="true">MA</span>Martín</span></div></sc-if>
+<div class="al-modal__foot" style="justify-content: space-between"><a class="om-btn om-btn--outline om-btn--destructive om-link" href="Web-borrar{{sfx}}.dc.html">Eliminar</a><span style="display: flex; gap: 12px"><a class="om-btn om-btn--outline om-link" href="Web-inventario{{sfx}}.dc.html">Cancelar</a><button type="button" class="om-btn om-btn--filled" disabled>Guardar cambios</button></span></div>
+</section></div></sc-if>
+        <sc-if value="{{modalBorrar}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; inset: 0; background: var(--overlay); display: flex; align-items: flex-start; justify-content: center; padding: 64px 16px 16px"><section class="al-modal" role="alertdialog" aria-modal="true" aria-labelledby="wb-title" aria-describedby="wb-desc" style="max-width: 420px"><h2 class="om-display om-display-md" id="wb-title">¿Eliminar Leche entera?</h2><p id="wb-desc" style="margin: 0; font-size: 14px; line-height: 20px; color: var(--text-muted)">Se borra del inventario y también su ítem automático sin tildar de la lista. Esta acción no se puede deshacer.</p><div class="al-modal__foot"><a class="om-btn om-btn--outline om-link" href="Web-inventario{{sfx}}.dc.html">Cancelar</a><a class="om-btn om-btn--filled om-btn--destructive om-link" href="Web-inventario{{sfx}}.dc.html">Eliminar</a></div></section></div></sc-if>
+      </div>
+    </x-dc>
+    <script
+      type="text/x-dc"
+      data-dc-script
+      data-props='{"tema":{"editor":"enum","options":["light","dark"],"default":"light"},"estado":{"editor":"enum","options":["lista","carga","error","vacia"],"default":"lista"},"modal":{"editor":"enum","options":["","alta","producto","borrar"],"default":""},"vinculado":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":980}}'
+    >
+      class Component extends DCLogic {
+        constructor(props) {
+          super(props);
+          this.state = { q: '', cat: 'all', alert: '' };
+        }
+        renderVals() {
+          var self = this;
+          var tema = this.props.tema ?? 'light';
+          var sfx = tema === 'dark' ? '-oscuro' : '';
+          var estado = this.props.estado ?? 'lista';
+          var modal = this.props.modal ?? '';
+          var navDefs = [
+            ['Inicio', 'M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z', false, '#'],
+            ['Películas', 'M3 5h18v14H3zM10 9l5 3-5 3z', false, '#'],
+            ['Gimnasio', 'M4 9v6M8 7v10M16 7v10M20 9v6M8 12h8', false, '#'],
+            ['Gastos', 'M4 6h16v12H4zM4 10h16M8 15h3', true, '#'],
+            ['PC Control', 'M3 5h18v11H3zM8 20h8M12 16v4', true, '#'],
+            ['Alacena', 'M4 7h16v13H4zM8 7V4h8v3', false, 'Web-inventario' + sfx + '.dc.html'],
+            ['Dividir gastos', 'M9 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 19c.6-3 3-4.5 6-4.5s5.4 1.5 6 4.5M15 15c2.6-.4 5 .8 5.6 3.5', false, '#'],
+            ['Perfil', 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1-4 4-6 8-6s7 2 8 6', false, '#']
+          ];
+          var nav = navDefs.map(function (n) {
+            var on = n[0] === 'Alacena';
+            return { label: n[0], d: n[1], soon: n[2], disabled: n[2] ? 'true' : 'false', current: on ? 'page' : 'false', href: n[3], cls: 'om-navitem' + (n[2] ? ' om-navitem--soon' : '') };
+          });
+          var CAT = {
+            DAIRY: ['Lácteos', 'M8 3h8l1 4v13a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V7zM7 7h10'],
+            MEAT: ['Carnes', 'M5 15c0-5 4-9 9-9a5 5 0 0 1 0 10c-3 0-4 4-8 4a3 3 0 0 1-1-5z'],
+            FRUIT: ['Frutas', 'M12 8c-4-2-8 1-7 6s4 7 7 6c3 1 6-1 7-6s-3-8-7-6zM12 8c0-2 1-4 3-5'],
+            VEGETABLE: ['Verduras', 'M12 21c-4 0-7-3-7-7 0-3 3-5 7-8 4 3 7 5 7 8 0 4-3 7-7 7zM12 6V3'],
+            GRAINS: ['Granos', 'M12 21V9M12 9c-3 0-4-2-4-4 3 0 4 2 4 4zM12 9c3 0 4-2 4-4-3 0-4 2-4 4zM12 14c-3 0-4-2-4-4M12 14c3 0 4-2 4-4'],
+            BEVERAGES: ['Bebidas', 'M7 4h10l-1 16H8zM7.5 9h9'],
+            SNACKS: ['Snacks', 'M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8'],
+            CONDIMENTS: ['Condimentos', 'M9 3h6v4l2 3v10a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V10l2-3zM9 7h6'],
+            FROZEN: ['Congelados', 'M12 3v18M4 7.5l16 9M4 16.5l16-9'],
+            CLEANING: ['Limpieza', 'M9 3h5l1 4H8zM8 7h8l1 14H7z']
+          };
+          var data = [
+            { name: 'Leche entera', cat: 'DAIRY', u: 'PACKAGES', q: 1, min: 2, d: null, date: '' },
+            { name: 'Yogur natural', cat: 'DAIRY', u: 'UNITS', q: 6, min: null, d: 3, date: '06/11' },
+            { name: 'Pechuga de pollo', cat: 'MEAT', u: 'PACKAGES', q: 2, min: 1, d: 2, date: '05/11' },
+            { name: 'Manzanas', cat: 'FRUIT', u: 'UNITS', q: 8, min: 4, d: null, date: '' },
+            { name: 'Zanahorias', cat: 'VEGETABLE', u: 'UNITS', q: 5, min: null, d: null, date: '' },
+            { name: 'Arroz largo fino', cat: 'GRAINS', u: 'PACKAGES', q: 3, min: 2, d: null, date: '' },
+            { name: 'Fideos', cat: 'GRAINS', u: 'PACKAGES', q: 1, min: 2, d: null, date: '' },
+            { name: 'Agua mineral', cat: 'BEVERAGES', u: 'UNITS', q: 12, min: 6, d: null, date: '' },
+            { name: 'Galletitas', cat: 'SNACKS', u: 'PACKAGES', q: 2, min: null, d: null, date: '' },
+            { name: 'Aceite de oliva', cat: 'CONDIMENTS', u: 'UNITS', q: 1, min: 1, d: null, date: '' }
+          ];
+          var UNIT = function (n, u) { return n + ' ' + (u === 'PACKAGES' ? (n === 1 ? 'paquete' : 'paquetes') : (n === 1 ? 'unidad' : 'unidades')); };
+          data.sort(function (a, b) { return a.name.localeCompare(b.name, 'es', { numeric: true, sensitivity: 'base' }); });
+          data.forEach(function (p) {
+            p.low = p.min !== null && p.q <= p.min;
+            p.exp = p.d !== null && p.d >= 0 && p.d <= 7;
+          });
+          var st = this.state;
+          var q = st.q.trim().toLowerCase();
+          var rowsSrc = data.filter(function (p) {
+            return (st.cat === 'all' || p.cat === st.cat) && (!q || p.name.toLowerCase().indexOf(q) !== -1) && (st.alert === '' || (st.alert === 'low' && p.low) || (st.alert === 'exp' && p.exp));
+          });
+          var rows = rowsSrc.map(function (p) {
+            var flags = [];
+            if (p.low) flags.push({ cls: 'om-badge om-badge--accent', label: 'Bajo stock' });
+            if (p.exp) flags.push({ cls: 'om-badge al-badge--warn', label: p.d === 1 ? 'Vence mañana' : 'Vence ' + p.d + ' d' });
+            return {
+              name: p.name, catLabel: CAT[p.cat][0], icon: CAT[p.cat][1], qty: UNIT(p.q, p.u), hasMin: p.min !== null, min: p.min, date: p.date || 'Sin fecha', flags: flags,
+              tile: 'al-tile' + (p.low ? ' al-tile--low' : p.exp ? ' al-tile--exp' : ''),
+              cls: 'al-trow' + ((modal === 'producto' || modal === 'borrar') && p.name === 'Leche entera' ? ' al-trow--sel' : '')
+            };
+          });
+          var cats = [{ v: 'all', l: 'Todas las categorías' }].concat(Object.keys(CAT).map(function (k) { return { v: k, l: CAT[k][0] }; }));
+          var isList = estado === 'lista';
+          return {
+            tema: tema, sfx: sfx, nav: nav, vinculado: !!this.props.vinculado,
+            total: 12, low: data.filter(function (p) { return p.low; }).length, exp: data.filter(function (p) { return p.exp; }).length,
+            lowOn: st.alert === 'low' ? 'true' : 'false', expOn: st.alert === 'exp' ? 'true' : 'false',
+            toggleLow: function () { self.setState({ alert: self.state.alert === 'low' ? '' : 'low' }); },
+            toggleExp: function () { self.setState({ alert: self.state.alert === 'exp' ? '' : 'exp' }); },
+            q: st.q, onQ: function (e) { self.setState({ q: e.target.value }); },
+            cat: st.cat, onCat: function (e) { self.setState({ cat: e.target.value }); },
+            clear: function () { self.setState({ q: '', cat: 'all', alert: '' }); },
+            cats: cats, rows: rows,
+            skels: [{ w: '180px' }, { w: '140px' }, { w: '200px' }, { w: '160px' }, { w: '120px' }],
+            showData: isList,
+            showTable: isList && rows.length > 0,
+            showNoResults: isList && rows.length === 0,
+            showLoading: estado === 'carga',
+            showError: estado === 'error',
+            showEmpty: estado === 'vacia',
+            noResTitle: st.q.trim() ? 'Sin resultados para «' + st.q.trim() + '»' : 'Sin resultados', modalProducto: modal === 'producto', modalBorrar: modal === 'borrar',
+            modalAlta: (this.props.modal ?? '') === 'alta'
+          };
+        }
+      }
+    </script>
+  </body>
+</html>

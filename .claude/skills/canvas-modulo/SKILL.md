@@ -130,6 +130,7 @@ El visor de claude.ai no tiene sesión desde la terminal: se verifica en local.
 - Si antes se subió algún asset (CSS del tema como upload, imagen), esa subida creó una versión nueva: hacer un `read` simple de la URL del artifact antes de publicar.
 - `Artifact publish` con `url`, `root` (carpeta que contiene `project/`), `file_path` = `canvas.json` y `files` = mapa `"project/X": "project/X"` de **todo** lo escrito (boards, wrappers, CSS, boards modificados). Hasta 255 archivos por llamada. No incluir `support.js` ni archivos de prueba. Si el canvas ya tiene `project/ds/omni/tokens.json` y se vuelve a copiar desde el DS, agregar `overwrite_unread` con esa ruta.
 - Enviar el índice solo si cambia el layout, las páginas o las notas. Si alguien guardó mientras tanto, releer lo que indique el rechazo y rehacer la edición.
+- Después de publicar, exportar el canvas al repo con `/design-export <carpeta>` (README con notas de decisión, boards y capturas en `docs/design/<carpeta>/`). Un canvas nuevo se agrega a `docs/design/canvases.json`.
 
 ## Paso 8. Entrega
 

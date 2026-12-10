@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Agregar película o serie</title>
+<script src="../_shared/support.js"></script>
+<link rel="stylesheet" href="../_shared/omni-theme.css">
+<link rel="stylesheet" href="./media.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{color:inherit}
+a.om-btn--filled.om-link,a.om-btn--filled.om-link:hover{color:var(--on-primary-fill)}a.om-btn--light.om-link,a.om-btn--light.om-link:hover{color:var(--on-primary-surface)}a.om-btn--outline.om-link,a.om-btn--outline.om-link:hover,a.om-btn--subtle.om-link,a.om-btn--subtle.om-link:hover{color:var(--primary)}a.om-btn--destructive.om-btn--filled.om-link,a.om-btn--destructive.om-btn--filled.om-link:hover{color:var(--on-destructive-fill)}a.om-btn--destructive.om-btn--outline.om-link,a.om-btn--destructive.om-btn--outline.om-link:hover{color:var(--destructive)}a.om-btn--success.om-btn--filled.om-link,a.om-btn--success.om-btn--filled.om-link:hover{color:var(--on-success-fill)}a.om-fab.om-link,a.om-fab.om-link:hover{color:var(--on-primary-fill)}a.om-iconbtn--light.om-link,a.om-iconbtn--light.om-link:hover{color:var(--on-primary-surface)}
+
+</style>
+</helmet>
+<div class="om-screen" data-theme="{{tema}}">
+  <div style="position: absolute; inset: 0" aria-hidden="true">
+    <dc-import name="Main" tema="{{tema}}" hint-size="390px,844px"></dc-import>
+  </div>
+  <div class="om-scrim"></div>
+  <section class="om-sheet md-sheet" role="dialog" aria-modal="true" aria-labelledby="ag-title" style="top: 84px; gap: 16px">
+    <span class="om-sheet__grabber" aria-hidden="true"></span>
+    <div class="md-sheethead">
+      <h2 class="om-display om-display-md" id="ag-title">Agregar película / serie</h2>
+      <a class="om-iconbtn om-iconbtn--light om-link" href="Main{{sfx}}.dc.html" aria-label="Cerrar"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"></path></svg></a>
+    </div>
+
+    <sc-if value="{{dup}}" hint-placeholder-val="{{ false }}">
+      <div class="om-banner om-banner--destructive" role="alert" style="align-items: center">
+        <svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16.5v.5"></path></svg>
+        <p style="font-size: 14px; line-height: 20px">Este elemento ya está en tu lista</p>
+      </div>
+    </sc-if>
+
+    <div class="om-field">
+      <label class="om-label" for="ag-titulo">Título <span class="om-req" aria-hidden="true">*</span></label>
+      <div class="om-input-wrap">
+        <svg class="om-icon om-input-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"></circle><path d="m20 20-4.2-4.2"></path></svg>
+        <input class="om-input om-input--icon" id="ag-titulo" type="search" placeholder="Buscar en TMDB..." value="Dune" required aria-required="true">
+      </div>
+    </div>
+
+    <sc-if value="{{tmdbDown}}" hint-placeholder-val="{{ false }}">
+      <div class="om-state" role="alert" style="flex: 1; justify-content: center; padding: 8px">
+        <span class="om-state__icon om-state__icon--error"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="28" height="28"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16.5v.5"></path></svg></span>
+        <h3 class="om-state__title">No se pudo buscar en TMDB</h3>
+        <button type="button" class="om-btn om-btn--outline om-btn--destructive" style="margin-top: 4px">Reintentar</button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{showResults}}" hint-placeholder-val="{{ true }}">
+      <div class="md-results" role="radiogroup" aria-label="Resultados de TMDB">
+        <sc-for list="{{results}}" as="r" hint-placeholder-count="4">
+          <button type="button" class="md-result" role="radio" aria-checked="{{r.checked}}" aria-disabled="{{r.disabled}}" aria-label="{{r.aria}}" onClick="{{r.pick}}">
+            <span class="{{r.thumb}}" aria-hidden="true"><sc-if value="{{r.noPoster}}" hint-placeholder-val="{{ false }}"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path d="M4 10h16v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"></path><path d="m4 10-.6-3.4a1 1 0 0 1 .8-1.2l13.8-2.4a1 1 0 0 1 1.2.8L19.8 7"></path></svg></sc-if></span>
+            <span class="md-result__titles">
+              <span class="md-title md-title--one">{{r.title}}</span>
+              <span class="om-caption" style="font-size: 14px; line-height: 20px">{{r.sub}}</span>
+            </span>
+            <sc-if value="{{r.on}}" hint-placeholder-val="{{ false }}"><svg class="om-icon md-result__check" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12.5 10 17l9-10"></path></svg></sc-if>
+          </button>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <div class="om-field" style="gap: 4px">
+      <span class="om-label" id="ag-estado" style="font-size: 16px; line-height: 24px">Estado</span>
+      <div class="om-segmented md-segment-radio" role="radiogroup" aria-labelledby="ag-estado">
+        <sc-for list="{{statuses}}" as="s" hint-placeholder-count="3">
+          <button type="button" role="radio" aria-checked="{{s.checked}}" onClick="{{s.pick}}">{{s.label}}</button>
+        </sc-for>
+      </div>
+    </div>
+
+    <sc-if value="{{canAdd}}" hint-placeholder-val="{{ true }}">
+      <a class="om-btn om-btn--filled om-btn--lg om-btn--full om-link" href="Main{{sfx}}.dc.html">Agregar</a>
+    </sc-if>
+    <sc-if value="{{cannotAdd}}" hint-placeholder-val="{{ false }}">
+      <button type="button" class="om-btn om-btn--filled om-btn--lg om-btn--full" disabled>Agregar</button>
+    </sc-if>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["light","dark"],"default":"light"},"caso":{"editor":"enum","options":["normal","tmdb","duplicado"],"default":"normal"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { sel: 'dune', status: 'to_watch' };
+  }
+  renderVals() {
+    var self = this;
+    var tema = this.props.tema ?? 'light';
+    var caso = this.props.caso ?? 'normal';
+    var tmdbDown = caso === 'tmdb';
+    var base = [
+      { id: 'dune', title: 'Dune', type: 'Película', p: 'md-p-brand', added: false },
+      { id: 'dune2', title: 'Dune: Parte dos', type: 'Película', p: 'md-p-ember', added: true },
+      { id: 'prophecy', title: 'Dune: La profecía', type: 'Serie', p: 'md-p-deep', added: false },
+      { id: 'jodo', title: 'Jodorowsky’s Dune', type: 'Película', p: 'md-p-none', added: false }
+    ];
+    var sel = tmdbDown ? null : this.state.sel;
+    var results = base.map(function (r) {
+      var on = sel === r.id;
+      return {
+        title: r.title,
+        sub: r.type + (r.added ? ' · Ya en tu lista' : ''),
+        aria: r.title + ', ' + r.type + (r.added ? ', ya en tu lista' : ''),
+        thumb: 'md-thumb ' + r.p,
+        noPoster: r.p === 'md-p-none',
+        on: on,
+        checked: on ? 'true' : 'false',
+        disabled: r.added ? 'true' : 'false',
+        pick: function () { if (!r.added) self.setState({ sel: r.id }); }
+      };
+    });
+    var statuses = [['to_watch', 'Pendiente'], ['watching', 'Viendo'], ['watched', 'Vista']].map(function (s) {
+      return { label: s[1], checked: self.state.status === s[0] ? 'true' : 'false', pick: function () { self.setState({ status: s[0] }); } };
+    });
+    return {
+      tema: tema,
+      sfx: tema === 'dark' ? '-oscuro' : '',
+      dup: caso === 'duplicado',
+      tmdbDown: tmdbDown,
+      showResults: !tmdbDown,
+      results: results,
+      statuses: statuses,
+      canAdd: !!sel,
+      cannotAdd: !sel
+    };
+  }
+}
+</script>
+</body>
+</html>

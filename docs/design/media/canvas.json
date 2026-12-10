@@ -1,0 +1,470 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-10-19T15:00:00Z"
+  },
+  "title": "Omni · Media",
+  "launch": {
+    "view": "canvas",
+    "page": "mobile"
+  },
+  "pages": [
+    {
+      "id": "mobile",
+      "name": "Mobile"
+    },
+    {
+      "id": "web",
+      "name": "Web"
+    },
+    {
+      "id": "estados",
+      "name": "Estados"
+    },
+    {
+      "id": "compartida",
+      "name": "Lista compartida (#224)"
+    }
+  ],
+  "boards": {
+    "Main.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "1 · Mi lista · claro",
+      "page": "mobile",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Main-oscuro.dc.html": {
+      "x": 0,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "title": "1 · Mi lista · oscuro",
+      "page": "mobile",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Estado.dc.html": {
+      "x": 470,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "2 · Cambiar estado · claro",
+      "page": "mobile",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Estado-oscuro.dc.html": {
+      "x": 470,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "title": "2 · Cambiar estado · oscuro",
+      "page": "mobile",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Agregar.dc.html": {
+      "x": 940,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "3 · Agregar desde TMDB · claro",
+      "page": "mobile",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Agregar-oscuro.dc.html": {
+      "x": 940,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "title": "3 · Agregar desde TMDB · oscuro",
+      "page": "mobile",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Borrar.dc.html": {
+      "x": 1410,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "4 · Eliminar de la lista · claro",
+      "page": "mobile",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Borrar-oscuro.dc.html": {
+      "x": 1410,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "title": "4 · Eliminar de la lista · oscuro",
+      "page": "mobile",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Web-media.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 980,
+      "title": "Web · Películas y Series · claro",
+      "page": "web",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "Web-media-oscuro.dc.html": {
+      "x": 0,
+      "y": 1340,
+      "w": 1440,
+      "h": 980,
+      "title": "Web · Películas y Series · oscuro",
+      "page": "web",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "Web-agregar.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 980,
+      "title": "Web · Agregar película / serie · claro",
+      "page": "web",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "Web-agregar-oscuro.dc.html": {
+      "x": 1520,
+      "y": 1340,
+      "w": 1440,
+      "h": 980,
+      "title": "Web · Agregar película / serie · oscuro",
+      "page": "web",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "Est-carga.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Cargando la lista · claro",
+      "page": "estados",
+      "radius": 40
+    },
+    "Est-carga-oscuro.dc.html": {
+      "x": 0,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "title": "Cargando la lista · oscuro",
+      "page": "estados",
+      "radius": 40
+    },
+    "Est-error.dc.html": {
+      "x": 470,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Error al cargar · claro",
+      "page": "estados",
+      "radius": 40
+    },
+    "Est-error-oscuro.dc.html": {
+      "x": 470,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "title": "Error al cargar · oscuro",
+      "page": "estados",
+      "radius": 40
+    },
+    "Est-vacia.dc.html": {
+      "x": 940,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Lista vacía · claro",
+      "page": "estados",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Est-vacia-oscuro.dc.html": {
+      "x": 940,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "title": "Lista vacía · oscuro",
+      "page": "estados",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Est-filtros.dc.html": {
+      "x": 1410,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Sin resultados por filtros · claro",
+      "page": "estados",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Est-filtros-oscuro.dc.html": {
+      "x": 1410,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "title": "Sin resultados por filtros · oscuro",
+      "page": "estados",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Est-tmdb.dc.html": {
+      "x": 1880,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "TMDB no responde · claro",
+      "page": "estados",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Est-tmdb-oscuro.dc.html": {
+      "x": 1880,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "title": "TMDB no responde · oscuro",
+      "page": "estados",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Est-duplicado.dc.html": {
+      "x": 2350,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Título duplicado · claro",
+      "page": "estados",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Est-duplicado-oscuro.dc.html": {
+      "x": 2350,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "title": "Título duplicado · oscuro",
+      "page": "estados",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Est-despertando.dc.html": {
+      "x": 2820,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "API despertando · claro",
+      "page": "estados",
+      "radius": 40
+    },
+    "Est-despertando-oscuro.dc.html": {
+      "x": 2820,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "title": "API despertando · oscuro",
+      "page": "estados",
+      "radius": 40
+    },
+    "Expl-grilla.dc.html": {
+      "x": 1880,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "5 · Mi lista en grilla · claro",
+      "page": "mobile",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Expl-grilla-oscuro.dc.html": {
+      "x": 1880,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "title": "5 · Mi lista en grilla · oscuro",
+      "page": "mobile",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Compartida-web.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 2040,
+      "title": "Web · Lista compartida · claro y oscuro",
+      "page": "compartida"
+    },
+    "Compartida-mobile.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 860,
+      "h": 844,
+      "title": "Mobile · Lista compartida · claro y oscuro",
+      "page": "compartida",
+      "radius": 40
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Main-oscuro.dc.html",
+    "Estado.dc.html",
+    "Estado-oscuro.dc.html",
+    "Agregar.dc.html",
+    "Agregar-oscuro.dc.html",
+    "Borrar.dc.html",
+    "Borrar-oscuro.dc.html",
+    "Web-media.dc.html",
+    "Web-media-oscuro.dc.html",
+    "Web-agregar.dc.html",
+    "Web-agregar-oscuro.dc.html",
+    "Est-carga.dc.html",
+    "Est-carga-oscuro.dc.html",
+    "Est-error.dc.html",
+    "Est-error-oscuro.dc.html",
+    "Est-vacia.dc.html",
+    "Est-vacia-oscuro.dc.html",
+    "Est-filtros.dc.html",
+    "Est-filtros-oscuro.dc.html",
+    "Est-tmdb.dc.html",
+    "Est-tmdb-oscuro.dc.html",
+    "Est-duplicado.dc.html",
+    "Est-duplicado-oscuro.dc.html",
+    "Est-despertando.dc.html",
+    "Est-despertando-oscuro.dc.html",
+    "Expl-grilla.dc.html",
+    "Expl-grilla-oscuro.dc.html",
+    "Compartida-web.dc.html",
+    "Compartida-mobile.dc.html"
+  ],
+  "notes": {
+    "m-claro": {
+      "x": 0,
+      "y": -260,
+      "text": "Mobile · claro",
+      "kind": "title1",
+      "maxW": 2270,
+      "page": "mobile"
+    },
+    "m-oscuro": {
+      "x": 0,
+      "y": 944,
+      "text": "Mobile · oscuro",
+      "kind": "title1",
+      "maxW": 2270,
+      "page": "mobile"
+    },
+    "w-claro": {
+      "x": 0,
+      "y": -260,
+      "text": "Web · claro",
+      "kind": "title1",
+      "maxW": 2960,
+      "page": "web"
+    },
+    "w-oscuro": {
+      "x": 0,
+      "y": 1080,
+      "text": "Web · oscuro",
+      "kind": "title1",
+      "maxW": 2960,
+      "page": "web"
+    },
+    "e-claro": {
+      "x": 0,
+      "y": -260,
+      "text": "Estados y casos borde · claro",
+      "kind": "title1",
+      "maxW": 3210,
+      "page": "estados"
+    },
+    "e-oscuro": {
+      "x": 0,
+      "y": 944,
+      "text": "Estados y casos borde · oscuro",
+      "kind": "title1",
+      "maxW": 3210,
+      "page": "estados"
+    },
+    "m-nota": {
+      "x": 2350,
+      "y": 0,
+      "w": 360,
+      "text": "Mi lista: búsqueda por título y tipo en una card, estado debajo (Todos · Pendiente · Viendo · Vista). Tocar la pill abre Cambiar estado; el tacho pide confirmación (¿Eliminar? · Esta acción no se puede deshacer.). El botón flotante abre Agregar desde TMDB.",
+      "fill": "blue",
+      "page": "mobile"
+    },
+    "w-nota": {
+      "x": 3040,
+      "y": 0,
+      "w": 360,
+      "text": "En web la vista por defecto es la grilla (3 columnas, 4 desde lg en el código; el canvas usa columnas auto-fill de 232 px mínimo) y el control Grilla/Lista solo aparece desde sm. El estado se cambia con un Select por ítem y avisa Estado actualizado. Eliminar abre el confirm ¿Eliminar?.",
+      "fill": "blue",
+      "page": "web"
+    },
+    "e-nota": {
+      "x": 3290,
+      "y": 0,
+      "w": 360,
+      "text": "TMDB no responde: web y mobile muestran el error No se pudo buscar en TMDB con Reintentar dentro del modal o sheet. Duplicado: la API responde 409 Este elemento ya está en tu lista (por ejemplo, si se agregó desde otro dispositivo).",
+      "fill": "orange",
+      "page": "estados"
+    },
+    "c-titulo": {
+      "x": 0,
+      "y": -260,
+      "text": "Lista compartida entre dos personas (#224)",
+      "kind": "title1",
+      "maxW": 2380,
+      "page": "compartida"
+    },
+    "c-nota": {
+      "x": 2460,
+      "y": 0,
+      "w": 360,
+      "text": "Cada ítem muestra quién lo agregó (Vos, el nombre de la pareja o Cuenta eliminada). La lista revalida al enfocar y se refresca cada 20 s mientras la pantalla está visible. Los estados vacío, carga y error son los de Mi lista.",
+      "fill": "blue",
+      "page": "compartida"
+    },
+    "cambios-1127-mobile": {
+      "x": 2790,
+      "y": 0,
+      "w": 380,
+      "fill": "orange",
+      "page": "mobile",
+      "text": "Cambios en esta página (27/11, según develop@c5a2616)\n\nLista en orden alfabético (#292). El encabezado suma el selector Lista / Grilla (#237) y la grilla, que estaba como propuesta en Exploraciones, pasa a ser la mesa 5. El título es \"Películas y series\"."
+    },
+    "cambios-1127-web": {
+      "x": 3480,
+      "y": 0,
+      "w": 380,
+      "fill": "orange",
+      "page": "web",
+      "text": "Cambios en esta página (27/11, según develop@c5a2616)\n\nBarra web: Gimnasio, Alacena y Dividir gastos habilitados. Lista en orden alfabético (#292)."
+    }
+  },
+  "designSystems": [
+    {
+      "title": "Omni · Design System",
+      "namespace": "omni",
+      "artifact": "https://claude.ai/artifact/LVyYp2tYiGaebDzsMpagj4",
+      "version": "1793746869-1af8",
+      "copiedAt": "2026-11-04T19:20:58Z"
+    }
+  ]
+}

@@ -1,0 +1,485 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-10-18T23:30:00Z"
+  },
+  "title": "Omni · Inicio",
+  "launch": {
+    "view": "canvas",
+    "page": "mobile"
+  },
+  "pages": [
+    {
+      "id": "mobile",
+      "name": "Mobile"
+    },
+    {
+      "id": "web",
+      "name": "Web"
+    },
+    {
+      "id": "estados",
+      "name": "Estados"
+    },
+    {
+      "id": "propuesta",
+      "name": "Propuesta: personalizar (#190, #191)"
+    },
+    {
+      "id": "widgets",
+      "name": "Widgets del celular"
+    }
+  ],
+  "boards": {
+    "Main.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "1 · Inicio con efemérides · claro",
+      "page": "mobile",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Main-oscuro.dc.html": {
+      "x": 0,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "title": "1 · Inicio con efemérides · oscuro",
+      "page": "mobile",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Vacio.dc.html": {
+      "x": 470,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "2 · Sin efemérides hoy · claro",
+      "page": "mobile",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Vacio-oscuro.dc.html": {
+      "x": 470,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "title": "2 · Sin efemérides hoy · oscuro",
+      "page": "mobile",
+      "is_interactive": true,
+      "radius": 40
+    },
+    "Web-inicio.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 980,
+      "title": "Web · Inicio · claro",
+      "page": "web",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "Web-inicio-oscuro.dc.html": {
+      "x": 0,
+      "y": 1340,
+      "w": 1440,
+      "h": 980,
+      "title": "Web · Inicio · oscuro",
+      "page": "web",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "Est-carga.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Cargando · claro",
+      "page": "estados",
+      "radius": 40
+    },
+    "Est-carga-oscuro.dc.html": {
+      "x": 0,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "title": "Cargando · oscuro",
+      "page": "estados",
+      "radius": 40
+    },
+    "Est-error.dc.html": {
+      "x": 470,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Error de efemérides · claro",
+      "page": "estados",
+      "radius": 40
+    },
+    "Est-error-oscuro.dc.html": {
+      "x": 470,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "title": "Error de efemérides · oscuro",
+      "page": "estados",
+      "radius": 40
+    },
+    "Est-despertando.dc.html": {
+      "x": 940,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "API despertando · claro",
+      "page": "estados",
+      "radius": 40
+    },
+    "Est-despertando-oscuro.dc.html": {
+      "x": 940,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "title": "API despertando · oscuro",
+      "page": "estados",
+      "radius": 40
+    },
+    "Est-una.dc.html": {
+      "x": 1410,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Una sola efeméride (sin carrusel) · claro",
+      "page": "estados",
+      "radius": 40
+    },
+    "Est-una-oscuro.dc.html": {
+      "x": 1410,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "title": "Una sola efeméride (sin carrusel) · oscuro",
+      "page": "estados",
+      "radius": 40
+    },
+    "Wid-home.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Inicio del celular · claro",
+      "page": "widgets",
+      "radius": 40
+    },
+    "Wid-home-oscuro.dc.html": {
+      "x": 0,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "title": "Inicio del celular · oscuro",
+      "page": "widgets",
+      "radius": 40
+    },
+    "Wid-catalogo.dc.html": {
+      "x": 470,
+      "y": 0,
+      "w": 840,
+      "h": 1080,
+      "title": "Catálogo de widgets · claro",
+      "page": "widgets"
+    },
+    "Wid-catalogo-oscuro.dc.html": {
+      "x": 470,
+      "y": 1204,
+      "w": 840,
+      "h": 1080,
+      "title": "Catálogo de widgets · oscuro",
+      "page": "widgets"
+    },
+    "Est-clima-ubicacion.dc.html": {
+      "x": 1880,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Clima sin ubicación · claro",
+      "page": "estados",
+      "radius": 40
+    },
+    "Est-clima-ubicacion-oscuro.dc.html": {
+      "x": 1880,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "title": "Clima sin ubicación · oscuro",
+      "page": "estados",
+      "radius": 40
+    },
+    "Est-clima-error.dc.html": {
+      "x": 2350,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Clima y lista con error · claro",
+      "page": "estados",
+      "radius": 40
+    },
+    "Est-clima-error-oscuro.dc.html": {
+      "x": 2350,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "title": "Clima y lista con error · oscuro",
+      "page": "estados",
+      "radius": 40
+    },
+    "Est-curso-vacio.dc.html": {
+      "x": 2820,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Nada en curso y clima desactualizado · claro",
+      "page": "estados",
+      "radius": 40
+    },
+    "Est-curso-vacio-oscuro.dc.html": {
+      "x": 2820,
+      "y": 1204,
+      "w": 390,
+      "h": 844,
+      "title": "Nada en curso y clima desactualizado · oscuro",
+      "page": "estados",
+      "radius": 40
+    },
+    "Est-web-clima.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 980,
+      "title": "Web · ubicación bloqueada y nada en curso · claro",
+      "page": "web",
+      "expand": "fill"
+    },
+    "Est-web-clima-oscuro.dc.html": {
+      "x": 1520,
+      "y": 1340,
+      "w": 1440,
+      "h": 980,
+      "title": "Web · ubicación bloqueada y nada en curso · oscuro",
+      "page": "web",
+      "expand": "fill"
+    },
+    "Prop-widgets.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "page": "propuesta",
+      "is_interactive": true,
+      "title": "Propuesta · mobile · claro",
+      "radius": 40
+    },
+    "Prop-widgets-oscuro.dc.html": {
+      "x": 0,
+      "y": 1340,
+      "w": 390,
+      "h": 844,
+      "page": "propuesta",
+      "is_interactive": true,
+      "title": "Propuesta · mobile · oscuro",
+      "radius": 40
+    },
+    "Prop-web-widgets.dc.html": {
+      "x": 470,
+      "y": 0,
+      "w": 1440,
+      "h": 980,
+      "page": "propuesta",
+      "is_interactive": true,
+      "title": "Propuesta · web · claro",
+      "expand": "fill"
+    },
+    "Prop-web-widgets-oscuro.dc.html": {
+      "x": 470,
+      "y": 1340,
+      "w": 1440,
+      "h": 980,
+      "page": "propuesta",
+      "is_interactive": true,
+      "title": "Propuesta · web · oscuro",
+      "expand": "fill"
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Main-oscuro.dc.html",
+    "Vacio.dc.html",
+    "Vacio-oscuro.dc.html",
+    "Web-inicio.dc.html",
+    "Web-inicio-oscuro.dc.html",
+    "Est-carga.dc.html",
+    "Est-carga-oscuro.dc.html",
+    "Est-error.dc.html",
+    "Est-error-oscuro.dc.html",
+    "Est-despertando.dc.html",
+    "Est-despertando-oscuro.dc.html",
+    "Est-una.dc.html",
+    "Est-una-oscuro.dc.html",
+    "Wid-home.dc.html",
+    "Wid-home-oscuro.dc.html",
+    "Wid-catalogo.dc.html",
+    "Wid-catalogo-oscuro.dc.html",
+    "Est-clima-ubicacion.dc.html",
+    "Est-clima-ubicacion-oscuro.dc.html",
+    "Est-clima-error.dc.html",
+    "Est-clima-error-oscuro.dc.html",
+    "Est-curso-vacio.dc.html",
+    "Est-curso-vacio-oscuro.dc.html",
+    "Est-web-clima.dc.html",
+    "Est-web-clima-oscuro.dc.html",
+    "Prop-widgets.dc.html",
+    "Prop-widgets-oscuro.dc.html",
+    "Prop-web-widgets.dc.html",
+    "Prop-web-widgets-oscuro.dc.html"
+  ],
+  "notes": {
+    "m-claro": {
+      "x": 0,
+      "y": -260,
+      "text": "Mobile · claro",
+      "kind": "title1",
+      "maxW": 860,
+      "page": "mobile"
+    },
+    "m-oscuro": {
+      "x": 0,
+      "y": 944,
+      "text": "Mobile · oscuro",
+      "kind": "title1",
+      "maxW": 860,
+      "page": "mobile"
+    },
+    "w-claro": {
+      "x": 0,
+      "y": -260,
+      "text": "Web · claro",
+      "kind": "title1",
+      "maxW": 2960,
+      "page": "web"
+    },
+    "w-oscuro": {
+      "x": 0,
+      "y": 1080,
+      "text": "Web · oscuro",
+      "kind": "title1",
+      "maxW": 2960,
+      "page": "web"
+    },
+    "e-claro": {
+      "x": 0,
+      "y": -260,
+      "text": "Estados y casos borde · claro",
+      "kind": "title1",
+      "maxW": 3210,
+      "page": "estados"
+    },
+    "e-oscuro": {
+      "x": 0,
+      "y": 944,
+      "text": "Estados y casos borde · oscuro",
+      "kind": "title1",
+      "maxW": 3210,
+      "page": "estados"
+    },
+    "wid-claro": {
+      "x": 0,
+      "y": -260,
+      "text": "Widgets del celular · claro",
+      "kind": "title1",
+      "maxW": 1780,
+      "page": "widgets"
+    },
+    "wid-oscuro": {
+      "x": 0,
+      "y": 944,
+      "text": "Widgets del celular · oscuro",
+      "kind": "title1",
+      "maxW": 1780,
+      "page": "widgets"
+    },
+    "wid-ideas-modulos": {
+      "x": 1390,
+      "y": 0,
+      "w": 390,
+      "fill": "orange",
+      "page": "widgets",
+      "text": "Ideas para cuando llegue cada módulo\n\nGimnasio: la rutina de hoy y la racha de la semana. Toque: empieza la rutina.\n\nAlacena: lo que vence esta semana, con cantidad.\n\nGastos: lo gastado en el mes. Toque: agrega un gasto.\n\nPC Control: encender o apagar la PC con un toque, con su estado."
+    },
+    "wid-ideas-formatos": {
+      "x": 1390,
+      "y": 640,
+      "w": 390,
+      "fill": "teal",
+      "page": "widgets",
+      "text": "Otros formatos\n\nAtajos al mantener apretado el ícono de Omni: Agregar gasto, Nueva juntada y Buscar en Media.\n\nPantalla de bloqueo: solo el monto de Te deben.\n\nAjustes rápidos: un mosaico para Agregar gasto."
+    },
+    "p-claro": {
+      "x": 0,
+      "y": -260,
+      "text": "Propuesta · claro",
+      "kind": "title1",
+      "maxW": 1910,
+      "page": "propuesta"
+    },
+    "p-oscuro": {
+      "x": 0,
+      "y": 1080,
+      "text": "Propuesta · oscuro",
+      "kind": "title1",
+      "maxW": 1910,
+      "page": "propuesta"
+    },
+    "p-nota": {
+      "x": 1990,
+      "y": 0,
+      "w": 380,
+      "fill": "orange",
+      "page": "propuesta",
+      "text": "No está en el código: es el diseño de \"Tus widgets\" y \"Qué ver en Inicio\" que estaba en las mesas principales, guardado para #190 y #191. No incluye todavía el widget Juntadas activas ni el interruptor del Clima."
+    },
+    "cambios-1127-mobile": {
+      "x": 940,
+      "y": 0,
+      "w": 380,
+      "fill": "orange",
+      "page": "mobile",
+      "text": "Cambios en esta página (27/11, según develop@c5a2616)\n\nInicio según el código: debajo del saludo y las efemérides van Clima (#58) y \"Seguís viendo\", fijos. Se sacaron \"Tus widgets\", Editar y la hoja \"Qué ver en Inicio\" (pasaron a la página Propuesta). Cada efeméride dura 5 s (#293)."
+    },
+    "cambios-1127-web": {
+      "x": 3040,
+      "y": 0,
+      "w": 380,
+      "fill": "orange",
+      "page": "web",
+      "text": "Cambios en esta página (27/11, según develop@c5a2616)\n\nEl Clima va al lado de las efemérides, dentro de la card del saludo. Se sacaron \"Tus widgets\" y Personalizar. Efemérides de 5 s. Barra web: Gimnasio, Alacena y Dividir gastos habilitados."
+    },
+    "cambios-1127-estados": {
+      "x": 3290,
+      "y": 0,
+      "w": 380,
+      "fill": "orange",
+      "page": "estados",
+      "text": "Cambios en esta página (27/11, según develop@c5a2616)\n\nLos estados muestran el Inicio completo. Mesas nuevas: clima sin ubicación, clima y lista con error, nada en curso y último dato del clima. La ubicación bloqueada de web está en la página Web."
+    }
+  },
+  "designSystems": [
+    {
+      "title": "Omni · Design System",
+      "namespace": "omni",
+      "artifact": "https://claude.ai/artifact/LVyYp2tYiGaebDzsMpagj4",
+      "version": "1793746869-1af8",
+      "copiedAt": "2026-11-04T19:20:58Z"
+    }
+  ]
+}

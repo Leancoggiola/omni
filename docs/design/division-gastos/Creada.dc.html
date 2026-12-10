@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Juntada recién creada</title>
+<script src="../_shared/support.js"></script>
+<link rel="stylesheet" href="../_shared/omni-theme.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{color:inherit}
+a.om-btn--filled.om-link,a.om-btn--filled.om-link:hover{color:var(--on-primary-fill)}a.om-btn--light.om-link,a.om-btn--light.om-link:hover{color:var(--on-primary-surface)}a.om-btn--outline.om-link,a.om-btn--outline.om-link:hover,a.om-btn--subtle.om-link,a.om-btn--subtle.om-link:hover{color:var(--primary)}a.om-btn--destructive.om-btn--filled.om-link,a.om-btn--destructive.om-btn--filled.om-link:hover{color:var(--on-destructive-fill)}a.om-btn--destructive.om-btn--outline.om-link,a.om-btn--destructive.om-btn--outline.om-link:hover{color:var(--destructive)}a.om-btn--success.om-btn--filled.om-link,a.om-btn--success.om-btn--filled.om-link:hover{color:var(--on-success-fill)}a.om-fab.om-link,a.om-fab.om-link:hover{color:var(--on-primary-fill)}a.om-iconbtn--light.om-link,a.om-iconbtn--light.om-link:hover{color:var(--on-primary-surface)}a.om-iconbtn--filled.om-link,a.om-iconbtn--filled.om-link:hover{color:var(--on-primary-fill)}
+</style>
+</helmet>
+<div class="om-screen" data-theme="{{tema}}">
+  <div style="padding: 56px 20px 0; display: flex; flex-direction: column; gap: 16px">
+    <header class="om-header" style="align-items: center">
+      <a class="om-iconbtn om-iconbtn--glass" href="Main{{sfx}}.dc.html" aria-label="Volver"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M15 6l-6 6 6 6"></path></svg></a>
+      <div class="om-header__titles">
+        <h1 class="om-display om-display-md">Asado del sábado</h1>
+        <span class="om-caption">4 personas · $ 0</span>
+      </div>
+      <span class="om-avatar-stack"><span class="om-avatar om-avatar--sm">AG</span><span class="om-avatar om-avatar--sm om-avatar--sage">MA</span><span class="om-avatar om-avatar--sm om-avatar--slate">SR</span><span class="om-avatar om-avatar--sm om-avatar--plum">JP</span></span>
+    </header>
+
+    <span class="om-feed__day">Sábado 18</span>
+    <p class="om-caption" style="margin: -4px auto 0; max-width: 280px; text-align: center; font-size: 14px; line-height: 20px">Creaste la juntada con <b style="color: var(--text)">Martín, Sofía y Juan Pablo</b></p>
+
+    <div class="om-state" style="margin-top: 64px">
+      <span class="om-state__icon"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="28" height="28"><path d="M5 4h14v17l-3-2-2 2-2-2-2 2-2-2-3 2z"></path><path d="M9 9h6M9 13h4"></path></svg></span>
+      <h2 class="om-state__title">Todavía no hay gastos</h2>
+      <p class="om-state__text">Cargá el primero acá abajo. Cada gasto aparece en este feed y las cuentas se calculan solas.</p>
+    </div>
+  </div>
+
+  <div class="om-dock">
+    <section class="om-sheet" aria-label="Cargar gasto">
+      <span class="om-sheet__grabber" aria-hidden="true"></span>
+      <form class="om-composer">
+        <button type="button" class="om-composer__who" aria-label="Elegir quién pagó"><span class="om-avatar om-avatar--sm">AG</span>Vos</button>
+        <label class="om-sr" for="monto">Monto y detalle</label>
+        <input class="om-composer__input" id="monto" placeholder="$ Monto y detalle">
+        <a class="om-iconbtn om-iconbtn--filled" href="Gasto{{sfx}}.dc.html" aria-label="Agregar gasto con más detalle"><svg class="om-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M12 5v14M5 12h14"></path></svg></a>
+      </form>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var tema = this.props.tema ?? 'light';
+    return { tema: tema, sfx: tema === 'dark' ? '-oscuro' : '' };
+  }
+}
+</script>
+</body>
+</html>
